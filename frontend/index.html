@@ -3,156 +3,242 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meridian OS — Enterprise Operations & Global Mobility</title>
+  <title>NexaMove — Enterprise Operations & Global Mobility OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            nexa: {
+              dark: '#061B59',
+              mid: '#0E3AA9',
+              light: '#1D56D8',
+              blue: '#2563EB',
+              teal: '#0D9488',
+              canvas: '#F4F6FA',
+              input: '#F2F3F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .nexa-hero-bg {
+      background: radial-gradient(circle at 20% 20%, #2563EB 0%, transparent 55%),
+                  radial-gradient(circle at 85% 80%, #1D56D8 0%, transparent 50%),
+                  linear-gradient(135deg, #061B59 0%, #0E3AA9 55%, #1D56D8 100%);
+    }
+    .nexa-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: #F4F6FA; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+<body class="bg-nexa-canvas text-slate-900 min-h-screen antialiased">
 
-  <div id="authView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/40">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="h-11 w-11 rounded-2xl bg-indigo-600 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-indigo-600/30">MO</div>
-        <div>
-          <p class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400">Enterprise Operations & Mobility OS</p>
-          <h1 class="text-xl font-extrabold text-white">Meridian Command</h1>
+  <div id="authView" class="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white">
+    <div class="lg:col-span-6 nexa-hero-bg text-white p-8 lg:p-16 flex flex-col justify-between relative overflow-hidden min-h-[240px] lg:min-h-screen">
+      <div class="relative z-10 flex items-center gap-3.5">
+        <div class="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6 text-nexa-blue -rotate-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
         </div>
+        <span class="text-2xl lg:text-3xl font-extrabold tracking-tight">NexaMove</span>
       </div>
 
-      <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Select Workspace Role</p>
-      <div class="grid grid-cols-2 gap-2.5 mb-5">
-        <button type="button" id="authRoleAdmin" onclick="selectAuthRole('ADMIN')" class="p-3 rounded-xl border text-left transition bg-indigo-600/20 border-indigo-500 text-white">
-          <div class="text-xs font-extrabold">Admin Portal</div>
-          <div class="text-[11px] text-indigo-200 mt-0.5">9 Mandates, Approvals & Deck</div>
-        </button>
-        <button type="button" id="authRoleUser" onclick="selectAuthRole('USER')" class="p-3 rounded-xl border text-left transition bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700">
-          <div class="text-xs font-extrabold">Expat Portal</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Visa, Tax, Vault & Claims</div>
-        </button>
+      <div class="relative z-10 my-8 lg:my-0 max-w-md">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-bold tracking-wide mb-4">Enterprise Operations & Global Mobility OS</span>
+        <h1 class="text-3xl lg:text-4xl font-extrabold leading-tight">Unified Relocations, Tax Compliance & 9-Mandate Ops</h1>
+        <p class="text-blue-100/90 text-sm mt-4 leading-relaxed hidden sm:block">
+          Manage 183-day OECD tax presence, Schengen 90/180 rolling limits, Cost Gross-Up modeling, and live SLA workflows from one desktop and mobile platform.
+        </p>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Work Email</label>
-          <input id="authEmail" type="email" value="ops.admin@meridianos.io" required class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
+      <div class="relative z-10 hidden lg:flex items-center justify-between text-xs text-blue-100/80 border-t border-white/15 pt-5">
+        <span>99.96% Platform Uptime SLA</span>
+        <span id="authApiBadge" class="font-bold text-emerald-300">● Connecting API...</span>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 bg-white -mt-6 lg:mt-0 rounded-t-[32px] lg:rounded-none relative z-20">
+      <div class="w-full max-w-md">
+        <h2 id="authHeading" class="text-2xl font-bold text-nexa-blue">Welcome back</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-6">Enter your details below</p>
+
+        <div class="grid grid-cols-2 gap-1.5 bg-nexa-input p-1 rounded-xl mb-5">
+          <button type="button" id="authRoleAdmin" onclick="selectAuthRole('ADMIN')" class="py-2 rounded-lg text-xs font-bold bg-white text-nexa-blue shadow-sm transition">
+            Admin Portal
+          </button>
+          <button type="button" id="authRoleUser" onclick="selectAuthRole('USER')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">
+            Expat Portal
+          </button>
         </div>
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Password</label>
-          <input id="authPassword" type="password" value="meridian2026" required class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white" />
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <input id="authEmail" type="email" placeholder="Email Address" value="ops.admin@nexamove.io" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-500 transition" />
+
+          <div class="relative">
+            <input id="authPassword" type="password" placeholder="Password" value="nexamove2026" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 pr-14 text-sm text-slate-900 placeholder:text-slate-500 transition" />
+            <button type="button" onclick="togglePasswordVisibility()" id="eyeToggleBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-800">Show</button>
+          </div>
+
+          <div class="flex justify-end text-xs">
+            <span class="text-slate-600 mr-1">Forgot your password ?</span>
+            <button type="button" onclick="showToast('Password reset link sent to your work email')" class="font-bold text-nexa-teal hover:underline">Reset now</button>
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="w-full bg-nexa-blue hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition">
+            Log in
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 my-6">
+          <div class="h-px bg-slate-200 flex-1"></div>
+          <span class="text-xs text-slate-400 font-medium">or</span>
+          <div class="h-px bg-slate-200 flex-1"></div>
         </div>
-        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm py-3 rounded-xl shadow-lg shadow-indigo-600/25 transition">
-          Launch Workspace
-        </button>
-      </form>
-      <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
-        <span>SSO / RBAC Session Enabled</span>
-        <span id="authApiBadge" class="text-emerald-400 font-bold">API Syncing...</span>
+
+        <div class="space-y-3">
+          <button type="button" onclick="socialLogin('Google')" class="w-full flex items-center justify-center gap-3 border border-slate-400 hover:bg-slate-50 rounded-xl py-3 text-sm font-semibold text-slate-800 transition">
+            <span class="font-black text-[#EA4335] text-base">G</span>
+            <span>Login with Google</span>
+          </button>
+          <button type="button" onclick="socialLogin('Apple')" class="w-full flex items-center justify-center gap-3 border border-slate-400 hover:bg-slate-50 rounded-xl py-3 text-sm font-semibold text-slate-800 transition">
+            <span class="text-lg leading-none"></span>
+            <span>Login with Apple</span>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-600 mt-6">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" onclick="toggleRegisterMode()" id="authSwitchLink" class="font-bold text-nexa-teal hover:underline ml-1">Register</button>
+        </p>
       </div>
     </div>
   </div>
 
-  <div id="appShell" class="hidden min-h-screen flex">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+  <div id="appShell" class="hidden min-h-screen flex bg-nexa-canvas">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="h-9 w-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-white text-sm">MO</div>
+          <div class="h-9 w-9 rounded-full nexa-hero-bg flex items-center justify-center shadow-sm">
+            <svg class="w-4 h-4 text-white -rotate-12" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </div>
           <div>
-            <div class="text-sm font-extrabold text-white leading-tight">Meridian OS</div>
-            <div id="sidebarRoleLabel" class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Admin Portal</div>
+            <div class="text-base font-extrabold text-slate-900 leading-tight">NexaMove</div>
+            <div id="sidebarRoleLabel" class="text-[10px] font-bold uppercase tracking-wider text-nexa-blue">Admin Portal</div>
           </div>
         </div>
-        <button onclick="toggleSidebar(false)" class="lg:hidden text-slate-400 hover:text-white text-lg px-2">✕</button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden text-slate-400 hover:text-slate-700 text-lg px-2">✕</button>
       </div>
 
-      <div class="p-3 border-b border-slate-800">
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button id="switchAdminBtn" onclick="switchRole('ADMIN')" class="py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white">Admin</button>
-          <button id="switchUserBtn" onclick="switchRole('USER')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white">Expat</button>
+      <div class="p-3 border-b border-slate-100 bg-slate-50/70">
+        <div class="grid grid-cols-2 gap-1 bg-slate-200/70 p-1 rounded-xl">
+          <button id="switchAdminBtn" onclick="switchRole('ADMIN')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm">Admin</button>
+          <button id="switchUserBtn" onclick="switchRole('USER')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800">Expat</button>
         </div>
         <div class="mt-2.5">
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Active Expatriate</label>
-          <select id="expatSelector" onchange="selectExpat(this.value)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none"></select>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Active Expatriate</label>
+          <select id="expatSelector" onchange="selectExpat(this.value)" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-nexa-blue"></select>
         </div>
       </div>
 
       <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
 
-      <div class="p-3 border-t border-slate-800">
-        <div class="flex items-center justify-between px-2 py-1.5">
+      <div class="p-3 border-t border-slate-100 bg-slate-50/60">
+        <div class="flex items-center justify-between px-2 py-1">
           <div class="truncate">
-            <div id="sessionEmailText" class="text-xs font-bold text-white truncate">ops.admin@meridianos.io</div>
-            <div id="syncStatusText" class="text-[10px] text-emerald-400 font-semibold">Live API Connected</div>
+            <div id="sessionEmailText" class="text-xs font-bold text-slate-800 truncate">ops.admin@nexamove.io</div>
+            <div id="syncStatusText" class="text-[10px] text-emerald-600 font-semibold">● Live API Connected</div>
           </div>
-          <button onclick="handleLogout()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 px-2 py-1 rounded-lg bg-rose-500/10">Exit</button>
+          <button onclick="handleLogout()" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg bg-rose-50">Exit</button>
         </div>
       </div>
     </aside>
 
-    <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-black/70 z-30 lg:hidden"></div>
+    <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 lg:hidden"></div>
 
-    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
-      <header class="sticky top-0 z-20 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-16 lg:pb-0">
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">☰</button>
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700">☰</button>
           <div class="min-w-0">
-            <p id="pageEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400">Page 02 • Overview</p>
-            <h2 id="pageTitle" class="text-lg font-extrabold text-white truncate">Executive Command Dashboard</h2>
+            <p id="pageEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-nexa-blue">Page 02 • Overview</p>
+            <h2 id="pageTitle" class="text-lg font-extrabold text-slate-900 truncate">Dashboard</h2>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="openModal('expatModal')" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">+ New Expat</button>
-          <button onclick="navigate('notifications')" class="relative px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200">
-            Alerts
+          <button onclick="openModal('expatModal')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-nexa-blue hover:bg-blue-700 text-white shadow-sm">+ New Expat</button>
+          <button onclick="navigate('notifications')" class="relative px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+            🔔
             <span id="unreadBadge" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white">0</span>
           </button>
         </div>
       </header>
 
       <main id="pageContainer" class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></main>
+
+      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 grid grid-cols-5 py-2 px-1 text-[11px] font-semibold">
+        <button onclick="navigate('dashboard')" id="mTab-dashboard" class="flex flex-col items-center gap-0.5 text-nexa-blue"><span>🏠</span><span>Home</span></button>
+        <button onclick="navigate('ops_team')" id="mTab-ops_team" class="flex flex-col items-center gap-0.5 text-slate-500"><span>👥</span><span>Team</span></button>
+        <button onclick="navigate('relocations')" id="mTab-relocations" class="flex flex-col items-center gap-0.5 text-slate-500"><span>🌐</span><span>Mobility</span></button>
+        <button onclick="navigate('tasks_kpis')" id="mTab-tasks_kpis" class="flex flex-col items-center gap-0.5 text-slate-500"><span>📋</span><span>Tasks</span></button>
+        <button onclick="toggleSidebar(true)" class="flex flex-col items-center gap-0.5 text-slate-500"><span>☰</span><span>More</span></button>
+      </nav>
     </div>
   </div>
 
-  <div id="expatModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md">
+  <div id="expatModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-extrabold text-white">Onboard New Expatriate</h3>
-        <button onclick="closeModal('expatModal')" class="text-slate-400 hover:text-white">✕</button>
+        <h3 class="text-base font-extrabold text-slate-900">Onboard New Expatriate</h3>
+        <button onclick="closeModal('expatModal')" class="text-slate-400 hover:text-slate-700">✕</button>
       </div>
       <form onsubmit="submitNewExpat(event)" class="space-y-3 text-sm">
-        <input id="inExpatName" placeholder="Full Name *" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-        <input id="inExpatEmail" type="email" placeholder="Corporate Email *" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+        <input id="inExpatName" placeholder="Full Name *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
+        <input id="inExpatEmail" type="email" placeholder="Corporate Email *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="inExpatOrigin" placeholder="Origin Country" value="India" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-          <input id="inExpatHost" placeholder="Host Country" value="United Kingdom" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+          <input id="inExpatOrigin" placeholder="Origin Country" value="India" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+          <input id="inExpatHost" placeholder="Host Country" value="United Kingdom" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="inExpatCity" placeholder="Host City" value="London" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-          <input id="inExpatPermit" placeholder="Permit Type" value="Skilled Worker Visa" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+          <input id="inExpatCity" placeholder="Host City" value="London" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+          <input id="inExpatPermit" placeholder="Permit Type" value="Skilled Worker Visa" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('expatModal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Save Expatriate</button>
+          <button type="button" onclick="closeModal('expatModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Save Expatriate</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="expenseModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md">
+  <div id="expenseModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-extrabold text-white">File Relocation Expense Claim</h3>
-        <button onclick="closeModal('expenseModal')" class="text-slate-400 hover:text-white">✕</button>
+        <h3 class="text-base font-extrabold text-slate-900">File Relocation Expense Claim</h3>
+        <button onclick="closeModal('expenseModal')" class="text-slate-400 hover:text-slate-700">✕</button>
       </div>
       <form onsubmit="submitNewExpense(event)" class="space-y-3 text-sm">
-        <input id="inExpTitle" placeholder="Expense Title (e.g. Serviced Apartment)" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-        <input id="inExpVendor" placeholder="Vendor Name (e.g. Cheval Residences)" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+        <input id="inExpTitle" placeholder="Expense Title (e.g. Serviced Apartment)" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+        <input id="inExpVendor" placeholder="Vendor Name (e.g. Cheval Residences)" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="inExpAmount" type="number" min="1" step="any" placeholder="Amount" required class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-          <select id="inExpCurrency" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white">
+          <input id="inExpAmount" type="number" min="1" step="any" placeholder="Amount" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+          <select id="inExpCurrency" class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
             <option value="USD">USD</option>
             <option value="GBP">GBP</option>
             <option value="EUR">EUR</option>
@@ -161,48 +247,48 @@
             <option value="JPY">JPY</option>
           </select>
         </div>
-        <select id="inExpCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white">
+        <select id="inExpCategory" class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
           <option value="TEMPORARY_HOUSING">Temporary Housing</option>
           <option value="FLIGHT_TRAVEL">Flights & Travel</option>
           <option value="CONTAINER_SHIPPING">Household Freight</option>
           <option value="SETTLING_IN">Settling-In Allowance</option>
         </select>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Submit Claim</button>
+          <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">Submit Claim</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="travelModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md">
+  <div id="travelModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-extrabold text-white">Log Physical Presence Stay</h3>
-        <button onclick="closeModal('travelModal')" class="text-slate-400 hover:text-white">✕</button>
+        <h3 class="text-base font-extrabold text-slate-900">Log Physical Presence Stay</h3>
+        <button onclick="closeModal('travelModal')" class="text-slate-400 hover:text-slate-700">✕</button>
       </div>
       <form onsubmit="submitTravelLog(event)" class="space-y-3 text-sm">
-        <input id="inTrCountry" placeholder="Country" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+        <input id="inTrCountry" placeholder="Country" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[10px] text-slate-400 mb-1">Entry Date</label>
-            <input id="inTrEntry" type="date" value="2026-07-01" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Entry Date</label>
+            <input id="inTrEntry" type="date" value="2026-07-01" required class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
           </div>
           <div>
-            <label class="block text-[10px] text-slate-400 mb-1">Exit Date</label>
-            <input id="inTrExit" type="date" value="2026-07-15" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Exit Date</label>
+            <input id="inTrExit" type="date" value="2026-07-15" required class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
           </div>
         </div>
-        <input id="inTrPurpose" placeholder="Purpose (e.g. Client Onsite Delivery)" value="Assignment Presence" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+        <input id="inTrPurpose" placeholder="Purpose" value="Assignment Presence" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('travelModal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Record Stay</button>
+          <button type="button" onclick="closeModal('travelModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Record Stay</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xl"></div>
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl"></div>
 
   <script>
     const FX_TO_USD = { USD: 1, GBP: 1.27, EUR: 1.08, SGD: 0.74, INR: 0.012, JPY: 0.0067 };
@@ -225,10 +311,10 @@
     };
 
     const DECK_12 = [
-      { page: 1, tag: 'Executive Vision', title: 'Executive Summary & Operational Vision', metric: '99.96% SLA', points: ['Unified Operations & Global Mobility Command Plane governing all 9 operational mandates.', '35% faster client/vendor KYB onboarding and zero missed regulatory visa renewals.', 'Dual-role Admin OS + Expat Self-Service architecture across Web and Expo Mobile.'] },
+      { page: 1, tag: 'Executive Vision', title: 'NexaMove Operational Vision & Mobility OS', metric: '99.96% SLA', points: ['Unified Operations & Global Mobility Command Plane governing all 9 operational mandates.', '35% faster client/vendor KYB onboarding and zero missed regulatory visa renewals.', 'Dual-role Admin OS + Expat Self-Service architecture across Desktop Web and Expo Mobile.'] },
       { page: 2, tag: 'Problem Solved', title: 'Eliminating Enterprise Bottlenecks', metric: '65% Less Friction', points: ['Replaces fragmented spreadsheets across Tech, Sales, Marketing, HR, and Support.', 'Proactive 183-day OECD tax residency and Schengen 90/180 rolling compliance.', 'Instant P0/P1 incident escalation instead of reactive firefighting.'] },
-      { page: 3, tag: 'Architecture', title: 'Admin Control Plane & Serverless Stack', metric: '<45ms Latency', points: ['RBAC Admin Panel Access with instant role-switching and live telemetry.', 'Zero-dependency Vercel Serverless API backed by portable JSON/Prisma persistence.', 'Shared REST endpoints powering both Web and React Native + Expo clients.'] },
-      { page: 4, tag: 'Mandates 1 & 3', title: 'Daily Operational Execution & Telemetry', metric: '97.4% Efficiency', points: ['4-checkpoint daily operations cadence (09:00, 10:30, 14:00, 18:00).', 'Real-time SLA compliance bars across uptime, workflows, and visa pipelines.', 'Zero-backlog shift sign-off rule monitored in the Admin Panel.'] },
+      { page: 3, tag: 'Architecture', title: 'Serverless API & Supabase Persistence', metric: '<45ms Latency', points: ['RBAC Admin Panel Access with instant role-switching and live telemetry.', 'Zero-dependency Vercel Serverless API backed by persistent Supabase storage.', 'Shared REST endpoints powering both Web and React Native + Expo clients.'] },
+      { page: 4, tag: 'Mandates 1 & 3', title: 'Daily Operational Execution & Telemetry', metric: '98% SLA Rate', points: ['4-checkpoint daily operations cadence (09:00, 10:30, 14:00, 18:00).', 'Real-time SLA compliance bars across uptime, workflows, and visa pipelines.', 'Zero-backlog shift sign-off rule monitored in the Admin Panel.'] },
       { page: 5, tag: 'Mandate 2', title: 'Cross-Departmental Coordination Hub', metric: '5 / 5 Depts Synced', points: ['Direct operational bridge linking Tech, Sales, Marketing, HR, and Customer Support.', 'Strict response SLAs: <1h Support, <2h Tech P0, <4h Sales deal desk.', 'One-click synchronization and blocker visibility for leadership.'] },
       { page: 6, tag: 'Mandate 4', title: 'Client Onboarding & Vendor Ecosystem', metric: '<48h Client TTV', points: ['4-stage client onboarding pipeline with standardized KYB verification.', 'Verified vendor network across Corporate Housing, Freight, Legal Counsel, and Airlines.', 'Automated SLA scorecards maintaining >98.5% external partner quality.'] },
       { page: 7, tag: 'Mandate 5', title: 'Tasks, Deadlines & Team KPI Velocity', metric: '98% On-Time SLA', points: ['CRITICAL / HIGH / MEDIUM priority queues with explicit assignee ownership.', 'Real-time completion velocity gauge and instant task filtering.', 'Prevents deadline slippage across immigration and operational deliverables.'] },
@@ -240,23 +326,23 @@
     ];
 
     const NAV_PAGES = [
-      { id: 'dashboard', num: '02', label: 'Dashboard', eyebrow: 'Page 02 • Overview', title: 'Executive Command Dashboard' },
-      { id: 'ops_team', num: '03', label: 'Operation & Team', eyebrow: 'Page 03 • Mandates 1 & 2', title: 'Daily Operations & Cross-Team Sync' },
-      { id: 'sla', num: '04', label: 'SLA Monitor', eyebrow: 'Page 04 • Mandate 3', title: 'Platform Performance & Visa SLAs' },
-      { id: 'clients_vendors', num: '05', label: 'Clients & Vendor', eyebrow: 'Page 05 • Mandate 4', title: 'Client & Vendor KYB Onboarding' },
-      { id: 'tasks_kpis', num: '06', label: 'Tasks & KPIs', eyebrow: 'Page 06 • Mandate 5', title: 'Tasks, Deadlines & Team Velocity' },
-      { id: 'escalations', num: '07', label: 'Escalations & Support', eyebrow: 'Page 07 • Mandates 6 & 8', title: 'Incident Command & CX Support' },
-      { id: 'sops_docs', num: '08', label: 'SOP & Documents', eyebrow: 'Page 08 • Mandate 7 & Vault', title: 'SOP Repository & Document Vault' },
-      { id: 'reports', num: '09', label: 'Reports & 12-Pager', eyebrow: 'Page 09 • Mandate 9 & Deck', title: 'Daily Reports & 12-Pager Business Deck' },
-      { id: 'relocations', num: '10', label: 'Relocations & Cost', eyebrow: 'Page 10 • Mobility & Equus Plan', title: 'Relocations, Approvals & Cost Simulator' },
-      { id: 'employee_visa', num: '11', label: 'Employee & Visa', eyebrow: 'Page 11 • Expat & Topia Compass', title: 'Expat Self-Service, 183d Tax & WFA Engine' },
-      { id: 'notifications', num: '12', label: 'Notifications & Settings', eyebrow: 'Page 12 • Alerts & System', title: 'Notification Center & Workspace Settings' },
+      { id: 'dashboard', num: '02', label: 'Dashboard', eyebrow: 'Page 02 • Overview', title: 'Dashboard' },
+      { id: 'ops_team', num: '03', label: 'Operation & Team', eyebrow: 'Page 03 • Mandates 1 & 2', title: 'Operation & Team' },
+      { id: 'sla', num: '04', label: 'SLA Monitor', eyebrow: 'Page 04 • Mandate 3', title: 'SLA & Visa Workflows' },
+      { id: 'clients_vendors', num: '05', label: 'Clients & Vendor', eyebrow: 'Page 05 • Mandate 4', title: 'Clients & Vendors' },
+      { id: 'tasks_kpis', num: '06', label: 'Tasks & KPIs', eyebrow: 'Page 06 • Mandate 5', title: 'Tasks & KPIs' },
+      { id: 'escalations', num: '07', label: 'Escalations & Support', eyebrow: 'Page 07 • Mandates 6 & 8', title: 'Escalations & Support' },
+      { id: 'sops_docs', num: '08', label: 'SOP & Documents', eyebrow: 'Page 08 • Mandate 7 & Vault', title: 'SOP & Document Vault' },
+      { id: 'reports', num: '09', label: 'Reports & 12-Pager', eyebrow: 'Page 09 • Mandate 9 & Deck', title: 'Reports & 12-Pager Deck' },
+      { id: 'relocations', num: '10', label: 'Relocations & Cost', eyebrow: 'Page 10 • Mobility & Equus Plan', title: 'Relocations & Cost Simulator' },
+      { id: 'employee_visa', num: '11', label: 'Employee & Visa', eyebrow: 'Page 11 • Expat & WFA Engine', title: 'Employee, Visa & WFA Engine' },
+      { id: 'notifications', num: '12', label: 'Notifications & Settings', eyebrow: 'Page 12 • Alerts & System', title: 'Notifications & Settings' },
     ];
 
     const FALLBACK_STATE = {
       expatriates: [
         {
-          id: 'expat-1', employeeId: 'EXP-1042', fullName: 'Elena Rostova', email: 'elena.rostova@techcorp.global',
+          id: 'expat-1', employeeId: 'EXP-1042', fullName: 'Elena Rostova', email: 'elena.rostova@nexamove.io',
           originCountry: 'Estonia', hostCountry: 'United Kingdom', city: 'London', department: 'Platform Engineering',
           jobTitle: 'Principal Cloud Architect', status: 'CRITICAL', schengenUsedDays: 64,
           budgetHousing: 18000, budgetFlights: 4500, budgetShipping: 9000, budgetSettling: 3500,
@@ -268,7 +354,7 @@
           ],
         },
         {
-          id: 'expat-2', employeeId: 'EXP-2091', fullName: 'Kenji Sato', email: 'kenji.sato@techcorp.global',
+          id: 'expat-2', employeeId: 'EXP-2091', fullName: 'Kenji Sato', email: 'kenji.sato@nexamove.io',
           originCountry: 'Japan', hostCountry: 'United States', city: 'San Francisco', department: 'Product Design',
           jobTitle: 'Lead UX Researcher', status: 'ACTIVE', schengenUsedDays: 18,
           budgetHousing: 25000, budgetFlights: 6000, budgetShipping: 12000, budgetSettling: 5000,
@@ -277,7 +363,7 @@
           expenseClaims: [{ id: 'exp-3', title: 'Executive Housing - Bay Area', category: 'TEMPORARY_HOUSING', amount: 14200, currency: 'USD', amountInUSD: 14200, vendor: 'Oakwood Corporate Housing', status: 'APPROVED' }],
         },
         {
-          id: 'expat-3', employeeId: 'EXP-3108', fullName: 'Priya Sharma', email: 'priya.sharma@techcorp.global',
+          id: 'expat-3', employeeId: 'EXP-3108', fullName: 'Priya Sharma', email: 'priya.sharma@nexamove.io',
           originCountry: 'India', hostCountry: 'Germany', city: 'Munich', department: 'Data Engineering',
           jobTitle: 'Senior ML Specialist', status: 'ACTIVE', schengenUsedDays: 72,
           budgetHousing: 16000, budgetFlights: 3500, budgetShipping: 8000, budgetSettling: 3000,
@@ -352,14 +438,14 @@
 
     let state = JSON.parse(JSON.stringify(FALLBACK_STATE));
     let apiOnline = false;
-    let session = { authenticated: false, role: 'ADMIN', email: 'ops.admin@meridianos.io' };
+    let isRegisterMode = false;
+    let session = { authenticated: false, role: 'ADMIN', email: 'ops.admin@nexamove.io' };
     let currentPage = 'dashboard';
     let selectedExpatId = 'expat-1';
     let currentSlide = 0;
     let partnerFilter = 'ALL';
     let partnerSearch = '';
     let taskFilter = 'ALL';
-
     let wfaState = { targetCountry: 'Germany', plannedDays: 21, activity: 'REMOTE_WORK' };
     let costState = { city: 'London (UK)', tier: 'LONG_TERM', family: 'COUPLE', baseSalary: 120000, taxEqualized: true };
 
@@ -386,8 +472,8 @@
       }
       const authBadge = document.getElementById('authApiBadge');
       if (authBadge) {
-        authBadge.textContent = apiOnline ? '● Live API Online' : '● Offline Demo Mode';
-        authBadge.className = apiOnline ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold';
+        authBadge.textContent = apiOnline ? '● Live API Online' : '● Local Demo Mode';
+        authBadge.className = apiOnline ? 'font-bold text-emerald-300' : 'font-bold text-amber-300';
       }
       if (state.expatriates.length && !state.expatriates.some(e => e.id === selectedExpatId)) {
         selectedExpatId = state.expatriates[0].id;
@@ -428,13 +514,39 @@
 
     function selectAuthRole(role) {
       session.role = role;
-      document.getElementById('authEmail').value = role === 'ADMIN' ? 'ops.admin@meridianos.io' : 'elena.rostova@techcorp.global';
+      document.getElementById('authEmail').value = role === 'ADMIN' ? 'ops.admin@nexamove.io' : 'elena.rostova@nexamove.io';
       document.getElementById('authRoleAdmin').className = role === 'ADMIN'
-        ? 'p-3 rounded-xl border text-left transition bg-indigo-600/20 border-indigo-500 text-white'
-        : 'p-3 rounded-xl border text-left transition bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700';
+        ? 'py-2 rounded-lg text-xs font-bold bg-white text-nexa-blue shadow-sm transition'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
       document.getElementById('authRoleUser').className = role === 'USER'
-        ? 'p-3 rounded-xl border text-left transition bg-emerald-600/20 border-emerald-500 text-white'
-        : 'p-3 rounded-xl border text-left transition bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700';
+        ? 'py-2 rounded-lg text-xs font-bold bg-white text-nexa-teal shadow-sm transition'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('authPassword');
+      const btn = document.getElementById('eyeToggleBtn');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    }
+
+    function toggleRegisterMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById('authHeading').textContent = isRegisterMode ? 'Create account' : 'Welcome back';
+      document.getElementById('authSubmitBtn').textContent = isRegisterMode ? 'Register' : 'Log in';
+      document.getElementById('authSwitchPrompt').textContent = isRegisterMode ? 'Already have an account?' : "Don't have an account?";
+      document.getElementById('authSwitchLink').textContent = isRegisterMode ? 'Log in' : 'Register';
+    }
+
+    function socialLogin(provider) {
+      session.email = session.role === 'ADMIN' ? `admin.${provider.toLowerCase()}@nexamove.io` : `expat.${provider.toLowerCase()}@nexamove.io`;
+      session.authenticated = true;
+      currentPage = session.role === 'ADMIN' ? 'dashboard' : 'employee_visa';
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      renderApp();
+      showToast(`Signed in with ${provider}`);
     }
 
     function handleLogin(e) {
@@ -483,9 +595,7 @@
     }
 
     function openModal(id) {
-      if (id === 'travelModal') {
-        document.getElementById('inTrCountry').value = getExpat().hostCountry;
-      }
+      if (id === 'travelModal') document.getElementById('inTrCountry').value = getExpat().hostCountry;
       document.getElementById(id).classList.remove('hidden');
     }
 
@@ -497,31 +607,35 @@
       document.getElementById('sidebarRoleLabel').textContent = session.role === 'ADMIN' ? 'Admin Portal' : 'Expat Self-Service';
       document.getElementById('sessionEmailText').textContent = session.email;
       document.getElementById('syncStatusText').textContent = apiOnline ? '● Live API Connected' : '● Local Sync Mode';
-      document.getElementById('syncStatusText').className = apiOnline ? 'text-[10px] text-emerald-400 font-semibold' : 'text-[10px] text-amber-400 font-semibold';
+      document.getElementById('syncStatusText').className = apiOnline ? 'text-[10px] text-emerald-600 font-semibold' : 'text-[10px] text-amber-600 font-semibold';
 
       document.getElementById('switchAdminBtn').className = session.role === 'ADMIN'
-        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 text-white'
-        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white';
+        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm'
+        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800';
       document.getElementById('switchUserBtn').className = session.role === 'USER'
-        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white'
-        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white';
+        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-teal shadow-sm'
+        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800';
 
       const sel = document.getElementById('expatSelector');
       sel.innerHTML = state.expatriates.map(e => `<option value="${esc(e.id)}" ${e.id === selectedExpatId ? 'selected' : ''}>${esc(e.fullName)} (${esc(e.hostCountry)})</option>`).join('');
 
-      const unread = state.notifications.filter(n => !n.read).length;
-      document.getElementById('unreadBadge').textContent = unread;
+      document.getElementById('unreadBadge').textContent = state.notifications.filter(n => !n.read).length;
 
       const visiblePages = session.role === 'ADMIN'
         ? NAV_PAGES
         : NAV_PAGES.filter(p => ['employee_visa', 'sops_docs', 'escalations', 'notifications'].includes(p.id));
 
       document.getElementById('sidebarNav').innerHTML = visiblePages.map(p => `
-        <button onclick="navigate('${p.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${currentPage === p.id ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' : 'text-slate-400 hover:bg-slate-800/70 hover:text-white'}">
+        <button onclick="navigate('${p.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${currentPage === p.id ? 'bg-blue-50 text-nexa-blue border border-blue-100' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}">
           <span>${p.label}</span>
-          <span class="text-[10px] font-mono opacity-60">${p.num}</span>
+          <span class="text-[10px] font-mono ${currentPage === p.id ? 'text-nexa-blue' : 'text-slate-400'}">${p.num}</span>
         </button>
       `).join('');
+
+      ['dashboard', 'ops_team', 'relocations', 'tasks_kpis'].forEach(k => {
+        const el = document.getElementById(`mTab-${k}`);
+        if (el) el.className = `flex flex-col items-center gap-0.5 ${currentPage === k ? 'text-nexa-blue font-bold' : 'text-slate-500'}`;
+      });
 
       const meta = NAV_PAGES.find(p => p.id === currentPage) || NAV_PAGES[0];
       document.getElementById('pageEyebrow').textContent = meta.eyebrow;
@@ -550,50 +664,106 @@
     function renderDashboard() {
       const doneOps = state.ops.dailyActivities.filter(a => a.done).length;
       const syncedDepts = state.ops.departments.filter(d => d.status === 'SYNCED').length;
-      const openTasks = state.ops.tasks.filter(t => !t.done).length;
-      const openInc = state.ops.issues.filter(i => i.status !== 'RESOLVED').length;
-      const critVisas = state.expatriates.filter(e => e.workPermits[0] && daysLeft(e.workPermits[0].expiryDate) <= 30).length;
-      const pendingClaims = state.expatriates.reduce((s, e) => s + e.expenseClaims.filter(c => c.status === 'PENDING').length, 0);
+      const doneTasks = state.ops.tasks.filter(t => t.done).length;
+      const slaCompliance = state.ops.tasks.length ? Math.max(94, Math.min(99, Math.round(92 + (doneTasks / state.ops.tasks.length) * 8))) : 98;
+      const totalEmployees = 128 + Math.max(0, state.expatriates.length - 3);
+      const inRelocation = 24 + Math.max(0, state.expatriates.length - 3);
+      const displayName = session.role === 'ADMIN' ? 'Admin' : session.email.split('@')[0];
 
       return `
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div onclick="navigate('ops_team')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Daily Ops</p>
-            <p class="text-2xl font-extrabold text-white mt-1">${doneOps}/${state.ops.dailyActivities.length}</p>
-            <p class="text-[10px] text-emerald-400 mt-1">${syncedDepts}/5 Depts Synced</p>
+        <div>
+          <div class="nexa-hero-bg rounded-3xl px-6 pt-6 pb-14 text-white shadow-lg flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="h-14 w-14 rounded-full bg-white/20 border-2 border-white/80 flex items-center justify-center font-extrabold text-lg">
+                ${esc(displayName.slice(0, 2).toUpperCase())}
+              </div>
+              <div>
+                <h3 class="text-2xl font-extrabold tracking-tight">Hello, ${esc(displayName)}!</h3>
+                <p class="text-sm text-blue-100 mt-0.5">Good Morning • NexaMove Operations Overview</p>
+              </div>
+            </div>
+            <button onclick="navigate('notifications')" class="h-11 w-11 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg transition">🔔</button>
           </div>
-          <div onclick="navigate('sla')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Platform SLA</p>
-            <p class="text-2xl font-extrabold text-emerald-400 mt-1">99.96%</p>
-            <p class="text-[10px] text-rose-400 mt-1">${critVisas} Critical Visa(s)</p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 -mt-9 px-2 sm:px-4">
+            <div onclick="navigate('clients_vendors')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">👥</div>
+              <div class="text-2xl font-extrabold text-slate-900">${totalEmployees}</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Total Employees</div>
+            </div>
+            <div onclick="navigate('relocations')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">✈</div>
+              <div class="text-2xl font-extrabold text-slate-900">${inRelocation}</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">In Relocation</div>
+            </div>
+            <div onclick="navigate('sla')" class="cursor-pointer nexa-card hover:border-emerald-400 rounded-2xl p-5 transition">
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-3">⏻</div>
+              <div class="text-2xl font-extrabold text-slate-900">99.96%</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Platform Uptime</div>
+            </div>
+            <div onclick="navigate('sla')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">🛡</div>
+              <div class="text-2xl font-extrabold text-slate-900">${slaCompliance}%</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">SLA Compliance</div>
+            </div>
           </div>
-          <div onclick="navigate('clients_vendors')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Clients & Vendors</p>
-            <p class="text-2xl font-extrabold text-amber-400 mt-1">${state.ops.partners.length}</p>
-            <p class="text-[10px] text-slate-400 mt-1">${state.ops.partners.filter(p => p.status === 'VERIFIED').length} Verified KYB</p>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">Quick Actions</h3>
+            <button onclick="navigate('tasks_kpis')" class="text-xs font-bold text-nexa-blue hover:underline">View All →</button>
           </div>
-          <div onclick="navigate('tasks_kpis')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Open Tasks</p>
-            <p class="text-2xl font-extrabold text-purple-400 mt-1">${openTasks}</p>
-            <p class="text-[10px] text-slate-400 mt-1">98% On-Time SLA</p>
-          </div>
-          <div onclick="navigate('escalations')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Escalations</p>
-            <p class="text-2xl font-extrabold text-rose-400 mt-1">${openInc}</p>
-            <p class="text-[10px] text-pink-400 mt-1">CSAT 4.88 / 5.0</p>
-          </div>
-          <div onclick="navigate('relocations')" class="cursor-pointer bg-slate-900 border border-slate-800 hover:border-indigo-500 p-4 rounded-2xl transition">
-            <p class="text-[11px] text-slate-400">Pending Claims</p>
-            <p class="text-2xl font-extrabold text-sky-400 mt-1">${pendingClaims}</p>
-            <p class="text-[10px] text-slate-400 mt-1">${state.expatriates.length} Active Expats</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <button onclick="navigate('tasks_kpis')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
+              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">☑</span>
+              <span class="text-xs font-bold text-slate-800">Add Task</span>
+            </button>
+            <button onclick="navigate('reports')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
+              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">📊</span>
+              <span class="text-xs font-bold text-slate-800">View Reports</span>
+            </button>
+            <button onclick="navigate('escalations')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
+              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">◎</span>
+              <span class="text-xs font-bold text-slate-800">Track Issue</span>
+            </button>
+            <button onclick="navigate('ops_team')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
+              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">↻</span>
+              <span class="text-xs font-bold text-slate-800">Team Sync</span>
+            </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Recent Activity</h3>
+            <div onclick="navigate('relocations')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">✈</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">Relocation request approved</div>
+                <div class="text-xs text-slate-500">2 min ago</div>
+              </div>
+            </div>
+            <div onclick="navigate('ops_team')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">✓</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">${doneOps}/${state.ops.dailyActivities.length} shift ops • ${syncedDepts}/5 teams synced</div>
+                <div class="text-xs text-slate-500">14 min ago</div>
+              </div>
+            </div>
+            <div onclick="navigate('reports')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
+              <div class="h-10 w-10 rounded-xl bg-teal-50 text-nexa-teal flex items-center justify-center text-lg font-bold">📑</div>
+              <div>
+                <div class="text-sm font-bold text-slate-900">12-Pager Executive Deck ready</div>
+                <div class="text-xs text-slate-500">Updated live</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-4">
-              <h3 class="text-sm font-extrabold text-white">Active Global Mobility Fleet</h3>
-              <button onclick="navigate('relocations')" class="text-xs font-bold text-indigo-400 hover:text-indigo-300">Manage All →</button>
+              <h3 class="text-base font-extrabold text-slate-900">Active Global Mobility Fleet</h3>
+              <button onclick="navigate('relocations')" class="text-xs font-bold text-nexa-blue hover:underline">Manage All →</button>
             </div>
             <div class="space-y-3">
               ${state.expatriates.map(exp => {
@@ -601,45 +771,22 @@
                 const d = daysLeft(p.expiryDate);
                 const hDays = hostDaysFor(exp);
                 return `
-                  <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap justify-between items-center gap-3">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3">
                     <div>
                       <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-mono text-indigo-400">${esc(exp.employeeId)}</span>
-                        <span class="text-sm font-bold text-white">${esc(exp.fullName)}</span>
+                        <span class="text-[11px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)}</span>
+                        <span class="text-sm font-bold text-slate-900">${esc(exp.fullName)}</span>
                       </div>
-                      <p class="text-xs text-slate-400 mt-0.5">${esc(exp.originCountry)} → ${esc(exp.hostCountry)} (${esc(exp.city)}) • ${esc(p.permitType || 'Permit')}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">${esc(exp.originCountry)} → ${esc(exp.hostCountry)} (${esc(exp.city)}) • ${esc(p.permitType || 'Permit')}</p>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'}">${d}d Visa</span>
-                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${hDays >= 183 ? 'bg-rose-500/20 text-rose-400' : 'bg-sky-500/15 text-sky-400'}">${hDays}/183d Tax</span>
-                      <button onclick="selectExpat('${esc(exp.id)}');navigate('employee_visa')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">Open</button>
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${d}d Visa</span>
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${hDays >= 183 ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${hDays}/183d Tax</span>
+                      <button onclick="selectExpat('${esc(exp.id)}');navigate('employee_visa')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-nexa-blue text-xs font-bold text-slate-700">Open</button>
                     </div>
                   </div>
                 `;
               }).join('')}
-            </div>
-          </div>
-
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <h3 class="text-sm font-extrabold text-white mb-4">Quick Command Actions</h3>
-              <div class="space-y-2.5">
-                <button onclick="navigate('reports')" class="w-full p-3 rounded-xl bg-indigo-600/15 border border-indigo-500/30 hover:bg-indigo-600/25 text-left">
-                  <div class="text-xs font-bold text-indigo-300">Open 12-Pager Business Deck</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Executive slides + 1-click daily ops report</div>
-                </button>
-                <button onclick="navigate('relocations')" class="w-full p-3 rounded-xl bg-emerald-600/15 border border-emerald-500/30 hover:bg-emerald-600/25 text-left">
-                  <div class="text-xs font-bold text-emerald-300">Launch Cost & Tax Gross-Up Simulator</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Model corridor budgets (Equus / Topia Plan)</div>
-                </button>
-                <button onclick="navigate('employee_visa')" class="w-full p-3 rounded-xl bg-sky-600/15 border border-sky-500/30 hover:bg-sky-600/25 text-left">
-                  <div class="text-xs font-bold text-sky-300">Run Pre-Travel WFA & Schengen Check</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Instant Green/Amber/Red risk verdict</div>
-                </button>
-              </div>
-            </div>
-            <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-slate-400">
-              All 9 Operations Mandates active and synchronized across Admin & Expat portals.
             </div>
           </div>
         </div>
@@ -652,53 +799,53 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-3">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">Mandate 01 • Daily Execution</p>
-                <h3 class="text-base font-extrabold text-white">Daily Operational Checklist</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 01 • Daily Execution</p>
+                <h3 class="text-base font-extrabold text-slate-900">Daily Operational Checklist</h3>
               </div>
-              <span class="text-sm font-extrabold text-emerald-400">${pct}%</span>
+              <span class="text-sm font-extrabold text-emerald-600">${pct}%</span>
             </div>
-            <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden mb-4">
-              <div class="bg-emerald-500 h-full" style="width:${pct}%"></div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-4">
+              <div class="bg-nexa-blue h-full" style="width:${pct}%"></div>
             </div>
             <form onsubmit="addDailyActivity(event)" class="flex gap-2 mb-4">
-              <input id="inActTitle" placeholder="Add new daily operational checkpoint..." required class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">+ Add</button>
+              <input id="inActTitle" placeholder="Add new daily operational checkpoint..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2.5 text-xs text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-xs font-bold text-white">+ Add</button>
             </form>
             <div class="space-y-2">
               ${state.ops.dailyActivities.map(a => `
-                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border ${a.done ? 'border-emerald-500/30' : 'border-slate-800'} cursor-pointer">
+                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border ${a.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} cursor-pointer">
                   <div class="flex items-center gap-2.5">
-                    <input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleActivity('${esc(a.id)}')" class="accent-indigo-500 h-4 w-4" />
-                    <span class="text-xs ${a.done ? 'line-through text-slate-500' : 'text-slate-200 font-medium'}">${esc(a.title)}</span>
+                    <input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleActivity('${esc(a.id)}')" class="accent-nexa-blue h-4 w-4" />
+                    <span class="text-xs ${a.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${esc(a.title)}</span>
                   </div>
-                  <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">${esc(a.owner)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500">${esc(a.owner)}</span>
                 </label>
               `).join('')}
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-4">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Mandate 02 • Cross-Functional Bridge</p>
-                <h3 class="text-base font-extrabold text-white">Tech, Sales, Marketing, HR & Support</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Mandate 02 • Cross-Functional Bridge</p>
+                <h3 class="text-base font-extrabold text-slate-900">Tech, Sales, Marketing, HR & Support</h3>
               </div>
-              <button onclick="syncAllDepts()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold border border-sky-500/30">Sync All</button>
+              <button onclick="syncAllDepts()" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-nexa-blue text-xs font-bold">Sync All</button>
             </div>
             <div class="space-y-2.5">
               ${state.ops.departments.map(d => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="text-xs font-bold text-white">${esc(d.dept)}</span>
-                      <span class="text-[10px] text-slate-500">Lead: ${esc(d.lead)}</span>
+                      <span class="text-xs font-bold text-slate-900">${esc(d.dept)}</span>
+                      <span class="text-[11px] text-slate-500">Lead: ${esc(d.lead)}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(d.note)}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${esc(d.note)}</p>
                   </div>
-                  <button onclick="toggleDept('${esc(d.id)}')" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${d.status === 'SYNCED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+                  <button onclick="toggleDept('${esc(d.id)}')" class="px-3 py-1 rounded-full text-[10px] font-extrabold ${d.status === 'SYNCED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
                     ${d.status === 'SYNCED' ? 'SYNCED' : 'ACTION NEEDED'}
                   </button>
                 </div>
@@ -712,22 +859,22 @@
     function renderSla() {
       const metrics = [
         { name: 'Platform API Uptime', val: 99.96, label: '99.96% (Target 99.9%)' },
-        { name: 'Workflow Execution Efficiency', val: 97, label: '97.4% (Target 95%)' },
+        { name: 'Workflow Execution Efficiency', val: 98, label: '98.0% (Target 95%)' },
         { name: 'Automated Vendor Handoff SLA', val: 95, label: '95.2% (Target 90%)' },
         { name: 'P0 Escalation Response (<15m)', val: 100, label: '100% Compliant' },
       ];
       return `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Mandate 03 • Platform Telemetry</p>
-          <h3 class="text-base font-extrabold text-white mb-4">Service Delivery & Operational Efficiency</h3>
+        <div class="nexa-card rounded-2xl p-6">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 03 • Platform Telemetry</p>
+          <h3 class="text-base font-extrabold text-slate-900 mb-4">Service Delivery & Operational Efficiency</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${metrics.map(m => `
-              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
                 <div class="flex justify-between text-xs mb-2">
-                  <span class="text-slate-300 font-semibold">${m.name}</span>
-                  <span class="text-emerald-400 font-bold">${m.label}</span>
+                  <span class="text-slate-700 font-semibold">${m.name}</span>
+                  <span class="text-emerald-600 font-bold">${m.label}</span>
                 </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                   <div class="bg-emerald-500 h-full" style="width:${Math.min(100, m.val)}%"></div>
                 </div>
               </div>
@@ -747,25 +894,25 @@
               { k: 'submittedToGovt', label: '4. Govt Submitted', v: p.submittedToGovt },
             ];
             return `
-              <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+              <div class="nexa-card rounded-2xl p-5 flex flex-col justify-between">
                 <div>
                   <div class="flex justify-between items-start mb-3">
                     <div>
-                      <span class="text-[10px] font-mono text-indigo-400">${esc(exp.employeeId)} • ${esc(p.permitNumber)}</span>
-                      <h4 class="text-base font-extrabold text-white">${esc(exp.fullName)}</h4>
-                      <p class="text-xs text-slate-400">${esc(p.permitType)}</p>
+                      <span class="text-[10px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)} • ${esc(p.permitNumber)}</span>
+                      <h4 class="text-base font-extrabold text-slate-900">${esc(exp.fullName)}</h4>
+                      <p class="text-xs text-slate-500">${esc(p.permitType)}</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'}">${d}d left</span>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${d}d left</span>
                   </div>
                   <div class="grid grid-cols-2 gap-2 my-4">
                     ${steps.map(st => `
-                      <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="p-2.5 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
+                      <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="p-2.5 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-nexa-blue'}">
                         ${st.v ? '✓ ' : '○ '}${st.label}
                       </button>
                     `).join('')}
                   </div>
                 </div>
-                <p class="text-[11px] text-slate-400 italic border-t border-slate-800 pt-3">"${esc(p.counselNotes)}"</p>
+                <p class="text-[11px] text-slate-500 italic border-t border-slate-100 pt-3">"${esc(p.counselNotes)}"</p>
               </div>
             `;
           }).join('')}
@@ -782,38 +929,38 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Mandate 04 • Onboarding</p>
-            <h3 class="text-base font-extrabold text-white mb-4">Onboard Client / Vendor</h3>
-            <form onsubmit="addPartner(event)" class="space-y-3 text-sm">
-              <input id="inPrtName" placeholder="Organization Name *" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs" />
-              <select id="inPrtType" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs">
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 04 • Onboarding</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Onboard Client / Vendor</h3>
+            <form onsubmit="addPartner(event)" class="space-y-3 text-xs">
+              <input id="inPrtName" placeholder="Organization Name *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+              <select id="inPrtType" class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
                 <option value="Client">Enterprise Client</option>
                 <option value="Vendor">Relocation Vendor</option>
                 <option value="Partner">Legal / Mobility Partner</option>
               </select>
-              <input id="inPrtCat" placeholder="Category (e.g. Housing, Freight, Legal)" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs" />
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">Start 48h KYB Onboarding</button>
+              <input id="inPrtCat" placeholder="Category (e.g. Housing, Freight, Legal)" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white font-bold">Start 48h KYB Onboarding</button>
             </form>
           </div>
 
-          <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-              <input value="${esc(partnerSearch)}" oninput="partnerSearch=this.value;renderApp()" placeholder="Search clients, vendors, categories..." class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white flex-1 min-w-[200px]" />
+              <input value="${esc(partnerSearch)}" oninput="partnerSearch=this.value;renderApp()" placeholder="Search clients, vendors, categories..." class="bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none flex-1 min-w-[200px]" />
               <div class="flex gap-1.5">
                 ${['ALL', 'Client', 'Vendor', 'Partner'].map(t => `
-                  <button onclick="partnerFilter='${t}';renderApp()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${partnerFilter === t ? 'bg-indigo-600 text-white' : 'bg-slate-950 text-slate-400 border border-slate-800'}">${t}</button>
+                  <button onclick="partnerFilter='${t}';renderApp()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${partnerFilter === t ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${t}</button>
                 `).join('')}
               </div>
             </div>
             <div class="space-y-2.5">
               ${filtered.map(p => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
                   <div>
-                    <div class="text-sm font-bold text-white">${esc(p.name)}</div>
-                    <div class="text-xs text-slate-400">${esc(p.type)} • ${esc(p.category)} • SLA ${esc(p.sla)}</div>
+                    <div class="text-sm font-bold text-slate-900">${esc(p.name)}</div>
+                    <div class="text-xs text-slate-500">${esc(p.type)} • ${esc(p.category)} • SLA ${esc(p.sla)}</div>
                   </div>
-                  <button onclick="togglePartner('${esc(p.id)}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold ${p.status === 'VERIFIED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+                  <button onclick="togglePartner('${esc(p.id)}')" class="px-3 py-1 rounded-full text-[11px] font-bold ${p.status === 'VERIFIED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
                     ${p.status === 'VERIFIED' ? 'VERIFIED' : 'APPROVE KYB'}
                   </button>
                 </div>
@@ -831,52 +978,52 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-400">Mandate 05 • Assign Task</p>
-            <h3 class="text-base font-extrabold text-white mb-4">Create Operational Task</h3>
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 05 • Assign Task</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Create Operational Task</h3>
             <form onsubmit="addTask(event)" class="space-y-3 text-xs">
-              <input id="inTaskTitle" placeholder="Task description *" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
-              <input id="inTaskAssignee" placeholder="Assignee (e.g. Ops Lead)" value="Ops Coordinator" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+              <input id="inTaskTitle" placeholder="Task description *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+              <input id="inTaskAssignee" placeholder="Assignee" value="Ops Coordinator" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
               <div class="grid grid-cols-2 gap-2">
-                <select id="inTaskPriority" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white">
+                <select id="inTaskPriority" class="bg-nexa-input rounded-xl px-3 py-2.5 text-slate-900 outline-none">
                   <option value="CRITICAL">CRITICAL</option>
                   <option value="HIGH" selected>HIGH</option>
                   <option value="MEDIUM">MEDIUM</option>
                 </select>
-                <input id="inTaskDue" placeholder="Due" value="Tomorrow" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-white" />
+                <input id="inTaskDue" placeholder="Due" value="Tomorrow" class="bg-nexa-input rounded-xl px-3 py-2.5 text-slate-900 outline-none" />
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold">Assign Task</button>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white font-bold">Assign Task</button>
             </form>
           </div>
 
-          <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
               <div>
-                <h3 class="text-base font-extrabold text-white">Team Productivity & KPI Queue</h3>
-                <p class="text-xs text-slate-400">${done} of ${state.ops.tasks.length} deliverables completed (${pct}% velocity)</p>
+                <h3 class="text-base font-extrabold text-slate-900">Team Productivity & KPI Queue</h3>
+                <p class="text-xs text-slate-500">${done} of ${state.ops.tasks.length} deliverables completed (${pct}% velocity)</p>
               </div>
               <div class="flex gap-1.5">
                 ${['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'].map(f => `
-                  <button onclick="taskFilter='${f}';renderApp()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${taskFilter === f ? 'bg-purple-600 text-white' : 'bg-slate-950 text-slate-400 border border-slate-800'}">${f}</button>
+                  <button onclick="taskFilter='${f}';renderApp()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${taskFilter === f ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${f}</button>
                 `).join('')}
               </div>
             </div>
-            <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden mb-4">
-              <div class="bg-purple-500 h-full" style="width:${pct}%"></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
+              <div class="bg-nexa-blue h-full" style="width:${pct}%"></div>
             </div>
             <div class="space-y-2">
               ${visible.map(t => `
-                <div class="p-3 rounded-xl bg-slate-950 border ${t.done ? 'border-emerald-500/30' : 'border-slate-800'} flex items-center justify-between gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border ${t.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} flex items-center justify-between gap-3">
                   <label class="flex items-center gap-3 cursor-pointer flex-1">
-                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" class="accent-purple-500 h-4 w-4" />
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" class="accent-nexa-blue h-4 w-4" />
                     <div>
-                      <div class="text-xs font-bold ${t.done ? 'line-through text-slate-500' : 'text-white'}">${esc(t.title)}</div>
-                      <div class="text-[11px] text-slate-400">${esc(t.assignee)} • Due: ${esc(t.due)}</div>
+                      <div class="text-xs font-bold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${esc(t.title)}</div>
+                      <div class="text-[11px] text-slate-500">${esc(t.assignee)} • Due: ${esc(t.due)}</div>
                     </div>
                   </label>
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${t.priority === 'CRITICAL' ? 'bg-rose-500/20 text-rose-400' : 'bg-purple-500/20 text-purple-300'}">${esc(t.priority)}</span>
-                    <button onclick="deleteTask('${esc(t.id)}')" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-1.5">✕</button>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${t.priority === 'CRITICAL' ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-nexa-blue'}">${esc(t.priority)}</span>
+                    <button onclick="deleteTask('${esc(t.id)}')" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-1.5">✕</button>
                   </div>
                 </div>
               `).join('')}
@@ -889,29 +1036,29 @@
     function renderEscalations() {
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Mandate 06 • Incident Command</p>
-            <h3 class="text-base font-extrabold text-white mb-4">P0 / P1 / P2 Operational Escalations</h3>
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Mandate 06 • Incident Command</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">P0 / P1 / P2 Operational Escalations</h3>
             <form onsubmit="addIssue(event)" class="flex flex-wrap gap-2 mb-4">
-              <input id="inIncTitle" placeholder="Log issue or critical blocker..." required class="flex-1 min-w-[180px] bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
-              <select id="inIncSev" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white">
+              <input id="inIncTitle" placeholder="Log issue or critical blocker..." required class="flex-1 min-w-[180px] bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
+              <select id="inIncSev" class="bg-nexa-input rounded-xl px-2.5 py-2 text-xs text-slate-900 outline-none">
                 <option value="P0">P0</option>
                 <option value="P1" selected>P1</option>
                 <option value="P2">P2</option>
               </select>
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Escalate</button>
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Escalate</button>
             </form>
             <div class="space-y-2.5">
               ${state.ops.issues.map(i => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${i.severity === 'P0' ? 'bg-rose-600 text-white' : i.severity === 'P1' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-300'}">${esc(i.severity)}</span>
-                      <span class="text-xs font-bold text-white">${esc(i.title)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${i.severity === 'P0' ? 'bg-rose-600 text-white' : i.severity === 'P1' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${esc(i.severity)}</span>
+                      <span class="text-xs font-bold text-slate-900">${esc(i.title)}</span>
                     </div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(i.id)} • ${esc(i.owner)} • ${esc(i.status)}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${esc(i.id)} • ${esc(i.owner)} • ${esc(i.status)}</p>
                   </div>
-                  <button onclick="toggleIssue('${esc(i.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${i.status === 'RESOLVED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-slate-800 hover:bg-slate-700 text-white'}">
+                  <button onclick="toggleIssue('${esc(i.id)}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${i.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-white border border-slate-200 hover:border-nexa-blue text-slate-700'}">
                     ${i.status === 'RESOLVED' ? '✓ Resolved' : 'Resolve'}
                   </button>
                 </div>
@@ -919,26 +1066,26 @@
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-4">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400">Mandate 08 • CX & After-Sales</p>
-                <h3 class="text-base font-extrabold text-white">Customer Support & Complaints</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Mandate 08 • CX & After-Sales</p>
+                <h3 class="text-base font-extrabold text-slate-900">Customer Support & Complaints</h3>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-pink-500/15 text-pink-300">CSAT 4.88 / 5.0</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-nexa-teal">CSAT 4.88 / 5.0</span>
             </div>
             <form onsubmit="addCxTicket(event)" class="flex gap-2 mb-4">
-              <input id="inCxTopic" placeholder="Raise support or after-sales ticket..." required class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold">+ Ticket</button>
+              <input id="inCxTopic" placeholder="Raise support or after-sales ticket..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Ticket</button>
             </form>
             <div class="space-y-2.5">
               ${state.ops.cxTickets.map(c => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
                   <div>
-                    <div class="text-xs font-bold text-white">${esc(c.client)} <span class="text-slate-500 font-normal">(${esc(c.id)})</span></div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.topic)}</p>
+                    <div class="text-xs font-bold text-slate-900">${esc(c.client)} <span class="text-slate-400 font-normal">(${esc(c.id)})</span></div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${esc(c.topic)}</p>
                   </div>
-                  <button onclick="toggleCxTicket('${esc(c.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${c.status === 'RESOLVED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/20 text-amber-300'}">
+                  <button onclick="toggleCxTicket('${esc(c.id)}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${c.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
                     ${esc(c.status)}
                   </button>
                 </div>
@@ -953,54 +1100,54 @@
       const exp = getExpat();
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-400">Mandate 07 • Process Standardization</p>
-            <h3 class="text-base font-extrabold text-white mb-4">Living SOP Repository</h3>
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Mandate 07 • Process Standardization</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Living SOP Repository</h3>
             <form onsubmit="addSop(event)" class="flex gap-2 mb-4">
-              <input id="inSopTitle" placeholder="Publish new SOP title..." required class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">+ Publish</button>
+              <input id="inSopTitle" placeholder="Publish new SOP title..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Publish</button>
             </form>
             <div class="space-y-2.5">
               ${state.ops.sops.map(s => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
                   <div>
-                    <span class="text-[10px] font-mono text-teal-400">${esc(s.code)} (${esc(s.version)})</span>
-                    <div class="text-xs font-bold text-white mt-0.5">${esc(s.title)}</div>
+                    <span class="text-[10px] font-mono font-bold text-nexa-teal">${esc(s.code)} (${esc(s.version)})</span>
+                    <div class="text-xs font-bold text-slate-900 mt-0.5">${esc(s.title)}</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-300">${esc(s.compliance)} Sign-Off</span>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-teal-50 text-nexa-teal">${esc(s.compliance)} Sign-Off</span>
                 </div>
               `).join('')}
             </div>
           </div>
 
           <div class="space-y-6">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Topia Go Upgrade • Encrypted Document Vault</p>
-              <h3 class="text-base font-extrabold text-white mb-4">${esc(exp.fullName)}'s Mobility Documents</h3>
+            <div class="nexa-card rounded-2xl p-6">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Topia Go Upgrade • Encrypted Document Vault</p>
+              <h3 class="text-base font-extrabold text-slate-900 mb-4">${esc(exp.fullName)}'s Mobility Documents</h3>
               <div class="space-y-2.5">
                 ${state.vault.documents.map(doc => `
-                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
                     <div>
-                      <div class="text-xs font-bold text-white">${esc(doc.name)}</div>
-                      <div class="text-[11px] text-slate-400">${esc(doc.meta)}</div>
+                      <div class="text-xs font-bold text-slate-900">${esc(doc.name)}</div>
+                      <div class="text-[11px] text-slate-500">${esc(doc.meta)}</div>
                     </div>
                     ${doc.status === 'VERIFIED'
-                      ? '<span class="text-[11px] font-extrabold text-emerald-400">✓ VERIFIED</span>'
-                      : `<button onclick="verifyVaultDoc('${esc(doc.id)}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">Upload & Verify</button>`
+                      ? '<span class="text-[11px] font-extrabold text-emerald-600">✓ VERIFIED</span>'
+                      : `<button onclick="verifyVaultDoc('${esc(doc.id)}')" class="px-3 py-1 rounded-lg bg-nexa-blue hover:bg-blue-700 text-white text-[11px] font-bold">Upload & Verify</button>`
                     }
                   </div>
                 `).join('')}
               </div>
             </div>
 
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">City Settling-In Playbook</p>
-              <h3 class="text-base font-extrabold text-white mb-3">Settling Into ${esc(exp.city)}, ${esc(exp.hostCountry)}</h3>
+            <div class="nexa-card rounded-2xl p-6">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">City Settling-In Playbook</p>
+              <h3 class="text-base font-extrabold text-slate-900 mb-3">Settling Into ${esc(exp.city)}, ${esc(exp.hostCountry)}</h3>
               <div class="space-y-2">
                 ${state.vault.checklist.map(c => `
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border ${c.done ? 'border-emerald-500/35' : 'border-slate-800'} cursor-pointer">
-                    <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleVaultCheck('${esc(c.id)}')" class="accent-emerald-500 h-4 w-4" />
-                    <span class="text-xs ${c.done ? 'line-through text-emerald-400' : 'text-slate-200'}">${esc(c.task)}</span>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border ${c.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} cursor-pointer">
+                    <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleVaultCheck('${esc(c.id)}')" class="accent-emerald-600 h-4 w-4" />
+                    <span class="text-xs ${c.done ? 'line-through text-emerald-700' : 'text-slate-700 font-medium'}">${esc(c.task)}</span>
                   </label>
                 `).join('')}
               </div>
@@ -1016,10 +1163,10 @@
       const openInc = state.ops.issues.filter(i => i.status !== 'RESOLVED').length;
       const pendingClaims = state.expatriates.reduce((s, e) => s + e.expenseClaims.filter(c => c.status === 'PENDING').length, 0);
       return [
-        `=== MERIDIAN OS DAILY OPERATIONAL REPORT (${new Date().toLocaleString()}) ===`,
+        `=== NEXAMOVE DAILY OPERATIONAL REPORT (${new Date().toLocaleString()}) ===`,
         `• Mandate 1 (Daily Execution): ${doneOps}/${state.ops.dailyActivities.length} checkpoints completed`,
         `• Mandate 2 (Cross-Dept Sync): ${state.ops.departments.filter(d => d.status === 'SYNCED').length}/5 departments synced`,
-        `• Mandate 3 (Platform SLA): 99.96% uptime | 97.4% workflow efficiency`,
+        `• Mandate 3 (Platform SLA): 99.96% uptime | 98% SLA compliance`,
         `• Mandate 4 (Clients & Vendors): ${state.ops.partners.filter(p => p.status === 'VERIFIED').length}/${state.ops.partners.length} verified KYB`,
         `• Mandate 5 (Tasks & KPIs): ${doneTasks}/${state.ops.tasks.length} tasks closed`,
         `• Mandate 6 (Escalations): ${openInc} open P0/P1/P2 incident(s)`,
@@ -1033,48 +1180,48 @@
       const slide = DECK_12[currentSlide];
       const reportText = buildDailyReportText();
       return `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="nexa-card rounded-2xl p-6">
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <div>
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">Mandate 09 • Daily Executive Digest</p>
-              <h3 class="text-base font-extrabold text-white">Daily Operational Report Generator</h3>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 09 • Daily Executive Digest</p>
+              <h3 class="text-base font-extrabold text-slate-900">Daily Operational Report Generator</h3>
             </div>
             <div class="flex gap-2">
-              <button onclick="copyReport()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Copy Report</button>
-              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Print / Save PDF</button>
+              <button onclick="copyReport()" class="px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Copy Report</button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Print / Save PDF</button>
             </div>
           </div>
-          <pre id="dailyReportBox" class="bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed">${esc(reportText)}</pre>
+          <pre id="dailyReportBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 whitespace-pre-wrap leading-relaxed">${esc(reportText)}</pre>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div class="nexa-card rounded-2xl p-6 space-y-5">
           <div class="flex flex-wrap justify-between items-center gap-3">
             <div>
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Executive Presentation Suite</p>
-              <h3 class="text-lg font-extrabold text-white">12-Pager Operations & Platform Business Deck</h3>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Executive Presentation Suite</p>
+              <h3 class="text-lg font-extrabold text-slate-900">12-Pager NexaMove Business Deck</h3>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="currentSlide=(currentSlide-1+12)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">← Prev</button>
-              <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-indigo-400">Page ${slide.page} / 12</span>
-              <button onclick="currentSlide=(currentSlide+1)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Next →</button>
+              <button onclick="currentSlide=(currentSlide-1+12)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">← Prev</button>
+              <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-nexa-blue text-xs font-mono font-bold">Page ${slide.page} / 12</span>
+              <button onclick="currentSlide=(currentSlide+1)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-xs font-bold text-white">Next →</button>
             </div>
           </div>
 
-          <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/40 border border-indigo-500/30 rounded-2xl p-6">
+          <div class="nexa-hero-bg rounded-2xl p-6 text-white shadow-md">
             <div class="flex justify-between items-center mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300">Slide ${slide.page} of 12 • ${esc(slide.tag)}</span>
-              <span class="text-xs font-mono font-bold text-emerald-400">${esc(slide.metric)}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-blue-100">Slide ${slide.page} of 12 • ${esc(slide.tag)}</span>
+              <span class="text-xs font-mono font-bold text-emerald-300">${esc(slide.metric)}</span>
             </div>
-            <h4 class="text-xl md:text-2xl font-extrabold text-white mb-4">${esc(slide.title)}</h4>
-            <ul class="space-y-2.5 text-sm text-slate-200">
-              ${slide.points.map(pt => `<li class="flex items-start gap-2.5"><span class="text-indigo-400 font-bold">✦</span><span>${esc(pt)}</span></li>`).join('')}
+            <h4 class="text-xl md:text-2xl font-extrabold mb-4">${esc(slide.title)}</h4>
+            <ul class="space-y-2.5 text-sm text-blue-50">
+              ${slide.points.map(pt => `<li class="flex items-start gap-2.5"><span class="text-teal-300 font-bold">✦</span><span>${esc(pt)}</span></li>`).join('')}
             </ul>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             ${DECK_12.map((s, idx) => `
-              <button onclick="currentSlide=${idx};renderApp()" class="p-2.5 rounded-xl border text-left transition ${idx === currentSlide ? 'bg-indigo-600/20 border-indigo-500 text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">
-                <div class="text-[10px] font-mono text-indigo-400">Page ${s.page}</div>
+              <button onclick="currentSlide=${idx};renderApp()" class="p-2.5 rounded-xl border text-left transition ${idx === currentSlide ? 'bg-blue-50 border-nexa-blue text-nexa-blue' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}">
+                <div class="text-[10px] font-mono font-bold">Page ${s.page}</div>
                 <div class="text-xs font-bold truncate mt-0.5">${esc(s.tag)}</div>
               </button>
             `).join('')}
@@ -1103,57 +1250,57 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-4">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Expense Approval Desk</p>
-                <h3 class="text-base font-extrabold text-white">Multi-Currency Relocation Claims</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Expense Approval Desk</p>
+                <h3 class="text-base font-extrabold text-slate-900">Multi-Currency Relocation Claims</h3>
               </div>
-              <button onclick="openModal('expenseModal')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ File Claim</button>
+              <button onclick="openModal('expenseModal')" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Claim</button>
             </div>
             <div class="space-y-2.5">
               ${allClaims.map(c => `
-                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap justify-between items-center gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3">
                   <div>
-                    <div class="text-xs font-bold text-white">${esc(c.title)} <span class="text-emerald-400">($${Number(c.amountInUSD).toLocaleString()})</span></div>
-                    <div class="text-[11px] text-slate-400">${esc(c.expatName)} • ${esc(c.vendor)} • ${esc(c.currency)} ${Number(c.amount).toLocaleString()}</div>
+                    <div class="text-xs font-bold text-slate-900">${esc(c.title)} <span class="text-emerald-600">($${Number(c.amountInUSD).toLocaleString()})</span></div>
+                    <div class="text-[11px] text-slate-500">${esc(c.expatName)} • ${esc(c.vendor)} • ${esc(c.currency)} ${Number(c.amount).toLocaleString()}</div>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.status === 'REIMBURSED' ? 'bg-emerald-500/20 text-emerald-300' : c.status === 'APPROVED' ? 'bg-sky-500/20 text-sky-300' : c.status === 'REJECTED' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${esc(c.status)}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.status === 'REIMBURSED' ? 'bg-emerald-100 text-emerald-700' : c.status === 'APPROVED' ? 'bg-blue-100 text-blue-700' : c.status === 'REJECTED' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${esc(c.status)}</span>
                     ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','APPROVED')" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Approve</button>` : ''}
-                    ${c.status !== 'REIMBURSED' && c.status !== 'REJECTED' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REIMBURSED')" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">Reimburse</button>` : ''}
-                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REJECTED')" class="px-2 py-1 rounded-lg bg-rose-600/80 text-white text-[10px] font-bold">Reject</button>` : ''}
+                    ${c.status !== 'REIMBURSED' && c.status !== 'REJECTED' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REIMBURSED')" class="px-2 py-1 rounded-lg bg-nexa-blue text-white text-[10px] font-bold">Reimburse</button>` : ''}
+                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REJECTED')" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Reject</button>` : ''}
                   </div>
                 </div>
               `).join('')}
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Equus / Topia Plan Engine</p>
-            <h3 class="text-base font-extrabold text-white mb-4">Cost & Tax Gross-Up Simulator</h3>
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Equus / Topia Plan Engine</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Cost & Tax Gross-Up Simulator</h3>
 
             <div class="space-y-3 text-xs">
               <div>
-                <label class="block text-[10px] font-bold text-slate-400 mb-1.5">HOST DESTINATION</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1.5">HOST DESTINATION</label>
                 <div class="flex flex-wrap gap-1.5">
                   ${Object.keys(CORRIDOR_BENCHMARKS).map(c => `
-                    <button onclick="costState.city='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${costState.city === c ? 'bg-emerald-600 text-white' : 'bg-slate-950 border border-slate-800 text-slate-400'}">${c}</button>
+                    <button onclick="costState.city='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${costState.city === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>
                   `).join('')}
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 mb-1">POLICY TIER</label>
-                  <select onchange="costState.tier=this.value;renderApp()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-white">
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">POLICY TIER</label>
+                  <select onchange="costState.tier=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
                     <option value="SHORT_TERM" ${costState.tier === 'SHORT_TERM' ? 'selected' : ''}>Short-Term (&lt;1 yr)</option>
                     <option value="LONG_TERM" ${costState.tier === 'LONG_TERM' ? 'selected' : ''}>Long-Term (1-3 yrs)</option>
                     <option value="PERMANENT" ${costState.tier === 'PERMANENT' ? 'selected' : ''}>Permanent Transfer</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 mb-1">HOUSEHOLD</label>
-                  <select onchange="costState.family=this.value;renderApp()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-white">
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">HOUSEHOLD</label>
+                  <select onchange="costState.family=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
                     <option value="SINGLE" ${costState.family === 'SINGLE' ? 'selected' : ''}>Single</option>
                     <option value="COUPLE" ${costState.family === 'COUPLE' ? 'selected' : ''}>Couple</option>
                     <option value="FAMILY" ${costState.family === 'FAMILY' ? 'selected' : ''}>Family</option>
@@ -1162,29 +1309,29 @@
               </div>
               <div class="flex items-center gap-3">
                 <div class="flex-1">
-                  <label class="block text-[10px] font-bold text-slate-400 mb-1">BASE SALARY (USD)</label>
-                  <input type="number" value="${costState.baseSalary}" onchange="costState.baseSalary=Number(this.value)||100000;renderApp()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">BASE SALARY (USD)</label>
+                  <input type="number" value="${costState.baseSalary}" onchange="costState.baseSalary=Number(this.value)||100000;renderApp()" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
                 </div>
                 <label class="flex items-center gap-2 pt-4 cursor-pointer">
-                  <input type="checkbox" ${costState.taxEqualized ? 'checked' : ''} onchange="costState.taxEqualized=this.checked;renderApp()" class="accent-emerald-500 h-4 w-4" />
-                  <span class="font-bold text-slate-200">Tax Gross-Up (${Math.round(m.bench.taxRate * 100)}%)</span>
+                  <input type="checkbox" ${costState.taxEqualized ? 'checked' : ''} onchange="costState.taxEqualized=this.checked;renderApp()" class="accent-nexa-blue h-4 w-4" />
+                  <span class="font-bold text-slate-700">Tax Gross-Up (${Math.round(m.bench.taxRate * 100)}%)</span>
                 </label>
               </div>
             </div>
 
-            <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-              <div class="flex justify-between"><span class="text-slate-400">Temporary Housing (${m.housingMonths} mos)</span><span class="font-bold text-white">$${m.housingCost.toLocaleString()}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">COLA Differential</span><span class="font-bold text-white">$${m.colaAllowance.toLocaleString()}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Flights & Household Freight</span><span class="font-bold text-white">$${m.flightsAndFreight.toLocaleString()}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Immigration & Legal Fees</span><span class="font-bold text-white">$${m.legalAndVisa.toLocaleString()}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Estimated Tax Gross-Up</span><span class="font-bold text-amber-400">+$${m.taxGrossUp.toLocaleString()}</span></div>
-              <div class="flex justify-between pt-2 border-t border-slate-800 text-sm">
-                <span class="font-extrabold text-emerald-400">TOTAL BUDGET</span>
-                <span class="font-black text-emerald-400">$${m.grandTotal.toLocaleString()}</span>
+            <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Temporary Housing (${m.housingMonths} mos)</span><span class="font-bold text-slate-900">$${m.housingCost.toLocaleString()}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">COLA Differential</span><span class="font-bold text-slate-900">$${m.colaAllowance.toLocaleString()}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Flights & Household Freight</span><span class="font-bold text-slate-900">$${m.flightsAndFreight.toLocaleString()}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Immigration & Legal Fees</span><span class="font-bold text-slate-900">$${m.legalAndVisa.toLocaleString()}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Estimated Tax Gross-Up</span><span class="font-bold text-amber-600">+$${m.taxGrossUp.toLocaleString()}</span></div>
+              <div class="flex justify-between pt-2 border-t border-slate-200 text-sm">
+                <span class="font-extrabold text-nexa-blue">TOTAL BUDGET</span>
+                <span class="font-black text-nexa-blue">$${m.grandTotal.toLocaleString()}</span>
               </div>
             </div>
 
-            <button onclick="lockCostProjection()" class="mt-4 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Approve & Lock Budget Projection</button>
+            <button onclick="lockCostProjection()" class="mt-4 w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Approve & Lock Budget Projection</button>
           </div>
         </div>
       `;
@@ -1210,54 +1357,54 @@
       const verdict = (isSchengenBreach || isTaxBreach || isPeRisk) ? 'RED' : (isPermitRisk || projSchengen > 75 || projTax > 150) ? 'AMBER' : 'GREEN';
 
       return `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <div class="nexa-card rounded-2xl p-6">
           <div class="flex flex-wrap justify-between items-start gap-4">
             <div>
-              <span class="text-[11px] font-mono text-indigo-400">${esc(exp.employeeId)} • ${esc(exp.department)}</span>
-              <h3 class="text-2xl font-extrabold text-white">${esc(exp.fullName)}</h3>
-              <p class="text-xs text-slate-400">${esc(exp.jobTitle)} • ${esc(exp.originCountry)} → ${esc(exp.hostCountry)} (${esc(exp.city)})</p>
+              <span class="text-[11px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)} • ${esc(exp.department)}</span>
+              <h3 class="text-2xl font-extrabold text-slate-900">${esc(exp.fullName)}</h3>
+              <p class="text-xs text-slate-500">${esc(exp.jobTitle)} • ${esc(exp.originCountry)} → ${esc(exp.hostCountry)} (${esc(exp.city)})</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="openModal('travelModal')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ Log Stay Days</button>
-              <button onclick="openModal('expenseModal')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ File Expense</button>
+              <button onclick="openModal('travelModal')" class="px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">+ Log Stay Days</button>
+              <button onclick="openModal('expenseModal')" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Expense</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-400">183-Day OECD Tax Presence</span>
-                <span class="font-bold ${hDays >= 183 ? 'text-rose-400' : 'text-sky-400'}">${hDays} / 183d</span>
+                <span class="text-slate-600 font-medium">183-Day OECD Tax Presence</span>
+                <span class="font-bold ${hDays >= 183 ? 'text-rose-600' : 'text-nexa-blue'}">${hDays} / 183d</span>
               </div>
-              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                <div class="${hDays >= 183 ? 'bg-rose-500' : 'bg-sky-500'} h-full" style="width:${Math.min(100, Math.round((hDays / 183) * 100))}%"></div>
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div class="${hDays >= 183 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full" style="width:${Math.min(100, Math.round((hDays / 183) * 100))}%"></div>
               </div>
               <p class="text-[11px] text-slate-500 mt-2">${hDays >= 183 ? 'Shadow payroll active' : `${183 - hDays}d safe buffer remaining`}</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-400">Schengen 90/180 Rolling</span>
-                <span class="font-bold ${schengen > 75 ? 'text-rose-400' : 'text-indigo-400'}">${schengen} / 90d</span>
+                <span class="text-slate-600 font-medium">Schengen 90/180 Rolling</span>
+                <span class="font-bold ${schengen > 75 ? 'text-rose-600' : 'text-nexa-blue'}">${schengen} / 90d</span>
               </div>
-              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                <div class="${schengen > 75 ? 'bg-rose-500' : 'bg-indigo-500'} h-full" style="width:${Math.min(100, Math.round((schengen / 90) * 100))}%"></div>
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div class="${schengen > 75 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full" style="width:${Math.min(100, Math.round((schengen / 90) * 100))}%"></div>
               </div>
               <div class="flex justify-between items-center mt-2">
                 <span class="text-[11px] text-slate-500">${Math.max(0, 90 - schengen)}d remaining</span>
                 <div class="flex gap-1">
-                  <button onclick="adjustSchengen(-5)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">-5d</button>
-                  <button onclick="adjustSchengen(5)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">+5d</button>
+                  <button onclick="adjustSchengen(-5)" class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">-5d</button>
+                  <button onclick="adjustSchengen(5)" class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">+5d</button>
                 </div>
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-400">Relocation Stipend Pool</span>
-                <span class="font-bold text-emerald-400">$${spent.toLocaleString()} / $${cap.toLocaleString()}</span>
+                <span class="text-slate-600 font-medium">Relocation Stipend Pool</span>
+                <span class="font-bold text-emerald-600">$${spent.toLocaleString()} / $${cap.toLocaleString()}</span>
               </div>
-              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div class="bg-emerald-500 h-full" style="width:${Math.min(100, Math.round((spent / (cap || 1)) * 100))}%"></div>
               </div>
               <p class="text-[11px] text-slate-500 mt-2">$${Math.max(0, cap - spent).toLocaleString()} allowance available</p>
@@ -1266,52 +1413,52 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">Topia Compass Upgrade • WFA Risk Engine</p>
-            <h3 class="text-base font-extrabold text-white mb-4">Pre-Travel & Remote Work Risk Check</h3>
+          <div class="nexa-card rounded-2xl p-6">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Topia Compass Upgrade • WFA Risk Engine</p>
+            <h3 class="text-base font-extrabold text-slate-900 mb-4">Pre-Travel & Remote Work Risk Check</h3>
 
             <div class="space-y-3 text-xs">
               <div>
-                <label class="block text-[10px] font-bold text-slate-400 mb-1.5">DESTINATION COUNTRY</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1.5">DESTINATION COUNTRY</label>
                 <div class="flex flex-wrap gap-1.5">
                   ${Object.keys(COUNTRY_RULES).map(c => `
-                    <button onclick="wfaState.targetCountry='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${wfaState.targetCountry === c ? 'bg-indigo-600 text-white' : 'bg-slate-950 border border-slate-800 text-slate-400'}">${c}</button>
+                    <button onclick="wfaState.targetCountry='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${wfaState.targetCountry === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>
                   `).join('')}
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 mb-1">ACTIVITY TYPE</label>
-                  <select onchange="wfaState.activity=this.value;renderApp()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-white">
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">ACTIVITY TYPE</label>
+                  <select onchange="wfaState.activity=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
                     <option value="MEETINGS" ${wfaState.activity === 'MEETINGS' ? 'selected' : ''}>Business Meetings</option>
                     <option value="REMOTE_WORK" ${wfaState.activity === 'REMOTE_WORK' ? 'selected' : ''}>Remote Work (WFA)</option>
                     <option value="CLIENT_DELIVERY" ${wfaState.activity === 'CLIENT_DELIVERY' ? 'selected' : ''}>On-Site Delivery</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 mb-1">PLANNED DAYS</label>
-                  <input type="number" min="1" value="${wfaState.plannedDays}" onchange="wfaState.plannedDays=Number(this.value)||1;renderApp()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white" />
+                  <label class="block text-[10px] font-bold text-slate-500 mb-1">PLANNED DAYS</label>
+                  <input type="number" min="1" value="${wfaState.plannedDays}" onchange="wfaState.plannedDays=Number(this.value)||1;renderApp()" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
                 </div>
               </div>
             </div>
 
-            <div class="mt-4 p-4 rounded-xl border ${verdict === 'RED' ? 'bg-rose-500/10 border-rose-500/40' : verdict === 'AMBER' ? 'bg-amber-500/10 border-amber-500/40' : 'bg-emerald-500/10 border-emerald-500/40'} text-xs space-y-1.5">
-              <div class="font-extrabold text-white">
+            <div class="mt-4 p-4 rounded-xl border ${verdict === 'RED' ? 'bg-rose-50 border-rose-200' : verdict === 'AMBER' ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} text-xs space-y-1.5">
+              <div class="font-extrabold ${verdict === 'RED' ? 'text-rose-800' : verdict === 'AMBER' ? 'text-amber-800' : 'text-emerald-800'}">
                 ${verdict === 'RED' ? '🔴 HIGH RISK — COMPLIANCE APPROVAL REQUIRED' : verdict === 'AMBER' ? '🟠 CAUTION — PERMIT OR PAYROLL REVIEW' : '🟢 AUTO-APPROVED — LOW COMPLIANCE RISK'}
               </div>
-              <p class="text-slate-300">• Immigration: ${isPermitRisk ? 'Short-term Work Permit / A1 Certificate required.' : 'Covered under business visitor waiver.'}</p>
-              <p class="text-slate-300">• Tax Residency: ${isTaxBreach ? `Exceeds 183-day threshold (${projTax}d projected).` : `Safe (${projTax}/183 days projected).`}</p>
-              <p class="text-slate-300">• Corporate PE Risk: ${isPeRisk ? 'Permanent Establishment exposure flagged for Legal.' : 'No Permanent Establishment trigger detected.'}</p>
+              <p class="text-slate-700">• Immigration: ${isPermitRisk ? 'Short-term Work Permit / A1 Certificate required.' : 'Covered under business visitor waiver.'}</p>
+              <p class="text-slate-700">• Tax Residency: ${isTaxBreach ? `Exceeds 183-day threshold (${projTax}d projected).` : `Safe (${projTax}/183 days projected).`}</p>
+              <p class="text-slate-700">• Corporate PE Risk: ${isPeRisk ? 'Permanent Establishment exposure flagged for Legal.' : 'No Permanent Establishment trigger detected.'}</p>
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-3">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Active Work Permit</p>
-                <h3 class="text-base font-extrabold text-white">${esc(p.permitType || 'Work Permit')}</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Active Work Permit</p>
+                <h3 class="text-base font-extrabold text-slate-900">${esc(p.permitType || 'Work Permit')}</h3>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${dLeft <= 30 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'}">${dLeft}d remaining</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${dLeft <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${dLeft}d remaining</span>
             </div>
             <div class="space-y-2 my-4">
               ${[
@@ -1320,12 +1467,12 @@
                 { k: 'biometricsDone', label: '3. Biometrics Consulate Appointment Done', v: p.biometricsDone },
                 { k: 'submittedToGovt', label: '4. Submitted to Host Government Authorities', v: p.submittedToGovt },
               ].map(st => `
-                <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="w-full p-3 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'}">
+                <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="w-full p-3 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-nexa-blue'}">
                   ${st.v ? '✓ ' : '○ '}${st.label}
                 </button>
               `).join('')}
             </div>
-            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 italic">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 italic">
               Counsel Note: "${esc(p.counselNotes || 'Active monitoring.')}"
             </div>
           </div>
@@ -1336,42 +1483,42 @@
     function renderNotifications() {
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-4">
               <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">Compliance & Ops Alerts</p>
-                <h3 class="text-base font-extrabold text-white">Notification Center</h3>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Compliance & Ops Alerts</p>
+                <h3 class="text-base font-extrabold text-slate-900">Notification Center</h3>
               </div>
-              <button onclick="markAllRead()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Mark All Read</button>
+              <button onclick="markAllRead()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Mark All Read</button>
             </div>
             <div class="space-y-2.5">
               ${state.notifications.map(n => `
-                <div class="p-4 rounded-xl bg-slate-950 border ${n.read ? 'border-slate-800 opacity-60' : 'border-indigo-500/40'} flex justify-between items-start gap-3">
+                <div class="p-4 rounded-xl bg-slate-50 border ${n.read ? 'border-slate-200 opacity-65' : 'border-blue-200 bg-blue-50/40'} flex justify-between items-start gap-3">
                   <div>
                     <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${n.type === 'CRITICAL' ? 'bg-rose-500/20 text-rose-400' : n.type === 'WARNING' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">${esc(n.type)}</span>
-                      <span class="text-xs font-bold text-white">${esc(n.title)}</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${n.type === 'CRITICAL' ? 'bg-rose-100 text-rose-700' : n.type === 'WARNING' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-nexa-blue'}">${esc(n.type)}</span>
+                      <span class="text-xs font-bold text-slate-900">${esc(n.title)}</span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-1">${esc(n.body)}</p>
+                    <p class="text-xs text-slate-600 mt-1">${esc(n.body)}</p>
                   </div>
-                  <span class="text-[10px] font-bold ${n.read ? 'text-slate-500' : 'text-indigo-400'}">${n.read ? 'Read' : 'New'}</span>
+                  <span class="text-[10px] font-bold ${n.read ? 'text-slate-400' : 'text-nexa-blue'}">${n.read ? 'Read' : 'New'}</span>
                 </div>
               `).join('')}
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="nexa-card rounded-2xl p-6 space-y-4">
             <div>
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">System Preferences</p>
-              <h3 class="text-base font-extrabold text-white">Workspace Settings</h3>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">System Preferences</p>
+              <h3 class="text-base font-extrabold text-slate-900">Workspace Settings</h3>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2">
-              <div class="flex justify-between"><span class="text-slate-400">Active Role</span><span class="font-bold text-white">${esc(session.role)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Signed In User</span><span class="font-bold text-white truncate max-w-[150px]">${esc(session.email)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">API Connection</span><span class="font-bold ${apiOnline ? 'text-emerald-400' : 'text-amber-400'}">${apiOnline ? 'Vercel Live' : 'Offline Fallback'}</span></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+              <div class="flex justify-between"><span class="text-slate-500">Active Role</span><span class="font-bold text-slate-900">${esc(session.role)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Signed In User</span><span class="font-bold text-slate-900 truncate max-w-[150px]">${esc(session.email)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">API Connection</span><span class="font-bold ${apiOnline ? 'text-emerald-600' : 'text-amber-600'}">${apiOnline ? 'Vercel Live' : 'Offline Fallback'}</span></div>
             </div>
-            <button onclick="hydrateState();showToast('Re-synced workspace state')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Force API Sync</button>
-            <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/30 text-rose-300 text-xs font-bold">Sign Out of Workspace</button>
+            <button onclick="hydrateState();showToast('Re-synced workspace state')" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Force API Sync</button>
+            <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out of Workspace</button>
           </div>
         </div>
       `;
