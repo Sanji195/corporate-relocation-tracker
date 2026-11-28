@@ -6,6 +6,9 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
+generator client {
+  provider = "prisma-client-js"
+}
 
 model Expatriate {
   id               String         @id @default(uuid())
