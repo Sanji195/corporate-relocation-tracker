@@ -15,12 +15,14 @@
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
             nexa: {
-              dark: '#061B59',
-              mid: '#0E3AA9',
-              light: '#1D56D8',
+              dark: '#051754',
+              mid: '#0D36A5',
+              light: '#1B56DF',
               blue: '#2563EB',
+              soft: '#E6ECFF',
+              tile: '#EAF1FF',
               teal: '#0D9488',
-              canvas: '#F4F6FA',
+              canvas: '#F5F7FB',
               input: '#F2F3F5',
             }
           }
@@ -30,39 +32,96 @@
   </script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
-    .nexa-hero-bg {
-      background: radial-gradient(circle at 20% 20%, #2563EB 0%, transparent 55%),
-                  radial-gradient(circle at 85% 80%, #1D56D8 0%, transparent 50%),
-                  linear-gradient(135deg, #061B59 0%, #0E3AA9 55%, #1D56D8 100%);
+    .nexa-wave-bg {
+      background-color: #051754;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23051754'/%3E%3Cstop offset='50%25' stop-color='%230D36A5'/%3E%3Cstop offset='100%25' stop-color='%231B56DF'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232667FF' stop-opacity='0.58'/%3E%3Cstop offset='100%25' stop-color='%2308226E' stop-opacity='0.18'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%23041242' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23g1)'/%3E%3Cpath d='M-60 120 C 180 -40, 440 460, 860 170 L 860 540 L -60 540 Z' fill='url(%23g2)'/%3E%3Cpath d='M-40 390 C 240 90, 560 520, 840 70 L 840 -40 L -40 -40 Z' fill='url(%23g3)'/%3E%3Cpath d='M0 450 Q 360 180 800 370 L 800 500 L 0 500 Z' fill='%23061A5C' opacity='0.42'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
     }
     .nexa-card {
       background: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+      border: 1px solid #ECEFF4;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 200ms ease;
     }
+    .nexa-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.09);
+    }
+    .nexa-press:active { transform: scale(0.98); }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes staggerUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ringDraw {
+      from { stroke-dashoffset: var(--ring-total, 314); }
+      to { stroke-dashoffset: var(--ring-offset, 0); }
+    }
+    @keyframes lineDraw {
+      from { stroke-dashoffset: 420; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes areaFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes barGrow {
+      from { transform: scaleY(0); opacity: 0.3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes statusPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+      60% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-page { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-stagger { opacity: 0; animation: staggerUp 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: var(--d, 0ms); }
+    .anim-ring { animation: ringDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: lineDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards; }
+    .anim-area { opacity: 0; animation: areaFade 650ms ease 420ms forwards; }
+    .anim-bar { transform-origin: bottom; animation: barGrow 520ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--bd, 0ms); }
+    .anim-modal { animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-pulse { animation: statusPulse 2.2s infinite; }
+    .anim-toast { animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F4F6FA; }
+    ::-webkit-scrollbar-track { background: #F5F7FB; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
   </style>
 </head>
 <body class="bg-nexa-canvas text-slate-900 min-h-screen antialiased">
 
   <div id="authView" class="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white">
-    <div class="lg:col-span-6 nexa-hero-bg text-white p-8 lg:p-16 flex flex-col justify-between relative overflow-hidden min-h-[240px] lg:min-h-screen">
-      <div class="relative z-10 flex items-center gap-3.5">
-        <div class="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-lg">
-          <svg class="w-6 h-6 text-nexa-blue -rotate-12" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+    <div class="lg:col-span-6 nexa-wave-bg text-white p-8 lg:p-16 flex flex-col justify-between relative overflow-hidden min-h-[250px] lg:min-h-screen">
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <svg class="w-11 h-11 drop-shadow-md" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="22" fill="#FFFFFF" />
+            <path d="M11.5 21.8L31.8 12.2L24.2 32.8L20.4 24.4L11.5 21.8Z" fill="#1D56D8" />
+            <path d="M20.4 24.4L31.8 12.2L22.2 26.2L20.4 24.4Z" fill="#0E3AA9" />
           </svg>
+          <span class="text-3xl font-extrabold tracking-tight">NexaMove</span>
         </div>
-        <span class="text-2xl lg:text-3xl font-extrabold tracking-tight">NexaMove</span>
+        <button type="button" id="authRoleToggle" onclick="toggleAuthRole()" class="nexa-press px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition">
+          Admin Mode
+        </button>
       </div>
 
-      <div class="relative z-10 my-8 lg:my-0 max-w-md">
+      <div class="relative z-10 my-8 lg:my-0 max-w-md hidden sm:block">
         <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-bold tracking-wide mb-4">Enterprise Operations & Global Mobility OS</span>
         <h1 class="text-3xl lg:text-4xl font-extrabold leading-tight">Unified Relocations, Tax Compliance & 9-Mandate Ops</h1>
-        <p class="text-blue-100/90 text-sm mt-4 leading-relaxed hidden sm:block">
-          Manage 183-day OECD tax presence, Schengen 90/180 rolling limits, Cost Gross-Up modeling, and live SLA workflows from one desktop and mobile platform.
+        <p class="text-blue-100/90 text-sm mt-4 leading-relaxed">
+          Manage 183-day OECD tax presence, Schengen 90/180 rolling limits, Cost Gross-Up modeling, and live SLA workflows across desktop and mobile.
         </p>
       </div>
 
@@ -72,56 +131,61 @@
       </div>
     </div>
 
-    <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-10 bg-white -mt-6 lg:mt-0 rounded-t-[32px] lg:rounded-none relative z-20">
-      <div class="w-full max-w-md">
-        <h2 id="authHeading" class="text-2xl font-bold text-nexa-blue">Welcome back</h2>
-        <p class="text-sm text-slate-600 mt-1 mb-6">Enter your details below</p>
-
-        <div class="grid grid-cols-2 gap-1.5 bg-nexa-input p-1 rounded-xl mb-5">
-          <button type="button" id="authRoleAdmin" onclick="selectAuthRole('ADMIN')" class="py-2 rounded-lg text-xs font-bold bg-white text-nexa-blue shadow-sm transition">
-            Admin Portal
-          </button>
-          <button type="button" id="authRoleUser" onclick="selectAuthRole('USER')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition">
-            Expat Portal
-          </button>
-        </div>
+    <div class="lg:col-span-6 flex items-center justify-center p-7 sm:p-10 bg-white -mt-7 lg:mt-0 rounded-t-[32px] lg:rounded-none relative z-20">
+      <div class="w-full max-w-md anim-page">
+        <h2 id="authHeading" class="text-[24px] font-bold text-nexa-blue">Welcome back</h2>
+        <p class="text-[13px] text-slate-800 mt-1 mb-7">Enter your details below</p>
 
         <form onsubmit="handleLogin(event)" class="space-y-4">
-          <input id="authEmail" type="email" placeholder="Email Address" value="ops.admin@nexamove.io" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-500 transition" />
+          <input id="authEmail" type="email" placeholder="Email Address" value="ops.admin@nexamove.io" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-600 transition" />
 
           <div class="relative">
-            <input id="authPassword" type="password" placeholder="Password" value="nexamove2026" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 pr-14 text-sm text-slate-900 placeholder:text-slate-500 transition" />
-            <button type="button" onclick="togglePasswordVisibility()" id="eyeToggleBtn" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-800">Show</button>
+            <input id="authPassword" type="password" placeholder="Password" value="nexamove2026" required class="w-full bg-nexa-input border border-transparent focus:border-nexa-blue focus:bg-white outline-none rounded-xl px-4 py-3.5 pr-12 text-sm text-slate-900 placeholder:text-slate-600 transition" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-900" aria-label="Toggle password">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path id="eyeSlashLine" d="M3 3l18 18"/>
+              </svg>
+            </button>
           </div>
 
           <div class="flex justify-end text-xs">
-            <span class="text-slate-600 mr-1">Forgot your password ?</span>
+            <span class="text-slate-800 mr-1">Forgot your password ?</span>
             <button type="button" onclick="showToast('Password reset link sent to your work email')" class="font-bold text-nexa-teal hover:underline">Reset now</button>
           </div>
 
-          <button type="submit" id="authSubmitBtn" class="w-full bg-nexa-blue hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition">
+          <button type="submit" id="authSubmitBtn" class="nexa-press w-full bg-nexa-blue hover:bg-blue-700 text-white font-bold text-[15px] py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition">
             Log in
           </button>
         </form>
 
         <div class="flex items-center gap-3 my-6">
           <div class="h-px bg-slate-200 flex-1"></div>
-          <span class="text-xs text-slate-400 font-medium">or</span>
+          <span class="text-xs text-slate-500 font-medium">or</span>
           <div class="h-px bg-slate-200 flex-1"></div>
         </div>
 
         <div class="space-y-3">
-          <button type="button" onclick="socialLogin('Google')" class="w-full flex items-center justify-center gap-3 border border-slate-400 hover:bg-slate-50 rounded-xl py-3 text-sm font-semibold text-slate-800 transition">
-            <span class="font-black text-[#EA4335] text-base">G</span>
+          <button type="button" onclick="socialLogin('Google')" class="nexa-press w-full relative flex items-center justify-center border border-slate-400 hover:bg-slate-50 rounded-xl py-3.5 text-sm font-semibold text-slate-900 transition">
+            <svg class="w-5 h-5 absolute left-6" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
             <span>Login with Google</span>
           </button>
-          <button type="button" onclick="socialLogin('Apple')" class="w-full flex items-center justify-center gap-3 border border-slate-400 hover:bg-slate-50 rounded-xl py-3 text-sm font-semibold text-slate-800 transition">
-            <span class="text-lg leading-none"></span>
+
+          <button type="button" onclick="socialLogin('Apple')" class="nexa-press w-full relative flex items-center justify-center border border-slate-400 hover:bg-slate-50 rounded-xl py-3.5 text-sm font-semibold text-slate-900 transition">
+            <svg class="w-5 h-5 absolute left-6" viewBox="0 0 24 24">
+              <path fill="#111827" d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+            </svg>
             <span>Login with Apple</span>
           </button>
         </div>
 
-        <p class="text-center text-xs text-slate-600 mt-6">
+        <p class="text-center text-xs text-slate-800 mt-6">
           <span id="authSwitchPrompt">Don't have an account?</span>
           <button type="button" onclick="toggleRegisterMode()" id="authSwitchLink" class="font-bold text-nexa-teal hover:underline ml-1">Register</button>
         </p>
@@ -133,11 +197,11 @@
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="p-4 border-b border-slate-100 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="h-9 w-9 rounded-full nexa-hero-bg flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 text-white -rotate-12" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-            </svg>
-          </div>
+          <svg class="w-9 h-9" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="22" fill="#2563EB" />
+            <path d="M11.5 21.8L31.8 12.2L24.2 32.8L20.4 24.4L11.5 21.8Z" fill="#FFFFFF" />
+            <path d="M20.4 24.4L31.8 12.2L22.2 26.2L20.4 24.4Z" fill="#DBEAFE" />
+          </svg>
           <div>
             <div class="text-base font-extrabold text-slate-900 leading-tight">NexaMove</div>
             <div id="sidebarRoleLabel" class="text-[10px] font-bold uppercase tracking-wider text-nexa-blue">Admin Portal</div>
@@ -148,8 +212,8 @@
 
       <div class="p-3 border-b border-slate-100 bg-slate-50/70">
         <div class="grid grid-cols-2 gap-1 bg-slate-200/70 p-1 rounded-xl">
-          <button id="switchAdminBtn" onclick="switchRole('ADMIN')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm">Admin</button>
-          <button id="switchUserBtn" onclick="switchRole('USER')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800">Expat</button>
+          <button id="switchAdminBtn" onclick="switchRole('ADMIN')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm transition">Admin</button>
+          <button id="switchUserBtn" onclick="switchRole('USER')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 transition">Expat</button>
         </div>
         <div class="mt-2.5">
           <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Active Expatriate</label>
@@ -165,45 +229,78 @@
             <div id="sessionEmailText" class="text-xs font-bold text-slate-800 truncate">ops.admin@nexamove.io</div>
             <div id="syncStatusText" class="text-[10px] text-emerald-600 font-semibold">● Live API Connected</div>
           </div>
-          <button onclick="handleLogout()" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg bg-rose-50">Exit</button>
+          <button onclick="handleLogout()" class="nexa-press text-[11px] font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg bg-rose-50">Exit</button>
         </div>
       </div>
     </aside>
 
     <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 lg:hidden"></div>
 
-    <div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-16 lg:pb-0">
-      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <header id="topHeader" class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700">☰</button>
+          <button id="headerBackBtn" onclick="navigate('dashboard')" class="hidden nexa-press p-1.5 rounded-lg hover:bg-slate-100 text-slate-800" aria-label="Back">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="headerMenuBtn" onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700" aria-label="Menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
           <div class="min-w-0">
             <p id="pageEyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-nexa-blue">Page 02 • Overview</p>
             <h2 id="pageTitle" class="text-lg font-extrabold text-slate-900 truncate">Dashboard</h2>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="openModal('expatModal')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-nexa-blue hover:bg-blue-700 text-white shadow-sm">+ New Expat</button>
-          <button onclick="navigate('notifications')" class="relative px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-            🔔
-            <span id="unreadBadge" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white">0</span>
+          <button onclick="openModal('expatModal')" class="nexa-press hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-nexa-blue hover:bg-blue-700 text-white shadow-sm">+ New Expat</button>
+          <button onclick="navigate('notifications')" class="nexa-press relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="unreadBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white">0</span>
+          </button>
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-800" aria-label="Navigation">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </header>
 
       <main id="pageContainer" class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></main>
 
-      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 grid grid-cols-5 py-2 px-1 text-[11px] font-semibold">
-        <button onclick="navigate('dashboard')" id="mTab-dashboard" class="flex flex-col items-center gap-0.5 text-nexa-blue"><span>🏠</span><span>Home</span></button>
-        <button onclick="navigate('ops_team')" id="mTab-ops_team" class="flex flex-col items-center gap-0.5 text-slate-500"><span>👥</span><span>Team</span></button>
-        <button onclick="navigate('relocations')" id="mTab-relocations" class="flex flex-col items-center gap-0.5 text-slate-500"><span>🌐</span><span>Mobility</span></button>
-        <button onclick="navigate('tasks_kpis')" id="mTab-tasks_kpis" class="flex flex-col items-center gap-0.5 text-slate-500"><span>📋</span><span>Tasks</span></button>
-        <button onclick="toggleSidebar(true)" class="flex flex-col items-center gap-0.5 text-slate-500"><span>☰</span><span>More</span></button>
+      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 grid grid-cols-5 py-2 px-1 text-[11px] font-semibold shadow-lg">
+        <button onclick="navigate('dashboard')" id="mTab-dashboard" class="flex flex-col items-center gap-1 text-nexa-blue transition">
+          <span class="mTab-halo px-3 py-1 rounded-xl bg-blue-50 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button onclick="navigate('ops_team')" id="mTab-ops_team" class="flex flex-col items-center gap-1 text-slate-500 transition">
+          <span class="mTab-halo px-3 py-1 rounded-xl transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5v1h-11v-1z"/><circle cx="16.5" cy="9.5" r="2.5" opacity="0.85"/><path d="M15 14.3c.5-.2 1-.3 1.6-.3 2.4 0 4.4 1.6 4.4 4v2h-5v-1.2c0-1.8-.4-3.3-1-4.5z" opacity="0.85"/></svg>
+          </span>
+          <span>Team</span>
+        </button>
+        <button onclick="navigate('relocations')" id="mTab-relocations" class="flex flex-col items-center gap-1 text-slate-500 transition">
+          <span class="mTab-halo px-3 py-1 rounded-xl transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+          </span>
+          <span>Mobility</span>
+        </button>
+        <button onclick="navigate('tasks_kpis')" id="mTab-tasks_kpis" class="flex flex-col items-center gap-1 text-slate-500 transition">
+          <span class="mTab-halo px-3 py-1 rounded-xl transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>
+          </span>
+          <span>Tasks</span>
+        </button>
+        <button onclick="toggleSidebar(true)" id="mTab-more" class="flex flex-col items-center gap-1 text-slate-500 transition">
+          <span class="mTab-halo px-3 py-1 rounded-xl transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span>More</span>
+        </button>
       </nav>
     </div>
   </div>
 
   <div id="expatModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+    <div class="anim-modal bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-base font-extrabold text-slate-900">Onboard New Expatriate</h3>
         <button onclick="closeModal('expatModal')" class="text-slate-400 hover:text-slate-700">✕</button>
@@ -221,14 +318,61 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('expatModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Save Expatriate</button>
+          <button type="submit" class="nexa-press px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Save Expatriate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="partnerModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="anim-modal bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 id="partnerModalTitle" class="text-base font-extrabold text-slate-900">Add Enterprise Client</h3>
+        <button onclick="closeModal('partnerModal')" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <form onsubmit="addPartner(event)" class="space-y-3 text-sm">
+        <input id="inPrtName" placeholder="Organization Name *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
+        <select id="inPrtType" class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
+          <option value="Client">Active Client</option>
+          <option value="Vendor">Verified Vendor</option>
+          <option value="Partner">Legal Partner</option>
+        </select>
+        <input id="inPrtCat" placeholder="Category (e.g. Global Mobility, Housing, Freight)" value="Enterprise Mobility" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('partnerModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="nexa-press px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Onboard Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="taskModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="anim-modal bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-base font-extrabold text-slate-900">Create New Task</h3>
+        <button onclick="closeModal('taskModal')" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <form onsubmit="addTask(event)" class="space-y-3 text-sm">
+        <input id="inTaskTitle" placeholder="Task title (e.g. Complete relocation report)" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
+        <input id="inTaskAssignee" placeholder="Assignee" value="Ops Admin" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="inTaskPriority" class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <input id="inTaskDue" placeholder="Due" value="Today" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('taskModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="nexa-press px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Save Task</button>
         </div>
       </form>
     </div>
   </div>
 
   <div id="expenseModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+    <div class="anim-modal bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-base font-extrabold text-slate-900">File Relocation Expense Claim</h3>
         <button onclick="closeModal('expenseModal')" class="text-slate-400 hover:text-slate-700">✕</button>
@@ -239,12 +383,7 @@
         <div class="grid grid-cols-2 gap-2.5">
           <input id="inExpAmount" type="number" min="1" step="any" placeholder="Amount" required class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
           <select id="inExpCurrency" class="bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
-            <option value="USD">USD</option>
-            <option value="GBP">GBP</option>
-            <option value="EUR">EUR</option>
-            <option value="SGD">SGD</option>
-            <option value="INR">INR</option>
-            <option value="JPY">JPY</option>
+            <option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="SGD">SGD</option><option value="INR">INR</option><option value="JPY">JPY</option>
           </select>
         </div>
         <select id="inExpCategory" class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
@@ -255,14 +394,14 @@
         </select>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">Submit Claim</button>
+          <button type="submit" class="nexa-press px-4 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">Submit Claim</button>
         </div>
       </form>
     </div>
   </div>
 
   <div id="travelModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+    <div class="anim-modal bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-4">
         <h3 class="text-base font-extrabold text-slate-900">Log Physical Presence Stay</h3>
         <button onclick="closeModal('travelModal')" class="text-slate-400 hover:text-slate-700">✕</button>
@@ -282,7 +421,7 @@
         <input id="inTrPurpose" placeholder="Purpose" value="Assignment Presence" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('travelModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Record Stay</button>
+          <button type="submit" class="nexa-press px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Record Stay</button>
         </div>
       </form>
     </div>
@@ -291,6 +430,8 @@
   <div id="toast" class="hidden fixed bottom-20 lg:bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl"></div>
 
   <script>
+    const ADMIN_AVATAR_URL = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80';
+    const SESSION_KEY = 'nexamove_session_v2';
     const FX_TO_USD = { USD: 1, GBP: 1.27, EUR: 1.08, SGD: 0.74, INR: 0.012, JPY: 0.0067 };
 
     const CORRIDOR_BENCHMARKS = {
@@ -310,26 +451,65 @@
       'UAE': { schengen: false, visaFreeBusinessDays: 30, peRiskDays: 60 },
     };
 
+    const SVG = {
+      usersGroup: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="#2563EB"><circle cx="18" cy="11" r="4.8"/><path d="M10.5 26.5c0-4.2 3.3-7.2 7.5-7.2s7.5 3 7.5 7.2v1.5h-15v-1.5z"/><circle cx="8.2" cy="14" r="3.4" opacity="0.88"/><path d="M3 26.5c0-3 2.2-5.2 5.2-5.2 1.2 0 2.2.3 3.1.9-1.4 1.2-2.2 2.9-2.3 4.8V28H3v-1.5z" opacity="0.88"/><circle cx="27.8" cy="14" r="3.4" opacity="0.88"/><path d="M33 26.5c0-3-2.2-5.2-5.2-5.2-1.2 0-2.2.3-3.1.9 1.4 1.2 2.2 2.9 2.3 4.8V28H33v-1.5z" opacity="0.88"/></svg>`,
+      powerGreen: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" fill="#DCFCE7" opacity="0.6"/><path d="M18 7.5V17" stroke="#16A34A" stroke-width="3.8" stroke-linecap="round"/><path d="M12.2 10.8A10.2 10.2 0 1 0 23.8 10.8" stroke="#16A34A" stroke-width="3.8" stroke-linecap="round"/></svg>`,
+      slaShield: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none"><path d="M18 4L6.5 8.8V17.4C6.5 24.7 11.4 30.8 18 33C24.6 30.8 29.5 24.7 29.5 17.4V8.8L18 4Z" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="18" r="6.8" stroke="#1D4ED8" stroke-width="1.9"/><path d="M11.4 18H24.6" stroke="#1D4ED8" stroke-width="1.6"/><path d="M18 11.2C19.9 13.1 21 15.5 21 18C21 20.5 19.9 22.9 18 24.8C16.1 22.9 15 20.5 15 18C15 15.5 16.1 13.1 18 11.2Z" stroke="#1D4ED8" stroke-width="1.6"/></svg>`,
+      bellWhite: `<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      addTask: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.2L11 14.7L15.8 9.5"/></svg>`,
+      viewReports: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#2563EB"/><path d="M14 3v5h5" fill="#93C5FD"/><rect x="8" y="14" width="2" height="4.5" rx="0.8" fill="#FFFFFF"/><rect x="11.5" y="11.5" width="2" height="7" rx="0.8" fill="#FFFFFF"/><rect x="15" y="13" width="2" height="5.5" rx="0.8" fill="#FFFFFF"/></svg>`,
+      trackIssue: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="#2563EB"/><path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5"/></svg>`,
+      teamSync: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2563EB"/><path d="M16.2 10.2A4.6 4.6 0 0 0 8.2 9.4" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/><path d="M16.5 7.6V10.5H13.6" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.8 13.8A4.6 4.6 0 0 0 15.8 14.6" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/><path d="M7.5 16.4V13.5H10.4" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      flightGreen: `<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="#15803D"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(45 12 12)"/></svg>`,
+      checkBlue: `<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3L10.8 14.6L15.6 9.6"/></svg>`,
+      deckTeal: `<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+      deptTech: `<svg class="w-7 h-7" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#FFFFFF"/><path d="M10.5 6.5h7v7.2l-3.5 2.3-3.5-2.3V6.5z" fill="#1D4ED8"/><circle cx="14" cy="19" r="3" fill="#2563EB"/><path d="M13 8.5h2v4h-2z" fill="#FFFFFF"/></svg>`,
+      deptSales: `<svg class="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M14 2.8l9.2 5.3v10.6L14 24l-9.2-5.3V8.1L14 2.8z" fill="#2563EB"/><rect x="9.5" y="13.5" width="2.2" height="5.5" rx="0.8" fill="#FFFFFF"/><rect x="12.9" y="10.2" width="2.2" height="8.8" rx="0.8" fill="#FFFFFF"/><rect x="16.3" y="12" width="2.2" height="7" rx="0.8" fill="#FFFFFF"/></svg>`,
+      deptMarketing: `<svg class="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M14 4.2L22.5 22.8h-4.1l-1.8-4.2h-5.2l-1.8 4.2H5.5L14 4.2zm0 7.1l-1.6 3.9h3.2L14 11.3z" fill="#1D4ED8"/></svg>`,
+      deptHr: `<svg class="w-7 h-7" viewBox="0 0 28 28" fill="none"><path d="M5.5 7.5A3 3 0 0 1 8.5 4.5h11a3 3 0 0 1 3 3v9.2a3 3 0 0 1-3 3H12l-4.2 3.5v-3.5H8.5a3 3 0 0 1-3-3V7.5z" fill="#1D4ED8"/><rect x="9.5" y="9.2" width="9" height="1.9" rx="0.95" fill="#FFFFFF"/><rect x="9.5" y="13" width="6.2" height="1.9" rx="0.95" fill="#FFFFFF"/></svg>`,
+      checkBoxOn: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#2563EB"/><path d="M5.5 10.3l3 3 6-6.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      checkBoxOff: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none"><rect x="1" y="1" width="18" height="18" rx="4.5" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/></svg>`,
+      chevronRight: `<svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
+      searchIcon: `<svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+      brandMicrosoft: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24"><rect x="2" y="2" width="9.2" height="9.2" fill="#F25022"/><rect x="12.8" y="2" width="9.2" height="9.2" fill="#7FBA00"/><rect x="2" y="12.8" width="9.2" height="9.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="9.2" height="9.2" fill="#FFB900"/></svg>`,
+      brandGoogle: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`,
+      brandAmazon: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none"><text x="6.5" y="17.5" fill="#111827" font-family="Inter,sans-serif" font-weight="900" font-size="16">a</text><path d="M5.5 20.5C9.5 23.2 17.5 23.2 22 19.6" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 18.7L22.6 19.3L21.5 22" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      brandTata: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="14" rx="12" ry="8.5" fill="#1D56B3"/><path d="M6.5 11.5C9.5 9.6 18.5 9.6 21.5 11.5M14 10.2V20.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/></svg>`,
+      taskHigh: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none"><path d="M14 3.5c-5 0-9 3.6-9 8.2 0 4.8 6.5 11.3 9 13.3 2.5-2 9-8.5 9-13.3 0-4.6-4-8.2-9-8.2z" fill="#DC2626"/><rect x="10.2" y="8.2" width="7.6" height="5.6" rx="1.4" fill="#FFFFFF"/><path d="M12.2 10.2h3.6M12.2 12h2.2" stroke="#DC2626" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+      taskMedium: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none"><rect x="3" y="4" width="20" height="19" rx="4" fill="#FEF08A"/><rect x="6" y="7" width="14" height="13" rx="2.5" fill="#EAB308"/><circle cx="11.5" cy="11.5" r="2" fill="#FFFFFF"/><path d="M8.5 17c0-1.7 1.3-2.8 3-2.8s3 1.1 3 2.8" fill="#FFFFFF"/><circle cx="20.5" cy="19.5" r="4.5" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.6"/><path d="M20.5 17.5V19.6L22 20.5" stroke="#CA8A04" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      taskLow: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none"><rect x="3" y="4" width="20" height="19" rx="4" fill="#BBF7D0"/><path d="M7.5 10h10M7.5 14h6.5M7.5 18h4.5" stroke="#15803D" stroke-width="2" stroke-linecap="round"/><circle cx="19.5" cy="18.5" r="4.8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/><path d="M19.5 16.4V18.7L21.2 19.6" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    };
+
+    function getPartnerLogo(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('microsoft')) return SVG.brandMicrosoft;
+      if (n.includes('google')) return SVG.brandGoogle;
+      if (n.includes('amazon')) return SVG.brandAmazon;
+      if (n.includes('tata') || n.includes('tcs')) return SVG.brandTata;
+      const initials = String(name || 'NM').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return `<div class="w-7 h-7 rounded-lg bg-nexa-tile text-nexa-blue font-extrabold text-[11px] flex items-center justify-center shrink-0">${esc(initials)}</div>`;
+    }
+
     const DECK_12 = [
       { page: 1, tag: 'Executive Vision', title: 'NexaMove Operational Vision & Mobility OS', metric: '99.96% SLA', points: ['Unified Operations & Global Mobility Command Plane governing all 9 operational mandates.', '35% faster client/vendor KYB onboarding and zero missed regulatory visa renewals.', 'Dual-role Admin OS + Expat Self-Service architecture across Desktop Web and Expo Mobile.'] },
       { page: 2, tag: 'Problem Solved', title: 'Eliminating Enterprise Bottlenecks', metric: '65% Less Friction', points: ['Replaces fragmented spreadsheets across Tech, Sales, Marketing, HR, and Support.', 'Proactive 183-day OECD tax residency and Schengen 90/180 rolling compliance.', 'Instant P0/P1 incident escalation instead of reactive firefighting.'] },
-      { page: 3, tag: 'Architecture', title: 'Serverless API & Supabase Persistence', metric: '<45ms Latency', points: ['RBAC Admin Panel Access with instant role-switching and live telemetry.', 'Zero-dependency Vercel Serverless API backed by persistent Supabase storage.', 'Shared REST endpoints powering both Web and React Native + Expo clients.'] },
-      { page: 4, tag: 'Mandates 1 & 3', title: 'Daily Operational Execution & Telemetry', metric: '98% SLA Rate', points: ['4-checkpoint daily operations cadence (09:00, 10:30, 14:00, 18:00).', 'Real-time SLA compliance bars across uptime, workflows, and visa pipelines.', 'Zero-backlog shift sign-off rule monitored in the Admin Panel.'] },
-      { page: 5, tag: 'Mandate 2', title: 'Cross-Departmental Coordination Hub', metric: '5 / 5 Depts Synced', points: ['Direct operational bridge linking Tech, Sales, Marketing, HR, and Customer Support.', 'Strict response SLAs: <1h Support, <2h Tech P0, <4h Sales deal desk.', 'One-click synchronization and blocker visibility for leadership.'] },
-      { page: 6, tag: 'Mandate 4', title: 'Client Onboarding & Vendor Ecosystem', metric: '<48h Client TTV', points: ['4-stage client onboarding pipeline with standardized KYB verification.', 'Verified vendor network across Corporate Housing, Freight, Legal Counsel, and Airlines.', 'Automated SLA scorecards maintaining >98.5% external partner quality.'] },
-      { page: 7, tag: 'Mandate 5', title: 'Tasks, Deadlines & Team KPI Velocity', metric: '98% On-Time SLA', points: ['CRITICAL / HIGH / MEDIUM priority queues with explicit assignee ownership.', 'Real-time completion velocity gauge and instant task filtering.', 'Prevents deadline slippage across immigration and operational deliverables.'] },
-      { page: 8, tag: 'Mandate 6', title: 'Issue Resolution & Escalation Command', metric: '<15m P0 SLA', points: ['Tiered P0 / P1 / P2 incident classification with executive alert routing.', '15-minute response target for critical compliance or system blockers.', 'Mandatory root-cause tracking prior to ticket resolution.'] },
+      { page: 3, tag: 'Architecture', title: 'Serverless API & Supabase Persistence', metric: '120ms Avg Resp', points: ['RBAC Admin Panel Access with instant role-switching and live telemetry.', 'Zero-dependency Vercel Serverless API backed by persistent Supabase storage.', 'Shared REST endpoints powering both Web and React Native + Expo clients.'] },
+      { page: 4, tag: 'Mandates 1 & 3', title: 'Daily Operational Execution & Telemetry', metric: '98% SLA Rate', points: ['4-checkpoint daily operations cadence (09:30, 10:00, 11:00, 18:00).', 'Real-time SLA performance rings, 7-day uptime graphs, and error-rate telemetry.', 'Zero-backlog shift sign-off rule monitored in the Admin Panel.'] },
+      { page: 5, tag: 'Mandate 2', title: 'Cross-Departmental Coordination Hub', metric: '4 / 4 Depts Live', points: ['Direct operational bridge linking Tech (98%), Sales (96%), Marketing (97%), and HR (95%).', 'Strict response SLAs: under 1h Support, under 2h Tech P0, under 4h Sales deal desk.', 'One-click synchronization and blocker visibility for leadership.'] },
+      { page: 6, tag: 'Mandate 4', title: 'Client Onboarding & Vendor Ecosystem', metric: '48h Client TTV', points: ['Enterprise clients including Microsoft, Google, Amazon, and Tata Consultancy.', 'Verified vendor network across Corporate Housing, Freight, Legal Counsel, and Airlines.', 'Automated SLA scorecards maintaining 98.5%+ external partner quality.'] },
+      { page: 7, tag: 'Mandate 5', title: 'Tasks, Deadlines & Team KPI Velocity', metric: '78% Sprint Done', points: ['High / Medium / Low priority queues with explicit assignee ownership.', 'Real-time My Progress ring (24 / 31 Tasks Completed) and velocity bars.', 'Prevents deadline slippage across immigration and operational deliverables.'] },
+      { page: 8, tag: 'Mandate 6', title: 'Issue Resolution & Escalation Command', metric: '15m P0 SLA', points: ['Tiered P0 / P1 / P2 incident classification with executive alert routing.', '15-minute response target for critical compliance or system blockers.', 'Mandatory root-cause tracking prior to ticket resolution.'] },
       { page: 9, tag: 'Mandate 7', title: 'SOP Governance & Encrypted Vault', metric: '100% Sign-Off', points: ['Living SOP repository covering Daily Ops, OECD Tax, KYB, and Incident Command.', 'Topia Go-class Encrypted Document Vault and City Settling-In Playbook.', 'Eliminates tribal knowledge across international relocation corridors.'] },
-      { page: 10, tag: 'Mandate 8', title: 'Customer Experience & After-Sales Quality', metric: '4.88 / 5.0 CSAT', points: ['Direct in-app support ticketing from Expat Portal to Admin CX Queue.', 'CSAT 4.88/5.0 and NPS +68 tracked with <1-hour active SLA.', 'Closed-loop feedback feeding directly into SOP upgrades.'] },
+      { page: 10, tag: 'Mandate 8', title: 'Customer Experience & After-Sales Quality', metric: '4.88 / 5.0 CSAT', points: ['Direct in-app support ticketing from Expat Portal to Admin CX Queue.', 'CSAT 4.88/5.0 and NPS +68 tracked with under 1-hour active SLA.', 'Closed-loop feedback feeding directly into SOP upgrades.'] },
       { page: 11, tag: 'Mandate 9', title: 'Automated Daily Operational Reporting', metric: '1-Click Digest', points: ['Live Daily Operational Report generator aggregating all 9 mandates and mobility KPIs.', 'Instant copy-to-clipboard and print/PDF export for leadership standups.', 'Real-time visibility into pending approvals and tax triggers.'] },
-      { page: 12, tag: 'Scale Roadmap', title: 'Scalability & Competitive Advantage', metric: '10x Capacity', points: ['Surpasses Equus & Topia by combining Cost Gross-Up + WFA/Schengen + 9-Mandate Ops.', 'Phase 2: Automated KYB OCR parsing & 150-day tax webhooks.', 'Phase 3: Multi-region operational hubs scaling volume 10x with linear headcount.'] },
+      { page: 12, tag: 'Scale Roadmap', title: 'Scalability & Competitive Advantage', metric: '10x Capacity', points: ['Combines Cost Gross-Up + WFA/Schengen + 9-Mandate Ops in one NexaMove OS.', 'Phase 2: Automated KYB OCR parsing & 150-day tax webhooks.', 'Phase 3: Multi-region operational hubs scaling volume 10x with linear headcount.'] },
     ];
 
     const NAV_PAGES = [
       { id: 'dashboard', num: '02', label: 'Dashboard', eyebrow: 'Page 02 • Overview', title: 'Dashboard' },
-      { id: 'ops_team', num: '03', label: 'Operation & Team', eyebrow: 'Page 03 • Mandates 1 & 2', title: 'Operation & Team' },
-      { id: 'sla', num: '04', label: 'SLA Monitor', eyebrow: 'Page 04 • Mandate 3', title: 'SLA & Visa Workflows' },
-      { id: 'clients_vendors', num: '05', label: 'Clients & Vendor', eyebrow: 'Page 05 • Mandate 4', title: 'Clients & Vendors' },
+      { id: 'ops_team', num: '03', label: 'Operations', eyebrow: 'Page 03 • Mandates 1 & 2', title: 'Operations' },
+      { id: 'sla', num: '04', label: 'SLA Performance', eyebrow: 'Page 04 • Mandate 3', title: 'SLA Performance' },
+      { id: 'clients_vendors', num: '05', label: 'Clients & Vendors', eyebrow: 'Page 05 • Mandate 4', title: 'Clients & Vendors' },
       { id: 'tasks_kpis', num: '06', label: 'Tasks & KPIs', eyebrow: 'Page 06 • Mandate 5', title: 'Tasks & KPIs' },
       { id: 'escalations', num: '07', label: 'Escalations & Support', eyebrow: 'Page 07 • Mandates 6 & 8', title: 'Escalations & Support' },
       { id: 'sops_docs', num: '08', label: 'SOP & Documents', eyebrow: 'Page 08 • Mandate 7 & Vault', title: 'SOP & Document Vault' },
@@ -337,6 +517,20 @@
       { id: 'relocations', num: '10', label: 'Relocations & Cost', eyebrow: 'Page 10 • Mobility & Equus Plan', title: 'Relocations & Cost Simulator' },
       { id: 'employee_visa', num: '11', label: 'Employee & Visa', eyebrow: 'Page 11 • Expat & WFA Engine', title: 'Employee, Visa & WFA Engine' },
       { id: 'notifications', num: '12', label: 'Notifications & Settings', eyebrow: 'Page 12 • Alerts & System', title: 'Notifications & Settings' },
+    ];
+
+    const DEPT_OVERVIEW_META = [
+      { key: 'Technology', short: 'Tech', pct: 98, icon: SVG.deptTech },
+      { key: 'Sales', short: 'Sales', pct: 96, icon: SVG.deptSales },
+      { key: 'Marketing', short: 'Marketing', pct: 97, icon: SVG.deptMarketing },
+      { key: 'HR & Mobility', short: 'HR', pct: 95, icon: SVG.deptHr },
+    ];
+
+    const FIGMA_CLIENTS = [
+      { id: 'cli-msft', name: 'Microsoft', type: 'Client', category: 'Enterprise Mobility', status: 'VERIFIED', sla: '99.8%' },
+      { id: 'cli-goog', name: 'Google', type: 'Client', category: 'Global Relocations', status: 'VERIFIED', sla: '99.7%' },
+      { id: 'cli-amzn', name: 'Amazon', type: 'Client', category: 'Executive Transfers', status: 'VERIFIED', sla: '99.5%' },
+      { id: 'cli-tcs', name: 'Tata Consultancy', type: 'Client', category: 'IT Global Staffing', status: 'VERIFIED', sla: '99.4%' },
     ];
 
     const FALLBACK_STATE = {
@@ -374,29 +568,30 @@
       ],
       ops: {
         dailyActivities: [
-          { id: 'act-1', title: '09:00 AM — Verify platform API health & overnight visa SLA queue', owner: 'Ops Lead', done: true },
-          { id: 'act-2', title: '10:30 AM — Approve pending vendor invoices & relocation stipends', owner: 'Finance Ops', done: true },
-          { id: 'act-3', title: '12:00 PM — Audit client onboarding KYB documents (3 accounts)', owner: 'Client Ops', done: false },
-          { id: 'act-4', title: '03:00 PM — Sync with Tech, Sales, Marketing, HR & Support leads', owner: 'Support Ops', done: false },
-          { id: 'act-5', title: '06:00 PM — Publish Daily Operational Report & scalability digest', owner: 'Ops Lead', done: false },
+          { id: 'act-1', title: 'Update team status', time: '09:30 AM', owner: 'Ops Lead', done: true },
+          { id: 'act-2', title: 'Review escalations', time: '10:00 AM', owner: 'Support Ops', done: true },
+          { id: 'act-3', title: 'Prepare daily reports', time: '11:00 AM', owner: 'Ops Lead', done: false },
+          { id: 'act-4', title: 'Audit client onboarding KYB documents', time: '02:00 PM', owner: 'Client Ops', done: false },
+          { id: 'act-5', title: 'Publish evening SLA & scalability digest', time: '06:00 PM', owner: 'Ops Lead', done: false },
         ],
         departments: [
           { id: 'dept-1', dept: 'Technology', lead: 'Arjun Mehta', status: 'SYNCED', sla: '99.98% Uptime', note: 'Zero P0 bugs; serverless API v2 live.' },
-          { id: 'dept-2', dept: 'Sales', lead: 'Sarah Jenkins', status: 'SYNCED', sla: '<4h Deal Desk', note: '3 enterprise relocations in intake.' },
+          { id: 'dept-2', dept: 'Sales', lead: 'Sarah Jenkins', status: 'SYNCED', sla: '4h Deal Desk', note: '3 enterprise relocations in intake.' },
           { id: 'dept-3', dept: 'Marketing', lead: 'Rohan Kapoor', status: 'SYNCED', sla: '12-Pager Live', note: 'Partner webinar deck aligned.' },
-          { id: 'dept-4', dept: 'HR & Mobility', lead: 'Elena Rostova', status: 'ACTION_NEEDED', sla: '1 Visa <30d', note: 'Croydon VAC biometrics pending.' },
+          { id: 'dept-4', dept: 'HR & Mobility', lead: 'Elena Rostova', status: 'ACTION_NEEDED', sla: '1 Visa Urgent', note: 'Croydon VAC biometrics pending.' },
           { id: 'dept-5', dept: 'Customer Support', lead: 'Priya Nair', status: 'SYNCED', sla: '14m First Reply', note: 'CSAT holding at 4.88/5.0.' },
         ],
         partners: [
+          ...FIGMA_CLIENTS,
           { id: 'prt-1', name: 'Apex Global Logistics', type: 'Vendor', category: 'Freight', status: 'VERIFIED', sla: '99.2%' },
           { id: 'prt-2', name: 'Cheval Executive Residences', type: 'Vendor', category: 'Housing', status: 'VERIFIED', sla: '98.7%' },
-          { id: 'prt-3', name: 'Fragomen Immigration Counsel', type: 'Partner', category: 'Legal', status: 'VERIFIED', sla: '99.5%' },
-          { id: 'prt-4', name: 'NovaTech Enterprise Corp', type: 'Client', category: 'Enterprise Mobility', status: 'IN_PROGRESS', sla: 'Stage 3/4' },
+          { id: 'prt-3', name: 'Fragomen Immigration Counsel', type: 'Vendor', category: 'Legal', status: 'VERIFIED', sla: '99.5%' },
+          { id: 'prt-4', name: 'Santa Fe Relocation', type: 'Vendor', category: 'Shipping', status: 'IN_PROGRESS', sla: '98.1%' },
         ],
         tasks: [
-          { id: 'tsk-1', title: 'Finalize Q4 Vendor SLA Standardization Audit', assignee: 'Ops Lead', due: 'Today, 17:00', priority: 'HIGH', done: false },
-          { id: 'tsk-2', title: 'Complete UK Skilled Worker CoS verification (EXP-1042)', assignee: 'Mobility Desk', due: 'Today, 19:00', priority: 'CRITICAL', done: false },
-          { id: 'tsk-3', title: 'Update 12-Pager Business Deck financial benchmarks', assignee: 'Strategy Ops', due: 'Completed', priority: 'MEDIUM', done: true },
+          { id: 'tsk-1', title: 'Complete relocation report', subtitle: 'report', assignee: 'Ops Admin', due: 'Today', priority: 'HIGH', done: false },
+          { id: 'tsk-2', title: 'Complete relocation', subtitle: 'Medium', assignee: 'Mobility Desk', due: 'Today', priority: 'MEDIUM', done: false },
+          { id: 'tsk-3', title: 'Complete relocation report', subtitle: 'report', assignee: 'Strategy Ops', due: 'Today', priority: 'LOW', done: false },
         ],
         issues: [
           { id: 'INC-401', title: 'UK Biometrics Appointment Slot Delay (EXP-1042)', severity: 'P1', status: 'ESCALATED', owner: 'Immigration Ops' },
@@ -431,7 +626,7 @@
       },
       costProjections: [],
       notifications: [
-        { id: 'ntf-1', type: 'CRITICAL', title: 'Visa Expiry < 30 Days', body: 'Elena Rostova (EXP-1042) UK Skilled Worker Visa expires in 24 days.', read: false },
+        { id: 'ntf-1', type: 'CRITICAL', title: 'Visa Expiry Under 30 Days', body: 'Elena Rostova (EXP-1042) UK Skilled Worker Visa expires in 24 days.', read: false },
         { id: 'ntf-2', type: 'WARNING', title: '183-Day OECD Threshold Triggered', body: 'Kenji Sato reached 194 days in the United States.', read: false },
       ],
     };
@@ -441,13 +636,42 @@
     let isRegisterMode = false;
     let session = { authenticated: false, role: 'ADMIN', email: 'ops.admin@nexamove.io' };
     let currentPage = 'dashboard';
+    let opsSubTab = 'DAILY_OPS';
+    let showAllActivities = false;
+    let partnerTab = 'Client';
+    let partnerSearch = '';
+    let taskSubTab = 'MY_TASKS';
+    let taskFilter = 'ALL';
     let selectedExpatId = 'expat-1';
     let currentSlide = 0;
-    let partnerFilter = 'ALL';
-    let partnerSearch = '';
-    let taskFilter = 'ALL';
     let wfaState = { targetCountry: 'Germany', plannedDays: 21, activity: 'REMOTE_WORK' };
     let costState = { city: 'London (UK)', tier: 'LONG_TERM', family: 'COUPLE', baseSalary: 120000, taxEqualized: true };
+
+    function ensureFigmaBaseline() {
+      const existingNames = new Set((state.ops.partners || []).map(p => String(p.name).toLowerCase()));
+      FIGMA_CLIENTS.slice().reverse().forEach(fc => {
+        if (!existingNames.has(fc.name.toLowerCase())) {
+          state.ops.partners.unshift({ ...fc });
+        }
+      });
+    }
+
+    function restoreSession() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (saved && saved.authenticated) {
+          session = saved;
+          currentPage = session.role === 'ADMIN' ? 'dashboard' : 'employee_visa';
+          document.getElementById('authView').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          renderApp(true);
+        }
+      } catch (_e) {}
+    }
+
+    function persistSession() {
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (_e) {}
+    }
 
     async function apiRequest(path, method = 'GET', body = null) {
       try {
@@ -470,6 +694,7 @@
         state = remote;
         apiOnline = true;
       }
+      ensureFigmaBaseline();
       const authBadge = document.getElementById('authApiBadge');
       if (authBadge) {
         authBadge.textContent = apiOnline ? '● Live API Online' : '● Local Demo Mode';
@@ -478,57 +703,56 @@
       if (state.expatriates.length && !state.expatriates.some(e => e.id === selectedExpatId)) {
         selectedExpatId = state.expatriates[0].id;
       }
-      if (session.authenticated) renderApp();
+      if (session.authenticated) renderApp(false);
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
+      t.classList.remove('hidden', 'anim-toast');
+      void t.offsetWidth;
+      t.classList.add('anim-toast');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
     function esc(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function getExpat() {
-      return state.expatriates.find(e => e.id === selectedExpatId) || state.expatriates[0];
+    function getExpat() { return state.expatriates.find(e => e.id === selectedExpatId) || state.expatriates[0]; }
+    function daysLeft(iso) { return Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000); }
+    function hostDaysFor(exp) { return (exp.travelRecords || []).filter(t => String(t.country).toLowerCase() === String(exp.hostCountry).toLowerCase()).reduce((s, r) => s + Number(r.durationDays || 0), 0); }
+    function budgetFor(exp) { return Number(exp.budgetHousing || 0) + Number(exp.budgetFlights || 0) + Number(exp.budgetShipping || 0) + Number(exp.budgetSettling || 0); }
+    function spentFor(exp) { return (exp.expenseClaims || []).filter(c => c.status !== 'REJECTED').reduce((s, c) => s + Number(c.amountInUSD || 0), 0); }
+
+    function parseActivityParts(a, idx) {
+      const fallbackTimes = ['09:30 AM', '10:00 AM', '11:00 AM', '02:00 PM', '06:00 PM'];
+      if (a.time) return { label: a.title, time: a.time };
+      const match = String(a.title || '').match(/^(\d{2}:\d{2}\s*[AP]M)\s*[—-]\s*(.+)$/i);
+      if (match) return { label: match[2], time: match[1].toUpperCase() };
+      return { label: a.title, time: fallbackTimes[idx % fallbackTimes.length] };
     }
 
-    function daysLeft(iso) {
-      return Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);
+    function normalizePriority(p) {
+      const u = String(p || 'MEDIUM').toUpperCase();
+      if (u === 'CRITICAL' || u === 'HIGH') return 'HIGH';
+      if (u === 'LOW') return 'LOW';
+      return 'MEDIUM';
     }
 
-    function hostDaysFor(exp) {
-      return (exp.travelRecords || []).filter(t => String(t.country).toLowerCase() === String(exp.hostCountry).toLowerCase()).reduce((s, r) => s + Number(r.durationDays || 0), 0);
-    }
-
-    function budgetFor(exp) {
-      return Number(exp.budgetHousing || 0) + Number(exp.budgetFlights || 0) + Number(exp.budgetShipping || 0) + Number(exp.budgetSettling || 0);
-    }
-
-    function spentFor(exp) {
-      return (exp.expenseClaims || []).filter(c => c.status !== 'REJECTED').reduce((s, c) => s + Number(c.amountInUSD || 0), 0);
-    }
-
-    function selectAuthRole(role) {
-      session.role = role;
-      document.getElementById('authEmail').value = role === 'ADMIN' ? 'ops.admin@nexamove.io' : 'elena.rostova@nexamove.io';
-      document.getElementById('authRoleAdmin').className = role === 'ADMIN'
-        ? 'py-2 rounded-lg text-xs font-bold bg-white text-nexa-blue shadow-sm transition'
-        : 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
-      document.getElementById('authRoleUser').className = role === 'USER'
-        ? 'py-2 rounded-lg text-xs font-bold bg-white text-nexa-teal shadow-sm transition'
-        : 'py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition';
+    function toggleAuthRole() {
+      session.role = session.role === 'ADMIN' ? 'USER' : 'ADMIN';
+      document.getElementById('authRoleToggle').textContent = session.role === 'ADMIN' ? 'Admin Mode' : 'Expat Mode';
+      document.getElementById('authEmail').value = session.role === 'ADMIN' ? 'ops.admin@nexamove.io' : 'elena.rostova@nexamove.io';
     }
 
     function togglePasswordVisibility() {
       const inp = document.getElementById('authPassword');
-      const btn = document.getElementById('eyeToggleBtn');
+      const slash = document.getElementById('eyeSlashLine');
       const show = inp.type === 'password';
       inp.type = show ? 'text' : 'password';
-      btn.textContent = show ? 'Hide' : 'Show';
+      slash.style.display = show ? 'none' : 'block';
     }
 
     function toggleRegisterMode() {
@@ -539,69 +763,61 @@
       document.getElementById('authSwitchLink').textContent = isRegisterMode ? 'Log in' : 'Register';
     }
 
-    function socialLogin(provider) {
-      session.email = session.role === 'ADMIN' ? `admin.${provider.toLowerCase()}@nexamove.io` : `expat.${provider.toLowerCase()}@nexamove.io`;
+    function enterWorkspace(email, toastMsg) {
+      session.email = email;
       session.authenticated = true;
+      persistSession();
       currentPage = session.role === 'ADMIN' ? 'dashboard' : 'employee_visa';
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      renderApp();
-      showToast(`Signed in with ${provider}`);
+      renderApp(true);
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function socialLogin(provider) {
+      const email = session.role === 'ADMIN' ? `admin.${provider.toLowerCase()}@nexamove.io` : `expat.${provider.toLowerCase()}@nexamove.io`;
+      enterWorkspace(email, `Signed in with ${provider}`);
     }
 
     function handleLogin(e) {
       e.preventDefault();
-      session.email = document.getElementById('authEmail').value.trim();
-      session.authenticated = true;
-      currentPage = session.role === 'ADMIN' ? 'dashboard' : 'employee_visa';
-      document.getElementById('authView').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      renderApp();
+      enterWorkspace(document.getElementById('authEmail').value.trim(), isRegisterMode ? 'Workspace account created' : 'Welcome back to NexaMove');
     }
 
     function handleLogout() {
       session.authenticated = false;
+      try { localStorage.removeItem(SESSION_KEY); } catch (_e) {}
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
     }
 
     function switchRole(role) {
       session.role = role;
+      persistSession();
       currentPage = role === 'ADMIN' ? 'dashboard' : 'employee_visa';
-      renderApp();
+      renderApp(true);
     }
 
-    function selectExpat(id) {
-      selectedExpatId = id;
-      renderApp();
-    }
-
-    function navigate(pageId) {
-      currentPage = pageId;
-      toggleSidebar(false);
-      renderApp();
-    }
+    function selectExpat(id) { selectedExpatId = id; renderApp(false); }
+    function navigate(pageId) { currentPage = pageId; toggleSidebar(false); renderApp(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
     function toggleSidebar(open) {
       const sb = document.getElementById('sidebar');
       const bd = document.getElementById('sidebarBackdrop');
-      if (open) {
-        sb.classList.remove('-translate-x-full');
-        bd.classList.remove('hidden');
-      } else {
-        sb.classList.add('-translate-x-full');
-        bd.classList.add('hidden');
-      }
+      sb.classList.toggle('-translate-x-full', !open);
+      bd.classList.toggle('hidden', !open);
     }
 
     function openModal(id) {
       if (id === 'travelModal') document.getElementById('inTrCountry').value = getExpat().hostCountry;
+      if (id === 'partnerModal') {
+        document.getElementById('partnerModalTitle').textContent = partnerTab === 'Client' ? 'Add Enterprise Client' : 'Add Relocation Vendor';
+        document.getElementById('inPrtType').value = partnerTab === 'Client' ? 'Client' : 'Vendor';
+      }
       document.getElementById(id).classList.remove('hidden');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function renderShell() {
       document.getElementById('sidebarRoleLabel').textContent = session.role === 'ADMIN' ? 'Admin Portal' : 'Expat Self-Service';
@@ -610,31 +826,42 @@
       document.getElementById('syncStatusText').className = apiOnline ? 'text-[10px] text-emerald-600 font-semibold' : 'text-[10px] text-amber-600 font-semibold';
 
       document.getElementById('switchAdminBtn').className = session.role === 'ADMIN'
-        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm'
-        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800';
+        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-blue shadow-sm transition'
+        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 transition';
       document.getElementById('switchUserBtn').className = session.role === 'USER'
-        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-teal shadow-sm'
-        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800';
+        ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-nexa-teal shadow-sm transition'
+        : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 transition';
 
       const sel = document.getElementById('expatSelector');
       sel.innerHTML = state.expatriates.map(e => `<option value="${esc(e.id)}" ${e.id === selectedExpatId ? 'selected' : ''}>${esc(e.fullName)} (${esc(e.hostCountry)})</option>`).join('');
 
       document.getElementById('unreadBadge').textContent = state.notifications.filter(n => !n.read).length;
 
+      const backBtn = document.getElementById('headerBackBtn');
+      const menuBtn = document.getElementById('headerMenuBtn');
+      backBtn.classList.toggle('hidden', currentPage === 'dashboard');
+      menuBtn.classList.toggle('hidden', currentPage !== 'dashboard');
+
       const visiblePages = session.role === 'ADMIN'
         ? NAV_PAGES
         : NAV_PAGES.filter(p => ['employee_visa', 'sops_docs', 'escalations', 'notifications'].includes(p.id));
 
       document.getElementById('sidebarNav').innerHTML = visiblePages.map(p => `
-        <button onclick="navigate('${p.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${currentPage === p.id ? 'bg-blue-50 text-nexa-blue border border-blue-100' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}">
+        <button onclick="navigate('${p.id}')" class="nexa-press w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${currentPage === p.id ? 'bg-blue-50 text-nexa-blue border border-blue-100' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}">
           <span>${p.label}</span>
           <span class="text-[10px] font-mono ${currentPage === p.id ? 'text-nexa-blue' : 'text-slate-400'}">${p.num}</span>
         </button>
       `).join('');
 
-      ['dashboard', 'ops_team', 'relocations', 'tasks_kpis'].forEach(k => {
+      const activeTabMap = { dashboard: 'dashboard', ops_team: 'ops_team', relocations: 'relocations', employee_visa: 'relocations', tasks_kpis: 'tasks_kpis' };
+      const mobileKey = activeTabMap[currentPage] || 'more';
+      ['dashboard', 'ops_team', 'relocations', 'tasks_kpis', 'more'].forEach(k => {
         const el = document.getElementById(`mTab-${k}`);
-        if (el) el.className = `flex flex-col items-center gap-0.5 ${currentPage === k ? 'text-nexa-blue font-bold' : 'text-slate-500'}`;
+        if (!el) return;
+        const active = mobileKey === k;
+        el.className = `flex flex-col items-center gap-1 transition ${active ? 'text-nexa-blue font-bold' : 'text-slate-500'}`;
+        const halo = el.querySelector('.mTab-halo');
+        if (halo) halo.className = `mTab-halo px-3 py-1 rounded-xl transition ${active ? 'bg-blue-50' : ''}`;
       });
 
       const meta = NAV_PAGES.find(p => p.id === currentPage) || NAV_PAGES[0];
@@ -642,7 +869,7 @@
       document.getElementById('pageTitle').textContent = meta.title;
     }
 
-    function renderApp() {
+    function renderApp(animate = true) {
       renderShell();
       const container = document.getElementById('pageContainer');
       const renderers = {
@@ -659,77 +886,76 @@
         notifications: renderNotifications,
       };
       container.innerHTML = (renderers[currentPage] || renderDashboard)();
+      if (animate) {
+        container.classList.remove('anim-page');
+        void container.offsetWidth;
+        container.classList.add('anim-page');
+      }
     }
 
     function renderDashboard() {
       const doneOps = state.ops.dailyActivities.filter(a => a.done).length;
       const syncedDepts = state.ops.departments.filter(d => d.status === 'SYNCED').length;
-      const doneTasks = state.ops.tasks.filter(t => t.done).length;
-      const slaCompliance = state.ops.tasks.length ? Math.max(94, Math.min(99, Math.round(92 + (doneTasks / state.ops.tasks.length) * 8))) : 98;
       const totalEmployees = 128 + Math.max(0, state.expatriates.length - 3);
       const inRelocation = 24 + Math.max(0, state.expatriates.length - 3);
       const displayName = session.role === 'ADMIN' ? 'Admin' : session.email.split('@')[0];
 
       return `
         <div>
-          <div class="nexa-hero-bg rounded-3xl px-6 pt-6 pb-14 text-white shadow-lg flex items-center justify-between">
+          <div class="nexa-wave-bg rounded-3xl px-6 pt-6 pb-16 text-white shadow-lg flex items-center justify-between">
             <div class="flex items-center gap-4">
-              <div class="h-14 w-14 rounded-full bg-white/20 border-2 border-white/80 flex items-center justify-center font-extrabold text-lg">
-                ${esc(displayName.slice(0, 2).toUpperCase())}
-              </div>
+              <img src="${ADMIN_AVATAR_URL}" alt="Admin Profile" class="h-14 w-14 rounded-full object-cover border-2 border-white/85 shadow-md" />
               <div>
                 <h3 class="text-2xl font-extrabold tracking-tight">Hello, ${esc(displayName)}!</h3>
-                <p class="text-sm text-blue-100 mt-0.5">Good Morning • NexaMove Operations Overview</p>
+                <p class="text-sm text-blue-100 mt-0.5">Good Morning</p>
               </div>
             </div>
-            <button onclick="navigate('notifications')" class="h-11 w-11 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg transition">🔔</button>
+            <button onclick="navigate('notifications')" class="nexa-press p-2.5 rounded-full hover:bg-white/15 transition" aria-label="Notifications">
+              ${SVG.bellWhite}
+            </button>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 -mt-9 px-2 sm:px-4">
-            <div onclick="navigate('clients_vendors')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
-              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">👥</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 -mt-10 px-2 sm:px-4">
+            <div onclick="navigate('clients_vendors')" style="--d:40ms" class="anim-stagger nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5">
+              <div class="mb-3.5">${SVG.usersGroup}</div>
               <div class="text-2xl font-extrabold text-slate-900">${totalEmployees}</div>
-              <div class="text-xs font-medium text-slate-500 mt-1">Total Employees</div>
+              <div class="text-xs font-medium text-slate-600 mt-1">Total Employees</div>
             </div>
-            <div onclick="navigate('relocations')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
-              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">✈</div>
+            <div onclick="navigate('relocations')" style="--d:90ms" class="anim-stagger nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5">
+              <div class="mb-3.5">${SVG.usersGroup}</div>
               <div class="text-2xl font-extrabold text-slate-900">${inRelocation}</div>
-              <div class="text-xs font-medium text-slate-500 mt-1">In Relocation</div>
+              <div class="text-xs font-medium text-slate-600 mt-1">In Relocation</div>
             </div>
-            <div onclick="navigate('sla')" class="cursor-pointer nexa-card hover:border-emerald-400 rounded-2xl p-5 transition">
-              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-3">⏻</div>
+            <div onclick="navigate('sla')" style="--d:140ms" class="anim-stagger nexa-lift nexa-press cursor-pointer nexa-card hover:border-emerald-400 rounded-2xl p-5">
+              <div class="mb-3.5">${SVG.powerGreen}</div>
               <div class="text-2xl font-extrabold text-slate-900">99.96%</div>
-              <div class="text-xs font-medium text-slate-500 mt-1">Platform Uptime</div>
+              <div class="text-xs font-medium text-slate-600 mt-1">Platform Uptime</div>
             </div>
-            <div onclick="navigate('sla')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5 transition">
-              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-xl mb-3">🛡</div>
-              <div class="text-2xl font-extrabold text-slate-900">${slaCompliance}%</div>
-              <div class="text-xs font-medium text-slate-500 mt-1">SLA Compliance</div>
+            <div onclick="navigate('sla')" style="--d:190ms" class="anim-stagger nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-5">
+              <div class="mb-3.5">${SVG.slaShield}</div>
+              <div class="text-2xl font-extrabold text-slate-900">98%</div>
+              <div class="text-xs font-medium text-slate-600 mt-1">SLA Compliance</div>
             </div>
           </div>
         </div>
 
         <div>
-          <div class="flex justify-between items-center mb-3">
+          <div class="flex justify-between items-center mb-3.5">
             <h3 class="text-base font-extrabold text-slate-900">Quick Actions</h3>
             <button onclick="navigate('tasks_kpis')" class="text-xs font-bold text-nexa-blue hover:underline">View All →</button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <button onclick="navigate('tasks_kpis')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
-              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">☑</span>
-              <span class="text-xs font-bold text-slate-800">Add Task</span>
+            <button onclick="openModal('taskModal')" style="--d:80ms" class="anim-stagger nexa-lift nexa-press nexa-card hover:border-nexa-blue rounded-2xl py-5 px-4 flex flex-col items-center gap-2.5">
+              ${SVG.addTask}<span class="text-xs font-semibold text-slate-800">Add Task</span>
             </button>
-            <button onclick="navigate('reports')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
-              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">📊</span>
-              <span class="text-xs font-bold text-slate-800">View Reports</span>
+            <button onclick="navigate('reports')" style="--d:130ms" class="anim-stagger nexa-lift nexa-press nexa-card hover:border-nexa-blue rounded-2xl py-5 px-4 flex flex-col items-center gap-2.5">
+              ${SVG.viewReports}<span class="text-xs font-semibold text-slate-800">View Reports</span>
             </button>
-            <button onclick="navigate('escalations')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
-              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">◎</span>
-              <span class="text-xs font-bold text-slate-800">Track Issue</span>
+            <button onclick="navigate('escalations')" style="--d:180ms" class="anim-stagger nexa-lift nexa-press nexa-card hover:border-nexa-blue rounded-2xl py-5 px-4 flex flex-col items-center gap-2.5">
+              ${SVG.trackIssue}<span class="text-xs font-semibold text-slate-800">Track Issue</span>
             </button>
-            <button onclick="navigate('ops_team')" class="nexa-card hover:border-nexa-blue rounded-2xl p-4 flex flex-col items-center gap-2 transition">
-              <span class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">↻</span>
-              <span class="text-xs font-bold text-slate-800">Team Sync</span>
+            <button onclick="opsSubTab='TEAM_SYNC';navigate('ops_team')" style="--d:230ms" class="anim-stagger nexa-lift nexa-press nexa-card hover:border-nexa-blue rounded-2xl py-5 px-4 flex flex-col items-center gap-2.5">
+              ${SVG.teamSync}<span class="text-xs font-semibold text-slate-800">Team Sync</span>
             </button>
           </div>
         </div>
@@ -737,25 +963,25 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="space-y-3">
             <h3 class="text-base font-extrabold text-slate-900">Recent Activity</h3>
-            <div onclick="navigate('relocations')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
-              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">✈</div>
+            <div onclick="navigate('relocations')" class="nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-4">
+              ${SVG.flightGreen}
               <div>
                 <div class="text-sm font-bold text-slate-900">Relocation request approved</div>
-                <div class="text-xs text-slate-500">2 min ago</div>
+                <div class="text-xs text-slate-500 mt-0.5">2 min ago</div>
               </div>
             </div>
-            <div onclick="navigate('ops_team')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
-              <div class="h-10 w-10 rounded-xl bg-blue-50 text-nexa-blue flex items-center justify-center text-lg font-bold">✓</div>
+            <div onclick="navigate('ops_team')" class="nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-4">
+              ${SVG.checkBlue}
               <div>
                 <div class="text-sm font-bold text-slate-900">${doneOps}/${state.ops.dailyActivities.length} shift ops • ${syncedDepts}/5 teams synced</div>
-                <div class="text-xs text-slate-500">14 min ago</div>
+                <div class="text-xs text-slate-500 mt-0.5">14 min ago</div>
               </div>
             </div>
-            <div onclick="navigate('reports')" class="cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-3.5 transition">
-              <div class="h-10 w-10 rounded-xl bg-teal-50 text-nexa-teal flex items-center justify-center text-lg font-bold">📑</div>
+            <div onclick="navigate('reports')" class="nexa-lift nexa-press cursor-pointer nexa-card hover:border-nexa-blue rounded-2xl p-4 flex items-center gap-4">
+              ${SVG.deckTeal}
               <div>
                 <div class="text-sm font-bold text-slate-900">12-Pager Executive Deck ready</div>
-                <div class="text-xs text-slate-500">Updated live</div>
+                <div class="text-xs text-slate-500 mt-0.5">Updated live</div>
               </div>
             </div>
           </div>
@@ -766,12 +992,12 @@
               <button onclick="navigate('relocations')" class="text-xs font-bold text-nexa-blue hover:underline">Manage All →</button>
             </div>
             <div class="space-y-3">
-              ${state.expatriates.map(exp => {
+              ${state.expatriates.map((exp, i) => {
                 const p = exp.workPermits[0] || {};
                 const d = daysLeft(p.expiryDate);
                 const hDays = hostDaysFor(exp);
                 return `
-                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3">
+                  <div style="--d:${i * 55}ms" class="anim-stagger p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3 hover:border-blue-200 transition">
                     <div>
                       <div class="flex items-center gap-2">
                         <span class="text-[11px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)}</span>
@@ -782,7 +1008,7 @@
                     <div class="flex items-center gap-2">
                       <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${d}d Visa</span>
                       <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${hDays >= 183 ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'}">${hDays}/183d Tax</span>
-                      <button onclick="selectExpat('${esc(exp.id)}');navigate('employee_visa')" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-nexa-blue text-xs font-bold text-slate-700">Open</button>
+                      <button onclick="selectExpat('${esc(exp.id)}');navigate('employee_visa')" class="nexa-press px-3 py-1 rounded-lg bg-white border border-slate-200 hover:border-nexa-blue text-xs font-bold text-slate-700 transition">Open</button>
                     </div>
                   </div>
                 `;
@@ -794,241 +1020,418 @@
     }
 
     function renderOpsTeam() {
-      const done = state.ops.dailyActivities.filter(a => a.done).length;
-      const pct = state.ops.dailyActivities.length ? Math.round((done / state.ops.dailyActivities.length) * 100) : 0;
+      const visibleActivities = showAllActivities ? state.ops.dailyActivities : state.ops.dailyActivities.slice(0, 3);
+      const deptCards = DEPT_OVERVIEW_META.map(meta => {
+        const match = state.ops.departments.find(d => d.dept.toLowerCase().includes(meta.short.toLowerCase()));
+        const synced = !match || match.status === 'SYNCED';
+        return { ...meta, synced, score: synced ? meta.pct : Math.max(88, meta.pct - 3) };
+      });
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="nexa-card rounded-2xl p-6">
-            <div class="flex justify-between items-center mb-3">
-              <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 01 • Daily Execution</p>
-                <h3 class="text-base font-extrabold text-slate-900">Daily Operational Checklist</h3>
-              </div>
-              <span class="text-sm font-extrabold text-emerald-600">${pct}%</span>
-            </div>
-            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-4">
-              <div class="bg-nexa-blue h-full" style="width:${pct}%"></div>
-            </div>
-            <form onsubmit="addDailyActivity(event)" class="flex gap-2 mb-4">
-              <input id="inActTitle" placeholder="Add new daily operational checkpoint..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2.5 text-xs text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-xs font-bold text-white">+ Add</button>
-            </form>
-            <div class="space-y-2">
-              ${state.ops.dailyActivities.map(a => `
-                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border ${a.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} cursor-pointer">
-                  <div class="flex items-center gap-2.5">
-                    <input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleActivity('${esc(a.id)}')" class="accent-nexa-blue h-4 w-4" />
-                    <span class="text-xs ${a.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${esc(a.title)}</span>
-                  </div>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500">${esc(a.owner)}</span>
-                </label>
-              `).join('')}
-            </div>
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto lg:mx-0">
+            <button onclick="opsSubTab='DAILY_OPS';renderApp(true)" class="nexa-press py-3 px-5 rounded-xl text-sm font-bold transition ${opsSubTab === 'DAILY_OPS' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">Daily Ops</button>
+            <button onclick="opsSubTab='TEAM_SYNC';renderApp(true)" class="nexa-press py-3 px-5 rounded-xl text-sm font-bold transition ${opsSubTab === 'TEAM_SYNC' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">Team Sync</button>
           </div>
 
-          <div class="nexa-card rounded-2xl p-6">
-            <div class="flex justify-between items-center mb-4">
-              <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Mandate 02 • Cross-Functional Bridge</p>
-                <h3 class="text-base font-extrabold text-slate-900">Tech, Sales, Marketing, HR & Support</h3>
-              </div>
-              <button onclick="syncAllDepts()" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-nexa-blue text-xs font-bold">Sync All</button>
-            </div>
-            <div class="space-y-2.5">
-              ${state.ops.departments.map(d => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
-                  <div>
-                    <div class="flex items-center gap-2">
-                      <span class="text-xs font-bold text-slate-900">${esc(d.dept)}</span>
-                      <span class="text-[11px] text-slate-500">Lead: ${esc(d.lead)}</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mt-0.5">${esc(d.note)}</p>
-                  </div>
-                  <button onclick="toggleDept('${esc(d.id)}')" class="px-3 py-1 rounded-full text-[10px] font-extrabold ${d.status === 'SYNCED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                    ${d.status === 'SYNCED' ? 'SYNCED' : 'ACTION NEEDED'}
-                  </button>
+          ${opsSubTab === 'DAILY_OPS' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex items-center justify-between px-1">
+                  <h3 class="text-[16px] font-bold text-slate-900">Today's Activities</h3>
+                  <button onclick="showAllActivities=!showAllActivities;renderApp(false)" class="text-xs font-bold text-nexa-blue hover:underline">${showAllActivities ? 'Show Less' : 'View All →'}</button>
                 </div>
-              `).join('')}
+
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm divide-y divide-slate-100 overflow-hidden">
+                  ${visibleActivities.map((a, idx) => {
+                    const parsed = parseActivityParts(a, idx);
+                    return `
+                      <button type="button" style="--d:${idx * 55}ms" onclick="toggleActivity('${esc(a.id)}')" class="anim-stagger nexa-press w-full px-5 py-4 flex items-center gap-4 text-left hover:bg-slate-50/80 transition">
+                        ${a.done ? SVG.checkBoxOn : SVG.checkBoxOff}
+                        <div class="flex-1 min-w-0">
+                          <div class="text-[14px] font-medium text-slate-900 truncate">${esc(parsed.label)}</div>
+                          <div class="text-[12px] font-medium text-blue-900/80 mt-0.5">${esc(parsed.time)}</div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${showAllActivities ? `
+                  <form onsubmit="addDailyActivity(event)" class="bg-white rounded-2xl border border-slate-100 shadow-sm p-3.5 flex flex-wrap sm:flex-nowrap gap-2">
+                    <input id="inActTitle" placeholder="Add new activity..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2.5 text-xs text-slate-900 outline-none focus:ring-2 focus:ring-nexa-blue" />
+                    <input id="inActTime" placeholder="03:30 PM" value="03:30 PM" class="w-28 bg-nexa-input rounded-xl px-3 py-2.5 text-xs text-slate-900 outline-none" />
+                    <button type="submit" class="nexa-press px-4 py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">+ Add</button>
+                  </form>
+                ` : ''}
+              </div>
+
+              <div class="lg:col-span-5 space-y-3.5">
+                <h3 class="text-[16px] font-bold text-slate-900 px-1">Department Overview</h3>
+                <div class="grid grid-cols-2 gap-3.5">
+                  ${deptCards.map((card, i) => `
+                    <button type="button" style="--d:${80 + i * 60}ms" onclick="opsSubTab='TEAM_SYNC';renderApp(true)" class="anim-stagger nexa-lift nexa-press bg-nexa-tile hover:bg-blue-100/80 rounded-2xl py-6 px-4 flex flex-col items-center justify-center text-center gap-2 transition">
+                      <div>${card.icon}</div>
+                      <div class="text-[13px] font-semibold text-nexa-blue leading-tight">${esc(card.short)}</div>
+                      <div class="text-[16px] font-bold text-slate-900 leading-tight">${card.score}%</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
             </div>
-          </div>
+          ` : `
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-3">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Cross-Department Team Sync</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Click any department status pill to update alignment live.</p>
+                </div>
+                <button onclick="syncAllDepts()" class="nexa-press px-4 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm">Sync All Teams</button>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${state.ops.departments.map((d, i) => `
+                  <div style="--d:${i * 50}ms" class="anim-stagger py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-slate-900">${esc(d.dept)}</span>
+                        <span class="text-xs text-slate-500">Lead: ${esc(d.lead)}</span>
+                        <span class="text-[11px] font-semibold text-nexa-blue bg-nexa-tile px-2 py-0.5 rounded-md">${esc(d.sla)}</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-1">${esc(d.note)}</p>
+                    </div>
+                    <button onclick="toggleDept('${esc(d.id)}')" class="nexa-press px-3.5 py-1.5 rounded-full text-[11px] font-bold transition ${d.status === 'SYNCED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                      ${d.status === 'SYNCED' ? 'SYNCED' : 'ACTION NEEDED'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
         </div>
       `;
     }
 
     function renderSla() {
-      const metrics = [
-        { name: 'Platform API Uptime', val: 99.96, label: '99.96% (Target 99.9%)' },
-        { name: 'Workflow Execution Efficiency', val: 98, label: '98.0% (Target 95%)' },
-        { name: 'Automated Vendor Handoff SLA', val: 95, label: '95.2% (Target 90%)' },
-        { name: 'P0 Escalation Response (<15m)', val: 100, label: '100% Compliant' },
+      const ringCircumference = 339.29;
+      const ringOffset = ringCircumference * (1 - 0.996);
+      const pts = [
+        { day: 'mon', x: 18, y: 78 },
+        { day: 'Tue', x: 64, y: 40 },
+        { day: 'Wed', x: 110, y: 48 },
+        { day: 'Thu', x: 156, y: 54 },
+        { day: 'Fri', x: 202, y: 34 },
+        { day: 'Sat', x: 248, y: 40 },
+        { day: 'Sun', x: 294, y: 22 },
       ];
-      return `
-        <div class="nexa-card rounded-2xl p-6">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 03 • Platform Telemetry</p>
-          <h3 class="text-base font-extrabold text-slate-900 mb-4">Service Delivery & Operational Efficiency</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${metrics.map(m => `
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="flex justify-between text-xs mb-2">
-                  <span class="text-slate-700 font-semibold">${m.name}</span>
-                  <span class="text-emerald-600 font-bold">${m.label}</span>
-                </div>
-                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                  <div class="bg-emerald-500 h-full" style="width:${Math.min(100, m.val)}%"></div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
+      const areaPath = `${linePath} L294 106 L18 106 Z`;
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          ${state.expatriates.map(exp => {
-            const p = exp.workPermits[0];
-            if (!p) return '';
-            const d = daysLeft(p.expiryDate);
-            const steps = [
-              { k: 'cosAssigned', label: '1. CoS Assigned', v: p.cosAssigned },
-              { k: 'medicalCompleted', label: '2. Medical Cleared', v: p.medicalCompleted },
-              { k: 'biometricsDone', label: '3. Biometrics Done', v: p.biometricsDone },
-              { k: 'submittedToGovt', label: '4. Govt Submitted', v: p.submittedToGovt },
-            ];
-            return `
-              <div class="nexa-card rounded-2xl p-5 flex flex-col justify-between">
-                <div>
-                  <div class="flex justify-between items-start mb-3">
-                    <div>
-                      <span class="text-[10px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)} • ${esc(p.permitNumber)}</span>
-                      <h4 class="text-base font-extrabold text-slate-900">${esc(exp.fullName)}</h4>
-                      <p class="text-xs text-slate-500">${esc(p.permitType)}</p>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${d}d left</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 my-4">
-                    ${steps.map(st => `
-                      <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="p-2.5 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-nexa-blue'}">
-                        ${st.v ? '✓ ' : '○ '}${st.label}
-                      </button>
-                    `).join('')}
+      return `
+        <div class="max-w-5xl mx-auto space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 nexa-card rounded-3xl p-6 flex flex-col justify-between gap-6">
+              <div class="flex items-center justify-around gap-4">
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <svg class="w-36 h-36 -rotate-90" viewBox="0 0 132 132">
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="#E8EEFF" stroke-width="11" />
+                    <circle cx="66" cy="66" r="54" fill="none" stroke="#2563EB" stroke-width="11" stroke-linecap="round"
+                      stroke-dasharray="${ringCircumference}"
+                      style="--ring-total:${ringCircumference};--ring-offset:${ringOffset.toFixed(2)}"
+                      class="anim-ring" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-xl font-extrabold text-slate-900">99.96%</span>
+                    <span class="text-[11px] font-semibold text-nexa-blue mt-0.5">Platform Uptime</span>
                   </div>
                 </div>
-                <p class="text-[11px] text-slate-500 italic border-t border-slate-100 pt-3">"${esc(p.counselNotes)}"</p>
+
+                <div class="space-y-5">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-green-700 mt-0.5 shrink-0"></span>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">Target</div>
+                      <div class="text-xs font-medium text-slate-700">99.9%</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-slate-800 mt-0.5 shrink-0"></span>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">Current</div>
+                      <div class="text-xs font-medium text-slate-700">99.96%</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            `;
-          }).join('')}
+
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-sm font-extrabold text-slate-900 mb-2.5">Service Status</h4>
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="w-5 h-5 rounded-full bg-green-700 anim-pulse shrink-0"></span>
+                    <div>
+                      <div class="text-xs font-bold text-green-700">All Systems Operational</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">Last updated: 10:45 AM</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-sm font-extrabold text-slate-900 mb-2.5">Key Metrics</h4>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                      <div class="text-xs font-medium text-slate-600">Response Time</div>
+                      <div class="text-lg font-extrabold text-slate-900 mt-1">120ms</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                      <div class="text-xs font-medium text-slate-600">Error Rate</div>
+                      <div class="text-lg font-extrabold text-slate-900 mt-1">0.01%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 nexa-card rounded-3xl p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">Weekly Uptime Trend</h3>
+                  <p class="text-xs text-slate-500">Rolling 7-day SLA telemetry</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700">Above 99.9% Target</span>
+              </div>
+
+              <div class="flex items-stretch gap-3 my-auto">
+                <div class="flex flex-col justify-between text-[11px] font-bold text-slate-800 py-2">
+                  <span>100%</span>
+                  <span>99.5%</span>
+                  <span>99.0%</span>
+                </div>
+                <div class="flex-1">
+                  <svg class="w-full h-48 overflow-visible" viewBox="0 0 312 126">
+                    <defs>
+                      <linearGradient id="slaFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    ${pts.map(p => `<line x1="${p.x}" y1="12" x2="${p.x}" y2="106" stroke="#E5E7EB" stroke-width="1" />`).join('')}
+                    <line x1="12" y1="106" x2="302" y2="106" stroke="#CBD5E1" stroke-width="1" />
+                    <path d="${areaPath}" fill="url(#slaFill)" class="anim-area" />
+                    <path d="${linePath}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="anim-line" />
+                    ${pts.map((p, i) => `
+                      <circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" style="--d:${260 + i * 65}ms" class="anim-stagger" />
+                      <text x="${p.x}" y="122" text-anchor="middle" fill="#1E3A8A" font-size="9.5" font-weight="600">${p.day}</text>
+                    `).join('')}
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-3">Active Visa Renewal SLA Workflows</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              ${state.expatriates.map((exp, idx) => {
+                const p = exp.workPermits[0];
+                if (!p) return '';
+                const d = daysLeft(p.expiryDate);
+                const steps = [
+                  { k: 'cosAssigned', label: '1. CoS Assigned', v: p.cosAssigned },
+                  { k: 'medicalCompleted', label: '2. Medical Cleared', v: p.medicalCompleted },
+                  { k: 'biometricsDone', label: '3. Biometrics Done', v: p.biometricsDone },
+                  { k: 'submittedToGovt', label: '4. Govt Submitted', v: p.submittedToGovt },
+                ];
+                return `
+                  <div style="--d:${idx * 70}ms" class="anim-stagger nexa-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div class="flex justify-between items-start mb-3">
+                        <div>
+                          <span class="text-[10px] font-mono font-bold text-nexa-blue">${esc(exp.employeeId)} • ${esc(p.permitNumber)}</span>
+                          <h4 class="text-base font-extrabold text-slate-900">${esc(exp.fullName)}</h4>
+                          <p class="text-xs text-slate-500">${esc(p.permitType)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${d <= 30 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${d}d left</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 my-4">
+                        ${steps.map(st => `
+                          <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="nexa-press p-2.5 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-nexa-blue'}">
+                            ${st.v ? '✓ ' : '○ '}${st.label}
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 italic border-t border-slate-100 pt-3">"${esc(p.counselNotes)}"</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
         </div>
       `;
     }
 
     function renderClientsVendors() {
       const filtered = state.ops.partners.filter(p => {
-        const okType = partnerFilter === 'ALL' || p.type === partnerFilter;
-        const okSearch = p.name.toLowerCase().includes(partnerSearch.toLowerCase()) || p.category.toLowerCase().includes(partnerSearch.toLowerCase());
-        return okType && okSearch;
+        const isClient = p.type === 'Client';
+        const matchTab = partnerTab === 'Client' ? isClient : !isClient;
+        const q = partnerSearch.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchTab && matchSearch;
       });
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="nexa-card rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 04 • Onboarding</p>
-            <h3 class="text-base font-extrabold text-slate-900 mb-4">Onboard Client / Vendor</h3>
-            <form onsubmit="addPartner(event)" class="space-y-3 text-xs">
-              <input id="inPrtName" placeholder="Organization Name *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
-              <select id="inPrtType" class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none">
-                <option value="Client">Enterprise Client</option>
-                <option value="Vendor">Relocation Vendor</option>
-                <option value="Partner">Legal / Mobility Partner</option>
-              </select>
-              <input id="inPrtCat" placeholder="Category (e.g. Housing, Freight, Legal)" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white font-bold">Start 48h KYB Onboarding</button>
-            </form>
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="nexa-wave-bg rounded-3xl px-6 py-6 text-white shadow-md flex items-center justify-between">
+            <button onclick="navigate('dashboard')" class="nexa-press p-2 rounded-xl hover:bg-white/15 transition" aria-label="Back">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h3 class="text-lg font-extrabold tracking-tight">Clients & Vendors</h3>
+            <button onclick="toggleSidebar(true)" class="nexa-press p-2 rounded-xl hover:bg-white/15 transition" aria-label="Menu">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
           </div>
 
-          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-              <input value="${esc(partnerSearch)}" oninput="partnerSearch=this.value;renderApp()" placeholder="Search clients, vendors, categories..." class="bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none flex-1 min-w-[200px]" />
-              <div class="flex gap-1.5">
-                ${['ALL', 'Client', 'Vendor', 'Partner'].map(t => `
-                  <button onclick="partnerFilter='${t}';renderApp()" class="px-3 py-1.5 rounded-lg text-xs font-bold ${partnerFilter === t ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${t}</button>
-                `).join('')}
-              </div>
-            </div>
-            <div class="space-y-2.5">
-              ${filtered.map(p => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
-                  <div>
-                    <div class="text-sm font-bold text-slate-900">${esc(p.name)}</div>
-                    <div class="text-xs text-slate-500">${esc(p.type)} • ${esc(p.category)} • SLA ${esc(p.sla)}</div>
-                  </div>
-                  <button onclick="togglePartner('${esc(p.id)}')" class="px-3 py-1 rounded-full text-[11px] font-bold ${p.status === 'VERIFIED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                    ${p.status === 'VERIFIED' ? 'VERIFIED' : 'APPROVE KYB'}
-                  </button>
-                </div>
-              `).join('')}
-            </div>
+          <div class="relative flex items-center bg-nexa-soft rounded-2xl px-4 py-3.5 focus-within:ring-2 focus-within:ring-nexa-blue transition">
+            ${SVG.searchIcon}
+            <input value="${esc(partnerSearch)}" oninput="partnerSearch=this.value;renderApp(false)" placeholder="Search..." class="w-full bg-transparent pl-3 text-sm text-slate-900 placeholder:text-slate-600 outline-none" />
           </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="partnerTab='Client';renderApp(true)" class="nexa-press py-3 rounded-xl text-sm font-bold transition ${partnerTab === 'Client' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">Clients</button>
+            <button onclick="partnerTab='Vendor';renderApp(true)" class="nexa-press py-3 rounded-xl text-sm font-bold transition ${partnerTab === 'Vendor' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">Vendors</button>
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map((p, i) => {
+              const verified = p.status === 'VERIFIED';
+              const statusText = p.type === 'Client'
+                ? (verified ? 'Active Client' : 'KYB Pending')
+                : (verified ? `Verified Vendor • SLA ${p.sla}` : 'Onboarding KYB');
+              return `
+                <button type="button" style="--d:${i * 55}ms" onclick="togglePartner('${esc(p.id)}')" class="anim-stagger nexa-lift nexa-press w-full bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4 flex items-center justify-between gap-4 text-left hover:border-nexa-blue transition">
+                  <div class="flex items-center gap-4 min-w-0">
+                    ${getPartnerLogo(p.name)}
+                    <div class="min-w-0">
+                      <div class="text-[15px] font-bold text-slate-900 truncate">${esc(p.name)}</div>
+                      <div class="text-xs font-semibold mt-0.5 ${verified ? 'text-green-600' : 'text-amber-600'}">${esc(statusText)}</div>
+                    </div>
+                  </div>
+                  ${SVG.chevronRight}
+                </button>
+              `;
+            }).join('') || `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-500 border border-slate-100">No matching ${partnerTab.toLowerCase()}s found.</div>`}
+          </div>
+
+          <button onclick="openModal('partnerModal')" class="nexa-press w-full py-3.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-600/25 transition">
+            + Add ${partnerTab === 'Client' ? 'Client' : 'Vendor'}
+          </button>
         </div>
       `;
     }
 
     function renderTasksKpis() {
-      const done = state.ops.tasks.filter(t => t.done).length;
-      const pct = state.ops.tasks.length ? Math.round((done / state.ops.tasks.length) * 100) : 0;
-      const visible = state.ops.tasks.filter(t => taskFilter === 'ALL' || t.priority === taskFilter);
+      const normalized = state.ops.tasks.map(t => ({ ...t, normPriority: normalizePriority(t.priority) }));
+      const visible = normalized.filter(t => taskFilter === 'ALL' || t.normPriority === taskFilter);
+      const baseCompleted = 24 + normalized.filter(t => t.done).length;
+      const baseTotal = 31 + Math.max(0, normalized.length - 3);
+      const pct = Math.min(100, Math.round((baseCompleted / Math.max(1, baseTotal)) * 100));
+      const ringCirc = 163.36;
+      const ringOffset = ringCirc * (1 - pct / 100);
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="nexa-card rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Mandate 05 • Assign Task</p>
-            <h3 class="text-base font-extrabold text-slate-900 mb-4">Create Operational Task</h3>
-            <form onsubmit="addTask(event)" class="space-y-3 text-xs">
-              <input id="inTaskTitle" placeholder="Task description *" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
-              <input id="inTaskAssignee" placeholder="Assignee" value="Ops Coordinator" required class="w-full bg-nexa-input rounded-xl px-3.5 py-2.5 text-slate-900 outline-none" />
-              <div class="grid grid-cols-2 gap-2">
-                <select id="inTaskPriority" class="bg-nexa-input rounded-xl px-3 py-2.5 text-slate-900 outline-none">
-                  <option value="CRITICAL">CRITICAL</option>
-                  <option value="HIGH" selected>HIGH</option>
-                  <option value="MEDIUM">MEDIUM</option>
-                </select>
-                <input id="inTaskDue" placeholder="Due" value="Tomorrow" class="bg-nexa-input rounded-xl px-3 py-2.5 text-slate-900 outline-none" />
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white font-bold">Assign Task</button>
-            </form>
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="taskSubTab='MY_TASKS';renderApp(true)" class="nexa-press py-3 rounded-xl text-sm font-bold transition ${taskSubTab === 'MY_TASKS' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">My Tasks</button>
+            <button onclick="taskSubTab='KPIS';renderApp(true)" class="nexa-press py-3 rounded-xl text-sm font-bold transition ${taskSubTab === 'KPIS' ? 'bg-nexa-blue text-white shadow-md shadow-blue-600/20' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">KPIs</button>
           </div>
 
-          <div class="lg:col-span-2 nexa-card rounded-2xl p-6">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900">Team Productivity & KPI Queue</h3>
-                <p class="text-xs text-slate-500">${done} of ${state.ops.tasks.length} deliverables completed (${pct}% velocity)</p>
-              </div>
-              <div class="flex gap-1.5">
-                ${['ALL', 'CRITICAL', 'HIGH', 'MEDIUM'].map(f => `
-                  <button onclick="taskFilter='${f}';renderApp()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${taskFilter === f ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${f}</button>
+          ${taskSubTab === 'MY_TASKS' ? `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { id: 'ALL', label: 'All' },
+                  { id: 'HIGH', label: 'High' },
+                  { id: 'MEDIUM', label: 'Medium' },
+                  { id: 'LOW', label: 'Low' },
+                ].map(f => `
+                  <button onclick="taskFilter='${f.id}';renderApp(false)" class="nexa-press px-4 py-1.5 rounded-full text-xs font-bold transition ${taskFilter === f.id ? 'bg-nexa-blue text-white shadow-sm' : 'bg-nexa-soft text-slate-900 hover:bg-blue-100'}">${f.label}</button>
                 `).join('')}
               </div>
+              <button onclick="openModal('taskModal')" class="nexa-press px-3.5 py-1.5 rounded-full bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">+ Add Task</button>
             </div>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
-              <div class="bg-nexa-blue h-full" style="width:${pct}%"></div>
-            </div>
-            <div class="space-y-2">
-              ${visible.map(t => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border ${t.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200'} flex items-center justify-between gap-3">
-                  <label class="flex items-center gap-3 cursor-pointer flex-1">
-                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" class="accent-nexa-blue h-4 w-4" />
-                    <div>
-                      <div class="text-xs font-bold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${esc(t.title)}</div>
-                      <div class="text-[11px] text-slate-500">${esc(t.assignee)} • Due: ${esc(t.due)}</div>
+
+            <div class="space-y-3">
+              ${visible.map((t, i) => {
+                const icon = t.normPriority === 'HIGH' ? SVG.taskHigh : t.normPriority === 'MEDIUM' ? SVG.taskMedium : SVG.taskLow;
+                const subColor = t.normPriority === 'HIGH' ? 'text-slate-800' : t.normPriority === 'MEDIUM' ? 'text-amber-500' : 'text-green-600';
+                const subLabel = t.subtitle || (t.normPriority === 'MEDIUM' ? 'Medium' : t.normPriority === 'LOW' ? 'Low' : 'High');
+                return `
+                  <div style="--d:${i * 60}ms" class="anim-stagger nexa-lift bg-white rounded-2xl border ${t.done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-100'} shadow-sm px-5 py-4 flex items-center justify-between gap-4">
+                    <button type="button" onclick="toggleTask('${esc(t.id)}')" class="flex items-center gap-4 flex-1 text-left min-w-0">
+                      ${icon}
+                      <div class="min-w-0">
+                        <div class="text-[14px] font-bold ${t.done ? 'line-through text-slate-400' : 'text-slate-900'} leading-snug">${esc(t.title)}</div>
+                        <div class="text-xs font-semibold ${subColor} mt-0.5">${esc(subLabel)}</div>
+                        <div class="text-[11px] font-medium text-blue-900/80 mt-0.5">Due: ${esc(t.due)}</div>
+                      </div>
+                    </button>
+                    <div class="flex items-center gap-2">
+                      <button onclick="deleteTask('${esc(t.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs font-bold" title="Delete task">✕</button>
+                      <button onclick="toggleTask('${esc(t.id)}')" aria-label="Toggle task">${SVG.chevronRight}</button>
                     </div>
-                  </label>
-                  <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${t.priority === 'CRITICAL' ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-nexa-blue'}">${esc(t.priority)}</span>
-                    <button onclick="deleteTask('${esc(t.id)}')" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-1.5">✕</button>
                   </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <h3 class="text-[16px] font-extrabold text-slate-900">My Progress</h3>
+              <div class="nexa-card rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="26" fill="none" stroke="#E5E7EB" stroke-width="5.5" />
+                      <circle cx="32" cy="32" r="26" fill="none" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round"
+                        stroke-dasharray="${ringCirc}"
+                        style="--ring-total:${ringCirc};--ring-offset:${ringOffset.toFixed(2)}"
+                        class="anim-ring" />
+                    </svg>
+                    <span class="absolute text-xs font-extrabold text-slate-900">${pct}%</span>
+                  </div>
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900">${baseCompleted} / ${baseTotal} Tasks</div>
+                    <div class="text-xs font-semibold text-blue-900/80 mt-0.5">Completed</div>
+                  </div>
+                </div>
+
+                <div class="flex items-end gap-1.5 h-12 pr-1">
+                  ${[18, 28, 36, 44, 52].map((h, idx) => `
+                    <div style="height:${h}px;--bd:${idx * 70}ms" class="anim-bar w-2 rounded-t-sm bg-nexa-blue"></div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${[
+                { label: 'Task Completion Rate', val: `${pct}%`, bar: pct, color: 'bg-emerald-500', sub: `${baseCompleted} of ${baseTotal} closed on schedule` },
+                { label: 'On-Time SLA Delivery', val: '98.0%', bar: 98, color: 'bg-nexa-blue', sub: 'Target benchmark 95.0%' },
+                { label: 'Visa Renewal Turnaround', val: '11.4d', bar: 89, color: 'bg-nexa-blue', sub: '35% faster than industry avg' },
+                { label: 'Customer CSAT Score', val: '4.88/5', bar: 97, color: 'bg-nexa-teal', sub: 'NPS +68 across enterprise accounts' },
+              ].map((k, i) => `
+                <div style="--d:${i * 65}ms" class="anim-stagger nexa-card rounded-2xl p-5 space-y-2.5">
+                  <div class="flex justify-between items-baseline">
+                    <span class="text-xs font-bold text-slate-600">${k.label}</span>
+                    <span class="text-lg font-extrabold text-slate-900">${k.val}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="${k.color} h-full rounded-full transition-all duration-700" style="width:${k.bar}%"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-500">${k.sub}</p>
                 </div>
               `).join('')}
             </div>
-          </div>
+          `}
         </div>
       `;
     }
@@ -1041,16 +1444,12 @@
             <h3 class="text-base font-extrabold text-slate-900 mb-4">P0 / P1 / P2 Operational Escalations</h3>
             <form onsubmit="addIssue(event)" class="flex flex-wrap gap-2 mb-4">
               <input id="inIncTitle" placeholder="Log issue or critical blocker..." required class="flex-1 min-w-[180px] bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
-              <select id="inIncSev" class="bg-nexa-input rounded-xl px-2.5 py-2 text-xs text-slate-900 outline-none">
-                <option value="P0">P0</option>
-                <option value="P1" selected>P1</option>
-                <option value="P2">P2</option>
-              </select>
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Escalate</button>
+              <select id="inIncSev" class="bg-nexa-input rounded-xl px-2.5 py-2 text-xs text-slate-900 outline-none"><option value="P0">P0</option><option value="P1" selected>P1</option><option value="P2">P2</option></select>
+              <button type="submit" class="nexa-press px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Escalate</button>
             </form>
             <div class="space-y-2.5">
-              ${state.ops.issues.map(i => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
+              ${state.ops.issues.map((i, idx) => `
+                <div style="--d:${idx * 50}ms" class="anim-stagger p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="px-1.5 py-0.5 rounded text-[10px] font-black ${i.severity === 'P0' ? 'bg-rose-600 text-white' : i.severity === 'P1' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${esc(i.severity)}</span>
@@ -1058,9 +1457,7 @@
                     </div>
                     <p class="text-[11px] text-slate-500 mt-0.5">${esc(i.id)} • ${esc(i.owner)} • ${esc(i.status)}</p>
                   </div>
-                  <button onclick="toggleIssue('${esc(i.id)}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${i.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-white border border-slate-200 hover:border-nexa-blue text-slate-700'}">
-                    ${i.status === 'RESOLVED' ? '✓ Resolved' : 'Resolve'}
-                  </button>
+                  <button onclick="toggleIssue('${esc(i.id)}')" class="nexa-press px-3 py-1 rounded-lg text-[11px] font-bold ${i.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-white border border-slate-200 hover:border-nexa-blue text-slate-700'}">${i.status === 'RESOLVED' ? '✓ Resolved' : 'Resolve'}</button>
                 </div>
               `).join('')}
             </div>
@@ -1076,18 +1473,16 @@
             </div>
             <form onsubmit="addCxTicket(event)" class="flex gap-2 mb-4">
               <input id="inCxTopic" placeholder="Raise support or after-sales ticket..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Ticket</button>
+              <button type="submit" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Ticket</button>
             </form>
             <div class="space-y-2.5">
-              ${state.ops.cxTickets.map(c => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
+              ${state.ops.cxTickets.map((c, idx) => `
+                <div style="--d:${idx * 50}ms" class="anim-stagger p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center gap-3">
                   <div>
                     <div class="text-xs font-bold text-slate-900">${esc(c.client)} <span class="text-slate-400 font-normal">(${esc(c.id)})</span></div>
                     <p class="text-[11px] text-slate-500 mt-0.5">${esc(c.topic)}</p>
                   </div>
-                  <button onclick="toggleCxTicket('${esc(c.id)}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${c.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                    ${esc(c.status)}
-                  </button>
+                  <button onclick="toggleCxTicket('${esc(c.id)}')" class="nexa-press px-3 py-1 rounded-lg text-[11px] font-bold ${c.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${esc(c.status)}</button>
                 </div>
               `).join('')}
             </div>
@@ -1105,11 +1500,11 @@
             <h3 class="text-base font-extrabold text-slate-900 mb-4">Living SOP Repository</h3>
             <form onsubmit="addSop(event)" class="flex gap-2 mb-4">
               <input id="inSopTitle" placeholder="Publish new SOP title..." required class="flex-1 bg-nexa-input rounded-xl px-3.5 py-2 text-xs text-slate-900 outline-none" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Publish</button>
+              <button type="submit" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ Publish</button>
             </form>
             <div class="space-y-2.5">
-              ${state.ops.sops.map(s => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+              ${state.ops.sops.map((s, i) => `
+                <div style="--d:${i * 50}ms" class="anim-stagger p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
                   <div>
                     <span class="text-[10px] font-mono font-bold text-nexa-teal">${esc(s.code)} (${esc(s.version)})</span>
                     <div class="text-xs font-bold text-slate-900 mt-0.5">${esc(s.title)}</div>
@@ -1122,7 +1517,7 @@
 
           <div class="space-y-6">
             <div class="nexa-card rounded-2xl p-6">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Topia Go Upgrade • Encrypted Document Vault</p>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Encrypted Document Vault</p>
               <h3 class="text-base font-extrabold text-slate-900 mb-4">${esc(exp.fullName)}'s Mobility Documents</h3>
               <div class="space-y-2.5">
                 ${state.vault.documents.map(doc => `
@@ -1131,10 +1526,7 @@
                       <div class="text-xs font-bold text-slate-900">${esc(doc.name)}</div>
                       <div class="text-[11px] text-slate-500">${esc(doc.meta)}</div>
                     </div>
-                    ${doc.status === 'VERIFIED'
-                      ? '<span class="text-[11px] font-extrabold text-emerald-600">✓ VERIFIED</span>'
-                      : `<button onclick="verifyVaultDoc('${esc(doc.id)}')" class="px-3 py-1 rounded-lg bg-nexa-blue hover:bg-blue-700 text-white text-[11px] font-bold">Upload & Verify</button>`
-                    }
+                    ${doc.status === 'VERIFIED' ? '<span class="text-[11px] font-extrabold text-emerald-600">✓ VERIFIED</span>' : `<button onclick="verifyVaultDoc('${esc(doc.id)}')" class="nexa-press px-3 py-1 rounded-lg bg-nexa-blue hover:bg-blue-700 text-white text-[11px] font-bold">Upload & Verify</button>`}
                   </div>
                 `).join('')}
               </div>
@@ -1166,19 +1558,18 @@
         `=== NEXAMOVE DAILY OPERATIONAL REPORT (${new Date().toLocaleString()}) ===`,
         `• Mandate 1 (Daily Execution): ${doneOps}/${state.ops.dailyActivities.length} checkpoints completed`,
         `• Mandate 2 (Cross-Dept Sync): ${state.ops.departments.filter(d => d.status === 'SYNCED').length}/5 departments synced`,
-        `• Mandate 3 (Platform SLA): 99.96% uptime | 98% SLA compliance`,
-        `• Mandate 4 (Clients & Vendors): ${state.ops.partners.filter(p => p.status === 'VERIFIED').length}/${state.ops.partners.length} verified KYB`,
-        `• Mandate 5 (Tasks & KPIs): ${doneTasks}/${state.ops.tasks.length} tasks closed`,
-        `• Mandate 6 (Escalations): ${openInc} open P0/P1/P2 incident(s)`,
-        `• Mandate 7 (SOP Governance): ${state.ops.sops.length} SOPs enforced at 100% sign-off`,
+        `• Mandate 3 (Platform SLA): 99.96% uptime | 120ms response | 0.01% error rate`,
+        `• Mandate 4 (Clients & Vendors): ${state.ops.partners.filter(p => p.status === 'VERIFIED').length}/${state.ops.partners.length} verified`,
+        `• Mandate 5 (Tasks & KPIs): ${doneTasks}/${state.ops.tasks.length} session tasks closed`,
+        `• Mandate 6 (Escalations): ${openInc} open incident(s)`,
+        `• Mandate 7 (SOP Governance): ${state.ops.sops.length} active SOPs at 100% sign-off`,
         `• Mandate 8 (CX Quality): CSAT 4.88/5.0 | ${state.ops.cxTickets.filter(c => c.status !== 'RESOLVED').length} open ticket(s)`,
-        `• Global Mobility Fleet: ${state.expatriates.length} assignees | ${pendingClaims} pending expense claim(s)`,
+        `• Global Mobility Fleet: ${state.expatriates.length} assignees | ${pendingClaims} pending claim(s)`,
       ].join('\n');
     }
 
     function renderReports() {
       const slide = DECK_12[currentSlide];
-      const reportText = buildDailyReportText();
       return `
         <div class="nexa-card rounded-2xl p-6">
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
@@ -1187,11 +1578,11 @@
               <h3 class="text-base font-extrabold text-slate-900">Daily Operational Report Generator</h3>
             </div>
             <div class="flex gap-2">
-              <button onclick="copyReport()" class="px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Copy Report</button>
-              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Print / Save PDF</button>
+              <button onclick="copyReport()" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Copy Report</button>
+              <button onclick="window.print()" class="nexa-press px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Print / PDF</button>
             </div>
           </div>
-          <pre id="dailyReportBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 whitespace-pre-wrap leading-relaxed">${esc(reportText)}</pre>
+          <pre id="dailyReportBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 whitespace-pre-wrap leading-relaxed">${esc(buildDailyReportText())}</pre>
         </div>
 
         <div class="nexa-card rounded-2xl p-6 space-y-5">
@@ -1201,13 +1592,13 @@
               <h3 class="text-lg font-extrabold text-slate-900">12-Pager NexaMove Business Deck</h3>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="currentSlide=(currentSlide-1+12)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">← Prev</button>
+              <button onclick="currentSlide=(currentSlide-1+12)%12;renderApp(true)" class="nexa-press px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">← Prev</button>
               <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-nexa-blue text-xs font-mono font-bold">Page ${slide.page} / 12</span>
-              <button onclick="currentSlide=(currentSlide+1)%12;renderApp()" class="px-3 py-1.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-xs font-bold text-white">Next →</button>
+              <button onclick="currentSlide=(currentSlide+1)%12;renderApp(true)" class="nexa-press px-3 py-1.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-xs font-bold text-white">Next →</button>
             </div>
           </div>
 
-          <div class="nexa-hero-bg rounded-2xl p-6 text-white shadow-md">
+          <div class="nexa-wave-bg rounded-2xl p-6 text-white shadow-md">
             <div class="flex justify-between items-center mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-blue-100">Slide ${slide.page} of 12 • ${esc(slide.tag)}</span>
               <span class="text-xs font-mono font-bold text-emerald-300">${esc(slide.metric)}</span>
@@ -1220,7 +1611,7 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             ${DECK_12.map((s, idx) => `
-              <button onclick="currentSlide=${idx};renderApp()" class="p-2.5 rounded-xl border text-left transition ${idx === currentSlide ? 'bg-blue-50 border-nexa-blue text-nexa-blue' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}">
+              <button onclick="currentSlide=${idx};renderApp(true)" class="nexa-press p-2.5 rounded-xl border text-left transition ${idx === currentSlide ? 'bg-blue-50 border-nexa-blue text-nexa-blue' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'}">
                 <div class="text-[10px] font-mono font-bold">Page ${s.page}</div>
                 <div class="text-xs font-bold truncate mt-0.5">${esc(s.tag)}</div>
               </button>
@@ -1256,20 +1647,20 @@
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Expense Approval Desk</p>
                 <h3 class="text-base font-extrabold text-slate-900">Multi-Currency Relocation Claims</h3>
               </div>
-              <button onclick="openModal('expenseModal')" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Claim</button>
+              <button onclick="openModal('expenseModal')" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Claim</button>
             </div>
             <div class="space-y-2.5">
-              ${allClaims.map(c => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3">
+              ${allClaims.map((c, i) => `
+                <div style="--d:${i * 50}ms" class="anim-stagger p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap justify-between items-center gap-3">
                   <div>
                     <div class="text-xs font-bold text-slate-900">${esc(c.title)} <span class="text-emerald-600">($${Number(c.amountInUSD).toLocaleString()})</span></div>
                     <div class="text-[11px] text-slate-500">${esc(c.expatName)} • ${esc(c.vendor)} • ${esc(c.currency)} ${Number(c.amount).toLocaleString()}</div>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.status === 'REIMBURSED' ? 'bg-emerald-100 text-emerald-700' : c.status === 'APPROVED' ? 'bg-blue-100 text-blue-700' : c.status === 'REJECTED' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${esc(c.status)}</span>
-                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','APPROVED')" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Approve</button>` : ''}
-                    ${c.status !== 'REIMBURSED' && c.status !== 'REJECTED' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REIMBURSED')" class="px-2 py-1 rounded-lg bg-nexa-blue text-white text-[10px] font-bold">Reimburse</button>` : ''}
-                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REJECTED')" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Reject</button>` : ''}
+                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','APPROVED')" class="nexa-press px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Approve</button>` : ''}
+                    ${c.status !== 'REIMBURSED' && c.status !== 'REJECTED' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REIMBURSED')" class="nexa-press px-2 py-1 rounded-lg bg-nexa-blue text-white text-[10px] font-bold">Reimburse</button>` : ''}
+                    ${c.status === 'PENDING' ? `<button onclick="updateClaimStatus('${esc(c.expatId)}','${esc(c.id)}','REJECTED')" class="nexa-press px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold">Reject</button>` : ''}
                   </div>
                 </div>
               `).join('')}
@@ -1277,30 +1668,27 @@
           </div>
 
           <div class="nexa-card rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Equus / Topia Plan Engine</p>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-teal">Cost & Tax Modeling</p>
             <h3 class="text-base font-extrabold text-slate-900 mb-4">Cost & Tax Gross-Up Simulator</h3>
-
             <div class="space-y-3 text-xs">
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 mb-1.5">HOST DESTINATION</label>
                 <div class="flex flex-wrap gap-1.5">
-                  ${Object.keys(CORRIDOR_BENCHMARKS).map(c => `
-                    <button onclick="costState.city='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${costState.city === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>
-                  `).join('')}
+                  ${Object.keys(CORRIDOR_BENCHMARKS).map(c => `<button onclick="costState.city='${c}';renderApp(false)" class="nexa-press px-2.5 py-1.5 rounded-lg font-bold transition ${costState.city === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>`).join('')}
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500 mb-1">POLICY TIER</label>
-                  <select onchange="costState.tier=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
-                    <option value="SHORT_TERM" ${costState.tier === 'SHORT_TERM' ? 'selected' : ''}>Short-Term (&lt;1 yr)</option>
-                    <option value="LONG_TERM" ${costState.tier === 'LONG_TERM' ? 'selected' : ''}>Long-Term (1-3 yrs)</option>
-                    <option value="PERMANENT" ${costState.tier === 'PERMANENT' ? 'selected' : ''}>Permanent Transfer</option>
+                  <select onchange="costState.tier=this.value;renderApp(false)" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
+                    <option value="SHORT_TERM" ${costState.tier === 'SHORT_TERM' ? 'selected' : ''}>Short-Term</option>
+                    <option value="LONG_TERM" ${costState.tier === 'LONG_TERM' ? 'selected' : ''}>Long-Term</option>
+                    <option value="PERMANENT" ${costState.tier === 'PERMANENT' ? 'selected' : ''}>Permanent</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500 mb-1">HOUSEHOLD</label>
-                  <select onchange="costState.family=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
+                  <select onchange="costState.family=this.value;renderApp(false)" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
                     <option value="SINGLE" ${costState.family === 'SINGLE' ? 'selected' : ''}>Single</option>
                     <option value="COUPLE" ${costState.family === 'COUPLE' ? 'selected' : ''}>Couple</option>
                     <option value="FAMILY" ${costState.family === 'FAMILY' ? 'selected' : ''}>Family</option>
@@ -1310,10 +1698,10 @@
               <div class="flex items-center gap-3">
                 <div class="flex-1">
                   <label class="block text-[10px] font-bold text-slate-500 mb-1">BASE SALARY (USD)</label>
-                  <input type="number" value="${costState.baseSalary}" onchange="costState.baseSalary=Number(this.value)||100000;renderApp()" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
+                  <input type="number" value="${costState.baseSalary}" onchange="costState.baseSalary=Number(this.value)||100000;renderApp(false)" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
                 </div>
                 <label class="flex items-center gap-2 pt-4 cursor-pointer">
-                  <input type="checkbox" ${costState.taxEqualized ? 'checked' : ''} onchange="costState.taxEqualized=this.checked;renderApp()" class="accent-nexa-blue h-4 w-4" />
+                  <input type="checkbox" ${costState.taxEqualized ? 'checked' : ''} onchange="costState.taxEqualized=this.checked;renderApp(false)" class="accent-nexa-blue h-4 w-4" />
                   <span class="font-bold text-slate-700">Tax Gross-Up (${Math.round(m.bench.taxRate * 100)}%)</span>
                 </label>
               </div>
@@ -1330,8 +1718,7 @@
                 <span class="font-black text-nexa-blue">$${m.grandTotal.toLocaleString()}</span>
               </div>
             </div>
-
-            <button onclick="lockCostProjection()" class="mt-4 w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Approve & Lock Budget Projection</button>
+            <button onclick="lockCostProjection()" class="nexa-press mt-4 w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Approve & Lock Budget Projection</button>
           </div>
         </div>
       `;
@@ -1345,7 +1732,6 @@
       const cap = budgetFor(exp);
       const spent = spentFor(exp);
       const schengen = Number(exp.schengenUsedDays || 0);
-
       const rule = COUNTRY_RULES[wfaState.targetCountry] || { schengen: false, visaFreeBusinessDays: 30, peRiskDays: 60 };
       const planned = Math.max(1, Number(wfaState.plannedDays) || 1);
       const projSchengen = rule.schengen ? schengen + planned : schengen;
@@ -1365,8 +1751,8 @@
               <p class="text-xs text-slate-500">${esc(exp.jobTitle)} • ${esc(exp.originCountry)} → ${esc(exp.hostCountry)} (${esc(exp.city)})</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="openModal('travelModal')" class="px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">+ Log Stay Days</button>
-              <button onclick="openModal('expenseModal')" class="px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Expense</button>
+              <button onclick="openModal('travelModal')" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">+ Log Stay Days</button>
+              <button onclick="openModal('expenseModal')" class="nexa-press px-3.5 py-2 rounded-xl bg-nexa-teal hover:bg-teal-700 text-white text-xs font-bold">+ File Expense</button>
             </div>
           </div>
 
@@ -1377,7 +1763,7 @@
                 <span class="font-bold ${hDays >= 183 ? 'text-rose-600' : 'text-nexa-blue'}">${hDays} / 183d</span>
               </div>
               <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div class="${hDays >= 183 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full" style="width:${Math.min(100, Math.round((hDays / 183) * 100))}%"></div>
+                <div class="${hDays >= 183 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full transition-all duration-700" style="width:${Math.min(100, Math.round((hDays / 183) * 100))}%"></div>
               </div>
               <p class="text-[11px] text-slate-500 mt-2">${hDays >= 183 ? 'Shadow payroll active' : `${183 - hDays}d safe buffer remaining`}</p>
             </div>
@@ -1388,13 +1774,13 @@
                 <span class="font-bold ${schengen > 75 ? 'text-rose-600' : 'text-nexa-blue'}">${schengen} / 90d</span>
               </div>
               <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div class="${schengen > 75 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full" style="width:${Math.min(100, Math.round((schengen / 90) * 100))}%"></div>
+                <div class="${schengen > 75 ? 'bg-rose-500' : 'bg-nexa-blue'} h-full transition-all duration-700" style="width:${Math.min(100, Math.round((schengen / 90) * 100))}%"></div>
               </div>
               <div class="flex justify-between items-center mt-2">
                 <span class="text-[11px] text-slate-500">${Math.max(0, 90 - schengen)}d remaining</span>
                 <div class="flex gap-1">
-                  <button onclick="adjustSchengen(-5)" class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">-5d</button>
-                  <button onclick="adjustSchengen(5)" class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">+5d</button>
+                  <button onclick="adjustSchengen(-5)" class="nexa-press px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">-5d</button>
+                  <button onclick="adjustSchengen(5)" class="nexa-press px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-700">+5d</button>
                 </div>
               </div>
             </div>
@@ -1405,7 +1791,7 @@
                 <span class="font-bold text-emerald-600">$${spent.toLocaleString()} / $${cap.toLocaleString()}</span>
               </div>
               <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div class="bg-emerald-500 h-full" style="width:${Math.min(100, Math.round((spent / (cap || 1)) * 100))}%"></div>
+                <div class="bg-emerald-500 h-full transition-all duration-700" style="width:${Math.min(100, Math.round((spent / (cap || 1)) * 100))}%"></div>
               </div>
               <p class="text-[11px] text-slate-500 mt-2">$${Math.max(0, cap - spent).toLocaleString()} allowance available</p>
             </div>
@@ -1414,22 +1800,19 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="nexa-card rounded-2xl p-6">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">Topia Compass Upgrade • WFA Risk Engine</p>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-nexa-blue">WFA Risk Engine</p>
             <h3 class="text-base font-extrabold text-slate-900 mb-4">Pre-Travel & Remote Work Risk Check</h3>
-
             <div class="space-y-3 text-xs">
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 mb-1.5">DESTINATION COUNTRY</label>
                 <div class="flex flex-wrap gap-1.5">
-                  ${Object.keys(COUNTRY_RULES).map(c => `
-                    <button onclick="wfaState.targetCountry='${c}';renderApp()" class="px-2.5 py-1.5 rounded-lg font-bold ${wfaState.targetCountry === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>
-                  `).join('')}
+                  ${Object.keys(COUNTRY_RULES).map(c => `<button onclick="wfaState.targetCountry='${c}';renderApp(false)" class="nexa-press px-2.5 py-1.5 rounded-lg font-bold transition ${wfaState.targetCountry === c ? 'bg-nexa-blue text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>`).join('')}
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500 mb-1">ACTIVITY TYPE</label>
-                  <select onchange="wfaState.activity=this.value;renderApp()" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
+                  <select onchange="wfaState.activity=this.value;renderApp(false)" class="w-full bg-nexa-input rounded-xl px-2.5 py-2 text-slate-900 outline-none">
                     <option value="MEETINGS" ${wfaState.activity === 'MEETINGS' ? 'selected' : ''}>Business Meetings</option>
                     <option value="REMOTE_WORK" ${wfaState.activity === 'REMOTE_WORK' ? 'selected' : ''}>Remote Work (WFA)</option>
                     <option value="CLIENT_DELIVERY" ${wfaState.activity === 'CLIENT_DELIVERY' ? 'selected' : ''}>On-Site Delivery</option>
@@ -1437,14 +1820,13 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-500 mb-1">PLANNED DAYS</label>
-                  <input type="number" min="1" value="${wfaState.plannedDays}" onchange="wfaState.plannedDays=Number(this.value)||1;renderApp()" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
+                  <input type="number" min="1" value="${wfaState.plannedDays}" onchange="wfaState.plannedDays=Number(this.value)||1;renderApp(false)" class="w-full bg-nexa-input rounded-xl px-3 py-2 text-slate-900 outline-none" />
                 </div>
               </div>
             </div>
-
-            <div class="mt-4 p-4 rounded-xl border ${verdict === 'RED' ? 'bg-rose-50 border-rose-200' : verdict === 'AMBER' ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} text-xs space-y-1.5">
+            <div class="mt-4 p-4 rounded-xl border transition ${verdict === 'RED' ? 'bg-rose-50 border-rose-200' : verdict === 'AMBER' ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'} text-xs space-y-1.5">
               <div class="font-extrabold ${verdict === 'RED' ? 'text-rose-800' : verdict === 'AMBER' ? 'text-amber-800' : 'text-emerald-800'}">
-                ${verdict === 'RED' ? '🔴 HIGH RISK — COMPLIANCE APPROVAL REQUIRED' : verdict === 'AMBER' ? '🟠 CAUTION — PERMIT OR PAYROLL REVIEW' : '🟢 AUTO-APPROVED — LOW COMPLIANCE RISK'}
+                ${verdict === 'RED' ? 'HIGH RISK — COMPLIANCE APPROVAL REQUIRED' : verdict === 'AMBER' ? 'CAUTION — PERMIT OR PAYROLL REVIEW' : 'AUTO-APPROVED — LOW COMPLIANCE RISK'}
               </div>
               <p class="text-slate-700">• Immigration: ${isPermitRisk ? 'Short-term Work Permit / A1 Certificate required.' : 'Covered under business visitor waiver.'}</p>
               <p class="text-slate-700">• Tax Residency: ${isTaxBreach ? `Exceeds 183-day threshold (${projTax}d projected).` : `Safe (${projTax}/183 days projected).`}</p>
@@ -1467,14 +1849,12 @@
                 { k: 'biometricsDone', label: '3. Biometrics Consulate Appointment Done', v: p.biometricsDone },
                 { k: 'submittedToGovt', label: '4. Submitted to Host Government Authorities', v: p.submittedToGovt },
               ].map(st => `
-                <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="w-full p-3 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-nexa-blue'}">
+                <button onclick="toggleVisaStep('${esc(exp.id)}','${esc(p.id)}','${st.k}')" class="nexa-press w-full p-3 rounded-xl border text-left text-xs font-bold transition ${st.v ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-nexa-blue'}">
                   ${st.v ? '✓ ' : '○ '}${st.label}
                 </button>
               `).join('')}
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 italic">
-              Counsel Note: "${esc(p.counselNotes || 'Active monitoring.')}"
-            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 italic">Counsel Note: "${esc(p.counselNotes || 'Active monitoring.')}"</div>
           </div>
         </div>
       `;
@@ -1489,11 +1869,11 @@
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Compliance & Ops Alerts</p>
                 <h3 class="text-base font-extrabold text-slate-900">Notification Center</h3>
               </div>
-              <button onclick="markAllRead()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Mark All Read</button>
+              <button onclick="markAllRead()" class="nexa-press px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Mark All Read</button>
             </div>
             <div class="space-y-2.5">
-              ${state.notifications.map(n => `
-                <div class="p-4 rounded-xl bg-slate-50 border ${n.read ? 'border-slate-200 opacity-65' : 'border-blue-200 bg-blue-50/40'} flex justify-between items-start gap-3">
+              ${state.notifications.map((n, i) => `
+                <div style="--d:${i * 50}ms" class="anim-stagger p-4 rounded-xl bg-slate-50 border ${n.read ? 'border-slate-200 opacity-65' : 'border-blue-200 bg-blue-50/40'} flex justify-between items-start gap-3">
                   <div>
                     <div class="flex items-center gap-2">
                       <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${n.type === 'CRITICAL' ? 'bg-rose-100 text-rose-700' : n.type === 'WARNING' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-nexa-blue'}">${esc(n.type)}</span>
@@ -1517,8 +1897,8 @@
               <div class="flex justify-between"><span class="text-slate-500">Signed In User</span><span class="font-bold text-slate-900 truncate max-w-[150px]">${esc(session.email)}</span></div>
               <div class="flex justify-between"><span class="text-slate-500">API Connection</span><span class="font-bold ${apiOnline ? 'text-emerald-600' : 'text-amber-600'}">${apiOnline ? 'Vercel Live' : 'Offline Fallback'}</span></div>
             </div>
-            <button onclick="hydrateState();showToast('Re-synced workspace state')" class="w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Force API Sync</button>
-            <button onclick="handleLogout()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out of Workspace</button>
+            <button onclick="hydrateState();showToast('Re-synced workspace state')" class="nexa-press w-full py-2.5 rounded-xl bg-nexa-blue hover:bg-blue-700 text-white text-xs font-bold">Force API Sync</button>
+            <button onclick="handleLogout()" class="nexa-press w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out of Workspace</button>
           </div>
         </div>
       `;
@@ -1527,31 +1907,32 @@
     async function addDailyActivity(e) {
       e.preventDefault();
       const title = document.getElementById('inActTitle').value.trim();
+      const time = (document.getElementById('inActTime')?.value || '03:30 PM').trim();
       if (!title) return;
-      const res = await apiRequest('/api/ops/activities', 'POST', { title, owner: 'Ops Admin' });
-      state.ops.dailyActivities.push(res || { id: `act-${Date.now()}`, title, owner: 'Ops Admin', done: false });
-      renderApp();
-      showToast('Daily checkpoint added');
+      const res = await apiRequest('/api/ops/activities', 'POST', { title: `${time} — ${title}`, owner: 'Ops Admin' });
+      state.ops.dailyActivities.push(res ? { ...res, title, time } : { id: `act-${Date.now()}`, title, time, owner: 'Ops Admin', done: false });
+      renderApp(false);
+      showToast('Activity added');
     }
 
     async function toggleActivity(id) {
       const item = state.ops.dailyActivities.find(a => a.id === id);
       if (item) item.done = !item.done;
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/activities/${id}`, 'PATCH');
     }
 
     async function syncAllDepts() {
       state.ops.departments.forEach(d => d.status = 'SYNCED');
-      renderApp();
+      renderApp(false);
       await apiRequest('/api/ops/departments/sync-all', 'POST');
-      showToast('All 5 departments synchronized');
+      showToast('All departments synchronized');
     }
 
     async function toggleDept(id) {
       const d = state.ops.departments.find(x => x.id === id);
       if (d) d.status = d.status === 'SYNCED' ? 'ACTION_NEEDED' : 'SYNCED';
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/departments/${id}`, 'PATCH');
     }
 
@@ -1560,7 +1941,7 @@
       const permit = exp && exp.workPermits.find(p => p.id === permitId);
       if (!permit) return;
       permit[field] = !permit[field];
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/visas/${permitId}/renewal-workflow`, 'PATCH', { [field]: permit[field] });
       showToast('Visa SLA stage updated');
     }
@@ -1573,62 +1954,67 @@
         category: document.getElementById('inPrtCat').value.trim(),
       };
       const res = await apiRequest('/api/ops/partners', 'POST', payload);
-      state.ops.partners.unshift(res || { id: `prt-${Date.now()}`, ...payload, status: 'IN_PROGRESS', sla: '<48h TTV' });
-      renderApp();
-      showToast('Onboarding started');
+      state.ops.partners.unshift(res || { id: `prt-${Date.now()}`, ...payload, status: 'VERIFIED', sla: '99.5%' });
+      closeModal('partnerModal');
+      e.target.reset();
+      partnerTab = payload.type === 'Client' ? 'Client' : 'Vendor';
+      renderApp(true);
+      showToast(`${payload.name} onboarded`);
     }
 
     async function togglePartner(id) {
       const p = state.ops.partners.find(x => x.id === id);
       if (p) p.status = p.status === 'VERIFIED' ? 'IN_PROGRESS' : 'VERIFIED';
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/partners/${id}`, 'PATCH');
+      if (p) showToast(`${p.name}: ${p.status === 'VERIFIED' ? 'Active & Verified' : 'Marked In KYB'}`);
     }
 
     async function addTask(e) {
       e.preventDefault();
+      const priority = document.getElementById('inTaskPriority').value;
       const payload = {
         title: document.getElementById('inTaskTitle').value.trim(),
         assignee: document.getElementById('inTaskAssignee').value.trim(),
-        priority: document.getElementById('inTaskPriority').value,
+        priority,
         due: document.getElementById('inTaskDue').value.trim(),
       };
       const res = await apiRequest('/api/ops/tasks', 'POST', payload);
-      state.ops.tasks.unshift(res || { id: `tsk-${Date.now()}`, ...payload, done: false });
-      renderApp();
-      showToast('Task assigned');
+      state.ops.tasks.unshift(res ? { ...res, subtitle: priority === 'MEDIUM' ? 'Medium' : priority === 'LOW' ? 'Low' : 'High' } : { id: `tsk-${Date.now()}`, ...payload, subtitle: priority, done: false });
+      closeModal('taskModal');
+      e.target.reset();
+      if (currentPage !== 'tasks_kpis') navigate('tasks_kpis');
+      else renderApp(false);
+      showToast('Task created');
     }
 
     async function toggleTask(id) {
       const t = state.ops.tasks.find(x => x.id === id);
       if (t) t.done = !t.done;
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/tasks/${id}`, 'PATCH');
     }
 
     async function deleteTask(id) {
       state.ops.tasks = state.ops.tasks.filter(x => x.id !== id);
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/tasks/${id}`, 'DELETE');
+      showToast('Task removed');
     }
 
     async function addIssue(e) {
       e.preventDefault();
-      const payload = {
-        title: document.getElementById('inIncTitle').value.trim(),
-        severity: document.getElementById('inIncSev').value,
-        owner: 'Ops Command',
-      };
+      const payload = { title: document.getElementById('inIncTitle').value.trim(), severity: document.getElementById('inIncSev').value, owner: 'Ops Command' };
       const res = await apiRequest('/api/ops/issues', 'POST', payload);
       state.ops.issues.unshift(res || { id: `INC-${Math.floor(410 + Math.random() * 580)}`, ...payload, status: 'ESCALATED' });
-      renderApp();
+      renderApp(false);
       showToast('Escalation logged');
     }
 
     async function toggleIssue(id) {
       const i = state.ops.issues.find(x => x.id === id);
       if (i) i.status = i.status === 'RESOLVED' ? 'ESCALATED' : 'RESOLVED';
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/issues/${id}`, 'PATCH');
     }
 
@@ -1637,14 +2023,14 @@
       const payload = { client: getExpat().fullName, topic: document.getElementById('inCxTopic').value.trim() };
       const res = await apiRequest('/api/ops/cx-tickets', 'POST', payload);
       state.ops.cxTickets.unshift(res || { id: `CX-${Math.floor(890 + Math.random() * 99)}`, ...payload, sentiment: 'Pending', status: 'ACTIVE_SLA' });
-      renderApp();
+      renderApp(false);
       showToast('Support ticket created');
     }
 
     async function toggleCxTicket(id) {
       const c = state.ops.cxTickets.find(x => x.id === id);
       if (c) c.status = c.status === 'RESOLVED' ? 'ACTIVE_SLA' : 'RESOLVED';
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/ops/cx-tickets/${id}`, 'PATCH');
     }
 
@@ -1653,22 +2039,22 @@
       const title = document.getElementById('inSopTitle').value.trim();
       const res = await apiRequest('/api/ops/sops', 'POST', { title, version: 'v1.0' });
       state.ops.sops.unshift(res || { id: `sop-${Date.now()}`, code: `SOP-OPS-${Math.floor(10 + Math.random() * 89)}`, title, version: 'v1.0', compliance: '100%' });
-      renderApp();
+      renderApp(false);
       showToast('SOP published');
     }
 
     async function verifyVaultDoc(id) {
       const d = state.vault.documents.find(x => x.id === id);
       if (d) { d.status = 'VERIFIED'; d.meta = 'Verified & encrypted'; }
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/vault/documents/${id}`, 'PATCH');
-      showToast('Document encrypted & verified');
+      showToast('Document verified');
     }
 
     async function toggleVaultCheck(id) {
       const c = state.vault.checklist.find(x => x.id === id);
       if (c) c.done = !c.done;
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/vault/checklist/${id}`, 'PATCH');
     }
 
@@ -1694,7 +2080,7 @@
       selectedExpatId = created.id;
       closeModal('expatModal');
       e.target.reset();
-      renderApp();
+      renderApp(false);
       showToast(`${created.fullName} onboarded`);
     }
 
@@ -1716,7 +2102,7 @@
       exp.expenseClaims.unshift(res || { id: `exp-${Date.now()}`, ...payload, status: 'PENDING' });
       closeModal('expenseModal');
       e.target.reset();
-      renderApp();
+      renderApp(false);
       showToast('Expense claim submitted');
     }
 
@@ -1724,7 +2110,7 @@
       const exp = state.expatriates.find(e => e.id === expatId);
       const claim = exp && exp.expenseClaims.find(c => c.id === claimId);
       if (claim) claim.status = status;
-      renderApp();
+      renderApp(false);
       await apiRequest(`/api/expenses/${claimId}/status`, 'PATCH', { status });
       showToast(`Claim marked ${status}`);
     }
@@ -1746,36 +2132,35 @@
       const res = await apiRequest('/api/travel-logs', 'POST', payload);
       exp.travelRecords.push(res || { id: `tr-${Date.now()}`, ...payload, taxYear: 2026 });
       closeModal('travelModal');
-      renderApp();
+      renderApp(false);
       showToast(`Logged +${durationDays} presence days`);
     }
 
     function adjustSchengen(delta) {
       const exp = getExpat();
       exp.schengenUsedDays = Math.max(0, Math.min(95, Number(exp.schengenUsedDays || 0) + delta));
-      renderApp();
+      renderApp(false);
     }
 
     async function lockCostProjection() {
       const m = computeCostModel();
-      const payload = { ...costState, directSubtotal: m.directSubtotal, taxGrossUp: m.taxGrossUp, grandTotal: m.grandTotal };
-      await apiRequest('/api/cost-projections', 'POST', payload);
+      await apiRequest('/api/cost-projections', 'POST', { ...costState, directSubtotal: m.directSubtotal, taxGrossUp: m.taxGrossUp, grandTotal: m.grandTotal });
       showToast(`Locked $${m.grandTotal.toLocaleString()} budget projection`);
     }
 
     async function markAllRead() {
       state.notifications.forEach(n => n.read = true);
-      renderApp();
+      renderApp(false);
       await apiRequest('/api/notifications/read-all', 'POST');
       showToast('All alerts marked read');
     }
 
     function copyReport() {
-      const text = document.getElementById('dailyReportBox').textContent;
-      navigator.clipboard.writeText(text);
-      showToast('Daily report copied to clipboard');
+      navigator.clipboard.writeText(document.getElementById('dailyReportBox').textContent);
+      showToast('Daily report copied');
     }
 
+    restoreSession();
     hydrateState();
   </script>
 </body>
