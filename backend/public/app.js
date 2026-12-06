@@ -40,6 +40,7 @@ function emptyState() {
 let authSession = null;
 let state = emptyState();
 let liveLatencyMs = 120;
+let oauthProviders = { google: false, apple: false };
 let isRegisterMode = false;
 let currentPage = 'dashboard';
 let opsSubTab = 'DAILY_OPS';
@@ -162,8 +163,21 @@ function toggleRegisterMode() {
   document.getElementById('authSwitchLink').textContent = isRegisterMode ? 'Log in' : 'Register';
 }
 
-function showSsoNotice(provider) {
-  showToast(`${provider} Enterprise SSO requires OAuth credentials in Vercel Env. Use email & password.`);
+async function loadOAuthProviders() {
+  try {
+    const res = await fetch('/api/auth/providers');
+    if (res.ok) oauthProviders = await res.json();
+  } catch (_e) {}
+}
+
+function startOAuth(provider) {
+  setAuthError('');
+  if (!oauthProviders[provider]) {
+    const name = provider === 'google' ? 'Google' : 'Apple';
+    setAuthError(`${name} Sign-In is not configured yet. Add ${name.toUpperCase()} OAuth environment variables in Vercel.`);
+    return;
+  }
+  window.location.href = `/api/auth/${provider}`;
 }
 
 async function handleAuthSubmit(e) {
@@ -2230,6 +2244,40 @@ function copyReport() {
 
 async function boot() {
   checkBackendHealth();
+  loadOAuthProviders();
+
+  const hash = window.location.hash || '';
+  if (hash.startsWith('#oauth_token=') || hash.startsWith('#oauth_error=')) {
+    const params = new URLSearchParams(hash.slice(1));
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+
+    const oauthErr = params.get('oauth_error');
+    if (oauthErr) {
+      setAuthError(`Sign-in cancelled or failed: ${oauthErr}`);
+      return;
+    }
+
+    const oauthToken = params.get('oauth_token');
+    if (oauthToken) {
+      try {
+        authSession = { token: oauthToken, user: null };
+        const me = await apiCall('/api/auth/me', 'GET', null, true);
+        authSession = { token: oauthToken, user: me.user };
+        saveSession();
+        currentPage = isAdmin() ? 'dashboard' : 'employee_visa';
+        document.getElementById('authView').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        await loadWorkspace(true);
+        showToast(`Signed in as ${me.user.email}`);
+        return;
+      } catch (err) {
+        authSession = null;
+        setAuthError(err.message || 'OAuth session verification failed');
+        return;
+      }
+    }
+  }
+
   try {
     const saved = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
     if (saved && saved.token && saved.user) {

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const db = require('./db');
 const { hashPassword, verifyPassword, signToken, getBearerUser } = require('./auth');
+const oauth = require('./oauth');
 
 const FX_TO_USD = {
   USD: 1,
@@ -88,10 +89,15 @@ function parseBody(req) {
       }
     });
     req.on('end', () => {
+      if (!raw) return resolve({});
+      const contentType = String(req.headers['content-type'] || '').toLowerCase();
+      if (contentType.includes('application/x-www-form-urlencoded')) {
+        return resolve(Object.fromEntries(new URLSearchParams(raw)));
+      }
       try {
-        resolve(raw ? JSON.parse(raw) : {});
+        resolve(JSON.parse(raw));
       } catch (_e) {
-        const err = new Error('Invalid JSON body');
+        const err = new Error('Invalid request body');
         err.statusCode = 400;
         reject(err);
       }
@@ -546,6 +552,71 @@ async function buildOrgState(user) {
   };
 }
 
+function sendRedirect(res, location) {
+  res.statusCode = 302;
+  res.setHeader('Location', location);
+  res.end();
+}
+
+async function resolveOAuthSession(identity) {
+  const { provider, subject, email, emailVerified, fullName } = identity;
+  let rows = await db.select(
+    'users',
+    `oauth_provider=eq.${enc(provider)}&oauth_subject=eq.${enc(subject)}&limit=1`
+  );
+  let userRow = rows[0] || null;
+
+  if (!userRow && email && emailVerified) {
+    const byEmail = await db.select('users', `email=eq.${enc(email)}&limit=1`);
+    if (byEmail[0]) {
+      const [linked] = await db.update('users', `id=eq.${enc(byEmail[0].id)}`, {
+        oauth_provider: provider,
+        oauth_subject: subject,
+      });
+      userRow = linked || byEmail[0];
+    }
+  }
+
+  let isNewOrg = false;
+  if (!userRow) {
+    if (!email) fail(400, 'Provider did not return an email address. Revoke app consent and allow email sharing.');
+    const companyName = `${fullName}'s Organization`;
+    const slugBase = fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'org';
+    const [org] = await db.insert('organizations', {
+      name: companyName,
+      slug: `${slugBase}-${Math.floor(1000 + Math.random() * 9000)}`,
+    });
+    const [created] = await db.insert('users', {
+      org_id: org.id,
+      email,
+      full_name: fullName,
+      password_hash: null,
+      role: 'ADMIN',
+      oauth_provider: provider,
+      oauth_subject: subject,
+    });
+    await seedNewOrganization(org.id);
+    userRow = created;
+    isNewOrg = true;
+  }
+
+  const tokenPayload = {
+    sub: userRow.id,
+    orgId: userRow.org_id,
+    email: userRow.email,
+    fullName: userRow.full_name,
+    role: userRow.role,
+    expatriateId: userRow.expatriate_id || null,
+  };
+  await audit(
+    tokenPayload,
+    isNewOrg ? `AUTH_${provider.toUpperCase()}_REGISTER` : `AUTH_${provider.toUpperCase()}_LOGIN`,
+    'user',
+    userRow.id
+  );
+  return { token: signToken(tokenPayload), user: tokenPayload };
+}
+
 async function handleApi(req, res, pathname) {
   const method = req.method;
 
@@ -649,7 +720,69 @@ async function handleApi(req, res, pathname) {
     const orgs = await db.select('organizations', `id=eq.${enc(user.orgId)}&limit=1`);
     return sendJson(res, 200, { user, organization: orgs[0] || null });
   }
+  if (pathname === '/api/auth/providers' && method === 'GET') {
+    return sendJson(res, 200, oauth.getProviderConfig());
+  }
 
+  if (pathname === '/api/auth/google' && method === 'GET') {
+    return sendRedirect(res, oauth.buildGoogleAuthUrl(req));
+  }
+
+  if (pathname === '/api/auth/google/callback' && method === 'GET') {
+    const baseUrl = oauth.getBaseUrl(req);
+    const parsed = new URL(req.url, 'http://localhost');
+    const oauthErr = parsed.searchParams.get('error');
+    if (oauthErr) {
+      return sendRedirect(res, `${baseUrl}/#oauth_error=${enc(oauthErr)}`);
+    }
+    try {
+      oauth.verifyOAuthState(parsed.searchParams.get('state'), 'google');
+      const code = parsed.searchParams.get('code');
+      if (!code) fail(400, 'Missing Google authorization code');
+      const identity = await oauth.exchangeGoogleCode(req, code);
+      const result = await resolveOAuthSession(identity);
+      return sendRedirect(res, `${baseUrl}/#oauth_token=${enc(result.token)}`);
+    } catch (err) {
+      return sendRedirect(res, `${baseUrl}/#oauth_error=${enc(err.message || 'Google login failed')}`);
+    }
+  }
+
+  if (pathname === '/api/auth/apple' && method === 'GET') {
+    return sendRedirect(res, oauth.buildAppleAuthUrl(req));
+  }
+
+  if (pathname === '/api/auth/apple/callback' && (method === 'POST' || method === 'GET')) {
+    const baseUrl = oauth.getBaseUrl(req);
+    const parsed = new URL(req.url, 'http://localhost');
+    const body = method === 'POST' ? await parseBody(req) : Object.fromEntries(parsed.searchParams);
+    if (body.error) {
+      return sendRedirect(res, `${baseUrl}/#oauth_error=${enc(body.error)}`);
+    }
+    try {
+      oauth.verifyOAuthState(body.state, 'apple');
+      if (!body.code) fail(400, 'Missing Apple authorization code');
+      const identity = await oauth.exchangeAppleCode(req, body.code, body.user);
+      const result = await resolveOAuthSession(identity);
+      return sendRedirect(res, `${baseUrl}/#oauth_token=${enc(result.token)}`);
+    } catch (err) {
+      return sendRedirect(res, `${baseUrl}/#oauth_error=${enc(err.message || 'Apple login failed')}`);
+    }
+  }
+
+  if (pathname === '/api/auth/oauth/native' && method === 'POST') {
+    const body = await parseBody(req);
+    const provider = String(body.provider || '').toLowerCase();
+    const idToken = String(body.idToken || '');
+    if (!idToken) fail(400, 'idToken is required');
+    const identity =
+      provider === 'google'
+        ? await oauth.verifyGoogleIdToken(idToken)
+        : provider === 'apple'
+        ? await oauth.verifyAppleIdToken(idToken, body.fullName || null)
+        : fail(400, 'Unsupported OAuth provider');
+    const result = await resolveOAuthSession(identity);
+    return sendJson(res, 200, result);
+  }
   if (pathname === '/api/state' && method === 'GET') {
     const user = requireAuth(req);
     const data = await buildOrgState(user);
