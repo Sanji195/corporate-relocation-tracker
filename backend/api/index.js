@@ -21,6 +21,16 @@ const COUNTRY_RULES = {
   UAE: { schengen: false, visaFreeBusinessDays: 30, peRiskDays: 60 },
 };
 
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+
 function enc(val) {
   return encodeURIComponent(String(val));
 }
@@ -31,23 +41,38 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-function serveHtml(res) {
+function resolvePublicDir() {
   const candidates = [
-    path.join(process.cwd(), 'public', 'index.html'),
-    path.join(__dirname, '..', 'public', 'index.html'),
-    path.join(process.cwd(), 'backend', 'public', 'index.html'),
+    path.join(process.cwd(), 'public'),
+    path.join(__dirname, '..', 'public'),
+    path.join(process.cwd(), 'backend', 'public'),
   ];
-  for (const filePath of candidates) {
-    if (fs.existsSync(filePath)) {
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.end(fs.readFileSync(filePath, 'utf8'));
-      return;
-    }
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) return dir;
   }
-  res.statusCode = 404;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('public/index.html not found');
+  return null;
+}
+
+function serveStatic(res, pathname) {
+  const publicDir = resolvePublicDir();
+  if (!publicDir) {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/plain');
+    res.end('public/index.html not found');
+    return;
+  }
+
+  const safeRel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const resolved = path.resolve(publicDir, safeRel);
+  const target = resolved.startsWith(publicDir) && fs.existsSync(resolved) && fs.statSync(resolved).isFile()
+    ? resolved
+    : path.join(publicDir, 'index.html');
+
+  const ext = path.extname(target).toLowerCase();
+  res.statusCode = 200;
+  res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+  res.setHeader('Cache-Control', ext === '.html' ? 'no-cache' : 'public, max-age=300');
+  res.end(fs.readFileSync(target));
 }
 
 function parseBody(req) {
@@ -184,18 +209,182 @@ async function seedNewOrganization(orgId) {
       { org_id: orgId, dept: 'Customer Support', lead: 'CX Lead', sla: '15m First Reply', note: 'Support queue active.', status: 'SYNCED' },
     ]),
     db.insert('daily_activities', [
-      { org_id: orgId, title: 'Update team status', scheduled_time: '09:30 AM', owner: 'Ops Lead', done: false },
-      { org_id: orgId, title: 'Review escalations', scheduled_time: '10:00 AM', owner: 'Support Ops', done: false },
+      { org_id: orgId, title: 'Update team status', scheduled_time: '09:30 AM', owner: 'Ops Lead', done: true },
+      { org_id: orgId, title: 'Review escalations', scheduled_time: '10:00 AM', owner: 'Support Ops', done: true },
       { org_id: orgId, title: 'Prepare daily reports', scheduled_time: '11:00 AM', owner: 'Ops Lead', done: false },
     ]),
     db.insert('sops', [
-      { org_id: orgId, code: 'SOP-OPS-01', title: 'Daily Platform Health & Queue Execution Standard', version: 'v1.0', compliance: '100%' },
-      { org_id: orgId, code: 'SOP-MOB-04', title: '183-Day OECD Tax Residency Alert & Mitigation Protocol', version: 'v1.0', compliance: '100%' },
+      { org_id: orgId, code: 'SOP-OPS-01', title: 'Daily Platform Health & Queue Execution Standard', version: 'v3.2', compliance: '100%' },
+      { org_id: orgId, code: 'SOP-MOB-04', title: '183-Day OECD Tax Residency Alert & Mitigation Protocol', version: 'v2.1', compliance: '100%' },
     ]),
     db.insert('notifications', [
-      { org_id: orgId, type: 'INFO', title: 'NexaMove Workspace Ready', body: 'Your isolated enterprise tenant and PostgreSQL database are live.', read: false },
+      { org_id: orgId, type: 'INFO', title: 'NexaMove Workspace Live', body: 'Your isolated PostgreSQL tenant is ready. Onboard expatriates or load sample enterprise data from Settings.', read: false },
     ]),
   ]);
+}
+
+async function seedEnterpriseDemo(user) {
+  const orgId = user.orgId;
+  const existingExpats = await db.select('expatriates', `org_id=eq.${enc(orgId)}&select=id&limit=1`);
+  if (existingExpats.length > 0) {
+    fail(409, 'Demo data can only be loaded into a workspace with no expatriates yet');
+  }
+
+  const createdExpats = await db.insert('expatriates', [
+    {
+      org_id: orgId,
+      employee_id: 'EXP-1042',
+      full_name: 'Elena Rostova',
+      email: 'elena.rostova@nexamove.io',
+      origin_country: 'Estonia',
+      host_country: 'United Kingdom',
+      city: 'London',
+      department: 'Platform Engineering',
+      job_title: 'Principal Cloud Architect',
+      status: 'CRITICAL',
+      schengen_used_days: 64,
+      budget_housing: 18000,
+      budget_flights: 4500,
+      budget_shipping: 9000,
+      budget_settling: 3500,
+    },
+    {
+      org_id: orgId,
+      employee_id: 'EXP-2091',
+      full_name: 'Kenji Sato',
+      email: 'kenji.sato@nexamove.io',
+      origin_country: 'Japan',
+      host_country: 'United States',
+      city: 'San Francisco',
+      department: 'Product Design',
+      job_title: 'Lead UX Researcher',
+      status: 'ACTIVE',
+      schengen_used_days: 18,
+      budget_housing: 25000,
+      budget_flights: 6000,
+      budget_shipping: 12000,
+      budget_settling: 5000,
+    },
+    {
+      org_id: orgId,
+      employee_id: 'EXP-3108',
+      full_name: 'Priya Sharma',
+      email: 'priya.sharma@nexamove.io',
+      origin_country: 'India',
+      host_country: 'Germany',
+      city: 'Munich',
+      department: 'Data Engineering',
+      job_title: 'Senior ML Specialist',
+      status: 'ACTIVE',
+      schengen_used_days: 72,
+      budget_housing: 16000,
+      budget_flights: 3500,
+      budget_shipping: 8000,
+      budget_settling: 3000,
+    },
+  ]);
+
+  const [elena, kenji, priya] = createdExpats;
+
+  await Promise.all([
+    db.insert('work_permits', [
+      {
+        org_id: orgId,
+        expatriate_id: elena.id,
+        permit_type: 'Skilled Worker Visa (Tier 2)',
+        permit_number: 'GBR-9928104',
+        issuing_country: 'United Kingdom',
+        expiry_date: new Date(Date.now() + 24 * 86400000).toISOString(),
+        status: 'CRITICAL',
+        cos_assigned: true,
+        medical_completed: true,
+        biometrics_done: false,
+        submitted_to_govt: false,
+        counsel_notes: 'Sponsorship assigned. Book biometrics at Croydon VAC.',
+      },
+      {
+        org_id: orgId,
+        expatriate_id: kenji.id,
+        permit_type: 'L-1A Intra-Company Transferee',
+        permit_number: 'USA-7719280',
+        issuing_country: 'United States',
+        expiry_date: new Date(Date.now() + 210 * 86400000).toISOString(),
+        status: 'VALID',
+        cos_assigned: true,
+        medical_completed: true,
+        biometrics_done: true,
+        submitted_to_govt: true,
+        counsel_notes: 'I-797 approval active through 2027.',
+      },
+      {
+        org_id: orgId,
+        expatriate_id: priya.id,
+        permit_type: 'EU Blue Card',
+        permit_number: 'DEU-4401928',
+        issuing_country: 'Germany',
+        expiry_date: new Date(Date.now() + 55 * 86400000).toISOString(),
+        status: 'EXPIRING_SOON',
+        cos_assigned: true,
+        medical_completed: true,
+        biometrics_done: false,
+        submitted_to_govt: false,
+        counsel_notes: 'Munich Immigration Office renewal filed; biometrics pending.',
+      },
+    ]),
+    db.insert('travel_logs', [
+      { org_id: orgId, expatriate_id: elena.id, country: 'United Kingdom', entry_date: '2026-01-10', exit_date: '2026-06-30', duration_days: 171, tax_year: 2026, purpose: 'Primary Relocation Assignment' },
+      { org_id: orgId, expatriate_id: kenji.id, country: 'United States', entry_date: '2026-01-05', exit_date: '2026-07-18', duration_days: 194, tax_year: 2026, purpose: 'Substantial Presence Assignment' },
+      { org_id: orgId, expatriate_id: priya.id, country: 'Germany', entry_date: '2026-02-01', exit_date: '2026-06-15', duration_days: 134, tax_year: 2026, purpose: 'R&D Center Assignment' },
+    ]),
+    db.insert('expense_claims', [
+      { org_id: orgId, expatriate_id: elena.id, title: 'Serviced Apartment (Canary Wharf)', category: 'TEMPORARY_HOUSING', vendor: 'Cheval Residences', currency: 'GBP', amount: 8500, amount_usd: 10795, status: 'APPROVED' },
+      { org_id: orgId, expatriate_id: elena.id, title: 'Relocation Freight Container', category: 'CONTAINER_SHIPPING', vendor: 'Santa Fe Relocation', currency: 'EUR', amount: 5200, amount_usd: 5616, status: 'REIMBURSED' },
+      { org_id: orgId, expatriate_id: kenji.id, title: 'Executive Housing - Bay Area', category: 'TEMPORARY_HOUSING', vendor: 'Oakwood Corporate Housing', currency: 'USD', amount: 14200, amount_usd: 14200, status: 'APPROVED' },
+      { org_id: orgId, expatriate_id: priya.id, title: 'Airfare Mumbai to Munich', category: 'FLIGHT_TRAVEL', vendor: 'Lufthansa', currency: 'EUR', amount: 1100, amount_usd: 1188, status: 'PENDING' },
+    ]),
+    db.insert('partners', [
+      { org_id: orgId, name: 'Microsoft', type: 'Client', category: 'Enterprise Mobility', sla: '99.8%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Google', type: 'Client', category: 'Global Relocations', sla: '99.7%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Amazon', type: 'Client', category: 'Executive Transfers', sla: '99.5%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Tata Consultancy', type: 'Client', category: 'IT Global Staffing', sla: '99.4%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Cheval Executive Residences', type: 'Vendor', category: 'Corporate Housing', sla: '98.7%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Fragomen Immigration Counsel', type: 'Vendor', category: 'Legal Counsel', sla: '99.5%', status: 'VERIFIED' },
+      { org_id: orgId, name: 'Santa Fe Relocation', type: 'Vendor', category: 'Household Freight', sla: '98.2%', status: 'IN_PROGRESS' },
+    ]),
+    db.insert('ops_tasks', [
+      { org_id: orgId, title: 'Complete relocation report', subtitle: 'High', assignee: 'Ops Lead', due: 'Today', priority: 'HIGH', done: false },
+      { org_id: orgId, title: 'Verify Croydon VAC biometrics slot (EXP-1042)', subtitle: 'Medium', assignee: 'Mobility Desk', due: 'Today', priority: 'MEDIUM', done: false },
+      { org_id: orgId, title: 'Reconcile Q4 vendor housing invoices', subtitle: 'Low', assignee: 'Finance Ops', due: 'Tomorrow', priority: 'LOW', done: true },
+    ]),
+    db.insert('incidents', [
+      { org_id: orgId, code: 'INC-401', title: 'UK Biometrics Appointment Slot Delay (EXP-1042)', severity: 'P1', status: 'ESCALATED', owner: 'Immigration Ops' },
+      { org_id: orgId, code: 'INC-402', title: 'EUR to USD freight settlement lag', severity: 'P2', status: 'IN_RESOLUTION', owner: 'Finance Ops' },
+    ]),
+    db.insert('cx_tickets', [
+      { org_id: orgId, code: 'CX-881', client_name: 'Kenji Sato', topic: 'After-Sales Housing Stipend Top-Up', sentiment: '5/5', status: 'RESOLVED' },
+      { org_id: orgId, code: 'CX-882', client_name: 'Priya Sharma', topic: 'Munich Biometrics scheduling assistance', sentiment: '4/5', status: 'ACTIVE_SLA' },
+    ]),
+    db.insert('vault_documents', [
+      { org_id: orgId, expatriate_id: elena.id, name: 'Biometric Passport Copy', meta: 'Awaiting upload', status: 'UPLOAD_NEEDED' },
+      { org_id: orgId, expatriate_id: elena.id, name: 'Certificate of Sponsorship (CoS)', meta: 'Issued by Global HR', status: 'VERIFIED' },
+      { org_id: orgId, expatriate_id: elena.id, name: 'Host Country Tax ID / NIN', meta: 'Pending local registration', status: 'UPLOAD_NEEDED' },
+      { org_id: orgId, expatriate_id: kenji.id, name: 'I-797 Approval Notice', meta: 'Verified by Counsel', status: 'VERIFIED' },
+      { org_id: orgId, expatriate_id: priya.id, name: 'EU Blue Card Application Packet', meta: 'Awaiting upload', status: 'UPLOAD_NEEDED' },
+    ]),
+    db.insert('settling_checklist', [
+      { org_id: orgId, expatriate_id: elena.id, task: 'Register local residential address in London', done: true },
+      { org_id: orgId, expatriate_id: elena.id, task: 'Open UK salary bank account', done: true },
+      { org_id: orgId, expatriate_id: elena.id, task: 'Complete Biometrics Residence Permit pickup', done: false },
+      { org_id: orgId, expatriate_id: kenji.id, task: 'Enroll in US SSN and payroll tax withholding', done: true },
+      { org_id: orgId, expatriate_id: priya.id, task: 'Complete Munich Anmeldung address registration', done: false },
+    ]),
+    db.insert('notifications', [
+      { org_id: orgId, type: 'CRITICAL', title: 'Visa Expiry Under 30 Days', body: 'Elena Rostova (EXP-1042) UK Skilled Worker Visa expires in 24 days.', read: false },
+      { org_id: orgId, type: 'WARNING', title: '183-Day OECD Threshold Triggered', body: 'Kenji Sato reached 194 days in the United States. Shadow payroll active.', read: false },
+    ]),
+  ]);
+
+  await audit(user, 'DEMO_DATA_SEEDED', 'organization', orgId, { expatriates: 3, partners: 7 });
 }
 
 async function buildOrgState(user) {
@@ -209,6 +398,7 @@ async function buildOrgState(user) {
 
   const [
     orgs,
+    teamUsers,
     expats,
     permits,
     travels,
@@ -227,6 +417,9 @@ async function buildOrgState(user) {
     auditLogs,
   ] = await Promise.all([
     db.select('organizations', `id=eq.${enc(user.orgId)}&limit=1`),
+    user.role === 'ADMIN'
+      ? db.select('users', `${orgFilter}&select=id,org_id,expatriate_id,email,full_name,role,created_at&order=created_at.desc`)
+      : Promise.resolve([]),
     db.select('expatriates', `${expatFilter}&order=created_at.desc`),
     db.select('work_permits', `${subExpatFilter}&order=created_at.desc`),
     db.select('travel_logs', `${subExpatFilter}&order=entry_date.desc`),
@@ -247,6 +440,14 @@ async function buildOrgState(user) {
 
   return {
     organization: orgs[0] || null,
+    users: teamUsers.map((u) => ({
+      id: u.id,
+      email: u.email,
+      fullName: u.full_name,
+      role: u.role,
+      expatriateId: u.expatriate_id,
+      createdAt: u.created_at,
+    })),
     expatriates: expats.map((e) => mapExpat(e, permits, travels, claims)),
     ops: {
       dailyActivities: activities.map((a) => ({
@@ -349,11 +550,13 @@ async function handleApi(req, res, pathname) {
   const method = req.method;
 
   if (pathname === '/api/health' && method === 'GET') {
+    const t0 = Date.now();
     await db.select('organizations', 'select=id&limit=1');
     return sendJson(res, 200, {
       status: 'ok',
       database: 'supabase_postgres',
       auth: 'jwt_scrypt',
+      latencyMs: Date.now() - t0,
       timestamp: new Date().toISOString(),
     });
   }
@@ -423,6 +626,24 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, { token: signToken(tokenPayload), user: tokenPayload });
   }
 
+  if (pathname === '/api/auth/change-password' && method === 'POST') {
+    const user = requireAuth(req);
+    const body = await parseBody(req);
+    const currentPassword = String(body.currentPassword || '');
+    const newPassword = String(body.newPassword || '');
+    if (newPassword.length < 8) fail(400, 'New password must be at least 8 characters');
+
+    const rows = await db.select('users', `id=eq.${enc(user.sub)}&org_id=eq.${enc(user.orgId)}&limit=1`);
+    if (!rows[0] || !verifyPassword(currentPassword, rows[0].password_hash)) {
+      fail(401, 'Current password is incorrect');
+    }
+    await db.update('users', `id=eq.${enc(user.sub)}&org_id=eq.${enc(user.orgId)}`, {
+      password_hash: hashPassword(newPassword),
+    });
+    await audit(user, 'PASSWORD_CHANGED', 'user', user.sub);
+    return sendJson(res, 200, { updated: true });
+  }
+
   if (pathname === '/api/auth/me' && method === 'GET') {
     const user = requireAuth(req);
     const orgs = await db.select('organizations', `id=eq.${enc(user.orgId)}&limit=1`);
@@ -433,6 +654,82 @@ async function handleApi(req, res, pathname) {
     const user = requireAuth(req);
     const data = await buildOrgState(user);
     return sendJson(res, 200, data);
+  }
+
+  if (pathname === '/api/organization' && method === 'PATCH') {
+    const user = requireAdmin(req);
+    const body = await parseBody(req);
+    const name = String(body.name || '').trim();
+    if (!name) fail(400, 'Organization name is required');
+    const [updated] = await db.update('organizations', `id=eq.${enc(user.orgId)}`, { name });
+    await audit(user, 'ORG_UPDATED', 'organization', user.orgId, { name });
+    return sendJson(res, 200, updated);
+  }
+
+  if (pathname === '/api/org/seed-demo' && method === 'POST') {
+    const user = requireAdmin(req);
+    await seedEnterpriseDemo(user);
+    const data = await buildOrgState(user);
+    return sendJson(res, 201, data);
+  }
+
+  if (pathname === '/api/users' && method === 'GET') {
+    const user = requireAdmin(req);
+    const rows = await db.select(
+      'users',
+      `org_id=eq.${enc(user.orgId)}&select=id,org_id,expatriate_id,email,full_name,role,created_at&order=created_at.desc`
+    );
+    return sendJson(res, 200, rows.map((u) => ({
+      id: u.id,
+      email: u.email,
+      fullName: u.full_name,
+      role: u.role,
+      expatriateId: u.expatriate_id,
+      createdAt: u.created_at,
+    })));
+  }
+
+  if (pathname === '/api/users' && method === 'POST') {
+    const user = requireAdmin(req);
+    const body = await parseBody(req);
+    const email = String(body.email || '').trim().toLowerCase();
+    const fullName = String(body.fullName || '').trim();
+    const password = String(body.password || '');
+    const role = body.role === 'USER' ? 'USER' : 'ADMIN';
+
+    if (!email || !email.includes('@') || !fullName) fail(400, 'Valid email and full name are required');
+    if (password.length < 8) fail(400, 'Password must be at least 8 characters');
+
+    const exists = await db.select('users', `email=eq.${enc(email)}&select=id`);
+    if (exists.length > 0) fail(409, 'User with this email already exists');
+
+    const [created] = await db.insert('users', {
+      org_id: user.orgId,
+      expatriate_id: body.expatriateId || null,
+      email,
+      full_name: fullName,
+      password_hash: hashPassword(password),
+      role,
+    });
+    await audit(user, 'USER_INVITED', 'user', created.id, { email, role });
+    return sendJson(res, 201, {
+      id: created.id,
+      email: created.email,
+      fullName: created.full_name,
+      role: created.role,
+      expatriateId: created.expatriate_id,
+      createdAt: created.created_at,
+    });
+  }
+
+  const userDeleteMatch = pathname.match(/^\/api\/users\/([^/]+)$/);
+  if (userDeleteMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    const targetId = userDeleteMatch[1];
+    if (targetId === user.sub) fail(400, 'Cannot remove your own active account');
+    await db.remove('users', `id=eq.${enc(targetId)}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'USER_REMOVED', 'user', targetId);
+    return sendJson(res, 200, { deleted: targetId });
   }
 
   if (pathname === '/api/expatriates' && method === 'POST') {
@@ -477,8 +774,8 @@ async function handleApi(req, res, pathname) {
         { org_id: user.orgId, expatriate_id: expat.id, name: 'Host Country Tax ID', meta: 'Awaiting upload', status: 'UPLOAD_NEEDED' },
       ]),
       db.insert('settling_checklist', [
-        { org_id: user.orgId, expatriate_id: expat.id, task: 'Register local residential address in host city', done: false },
-        { org_id: user.orgId, expatriate_id: expat.id, task: 'Open host country local salary bank account', done: false },
+        { org_id: user.orgId, expatriate_id: expat.id, task: `Register local residential address in ${expat.city}`, done: false },
+        { org_id: user.orgId, expatriate_id: expat.id, task: `Open ${expat.host_country} salary bank account`, done: false },
         { org_id: user.orgId, expatriate_id: expat.id, task: 'Complete biometrics residence permit pickup', done: false },
       ]),
     ]);
@@ -499,6 +796,39 @@ async function handleApi(req, res, pathname) {
 
     await audit(user, 'EXPAT_CREATED', 'expatriate', expat.id, { fullName, hostCountry: expat.host_country });
     return sendJson(res, 201, mapExpat(expat, [permit], [], []));
+  }
+
+  const expatIdMatch = pathname.match(/^\/api\/expatriates\/([^/]+)$/);
+  if (expatIdMatch && method === 'PATCH') {
+    const user = requireAdmin(req);
+    const expatId = expatIdMatch[1];
+    const body = await parseBody(req);
+    const patch = {};
+    if (body.fullName !== undefined) patch.full_name = String(body.fullName).trim();
+    if (body.email !== undefined) patch.email = String(body.email).trim().toLowerCase();
+    if (body.originCountry !== undefined) patch.origin_country = String(body.originCountry).trim();
+    if (body.hostCountry !== undefined) patch.host_country = String(body.hostCountry).trim();
+    if (body.city !== undefined) patch.city = String(body.city).trim();
+    if (body.department !== undefined) patch.department = String(body.department).trim();
+    if (body.jobTitle !== undefined) patch.job_title = String(body.jobTitle).trim();
+    if (body.status !== undefined) patch.status = String(body.status).trim();
+    if (body.budgetHousing !== undefined) patch.budget_housing = Number(body.budgetHousing) || 0;
+    if (body.budgetFlights !== undefined) patch.budget_flights = Number(body.budgetFlights) || 0;
+    if (body.budgetShipping !== undefined) patch.budget_shipping = Number(body.budgetShipping) || 0;
+    if (body.budgetSettling !== undefined) patch.budget_settling = Number(body.budgetSettling) || 0;
+
+    const [updated] = await db.update('expatriates', `id=eq.${enc(expatId)}&org_id=eq.${enc(user.orgId)}`, patch);
+    if (!updated) fail(404, 'Expatriate not found');
+    await audit(user, 'EXPAT_UPDATED', 'expatriate', expatId, patch);
+    return sendJson(res, 200, updated);
+  }
+
+  if (expatIdMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    const expatId = expatIdMatch[1];
+    await db.remove('expatriates', `id=eq.${enc(expatId)}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'EXPAT_DELETED', 'expatriate', expatId);
+    return sendJson(res, 200, { deleted: expatId });
   }
 
   const expatSchengenMatch = pathname.match(/^\/api\/expatriates\/([^/]+)\/schengen$/);
@@ -525,6 +855,8 @@ async function handleApi(req, res, pathname) {
     if (body.biometricsDone !== undefined) patch.biometrics_done = Boolean(body.biometricsDone);
     if (body.submittedToGovt !== undefined) patch.submitted_to_govt = Boolean(body.submittedToGovt);
     if (body.counselNotes !== undefined) patch.counsel_notes = String(body.counselNotes);
+    if (body.permitType !== undefined) patch.permit_type = String(body.permitType).trim();
+    if (body.expiryDate !== undefined) patch.expiry_date = new Date(body.expiryDate).toISOString();
     if (body.status !== undefined) patch.status = String(body.status);
 
     const [updated] = await db.update('work_permits', `id=eq.${enc(permitId)}&org_id=eq.${enc(user.orgId)}`, patch);
@@ -551,6 +883,14 @@ async function handleApi(req, res, pathname) {
     });
     await audit(user, 'TRAVEL_LOGGED', 'travel_log', log.id, { country: log.country, durationDays });
     return sendJson(res, 201, mapTravel(log));
+  }
+
+  const travelDeleteMatch = pathname.match(/^\/api\/travel-logs\/([^/]+)$/);
+  if (travelDeleteMatch && method === 'DELETE') {
+    const user = requireAuth(req);
+    await db.remove('travel_logs', `id=eq.${enc(travelDeleteMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'TRAVEL_LOG_DELETED', 'travel_log', travelDeleteMatch[1]);
+    return sendJson(res, 200, { deleted: travelDeleteMatch[1] });
   }
 
   if (pathname === '/api/expenses' && method === 'POST') {
@@ -598,6 +938,14 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, mapClaim(updated));
   }
 
+  const claimDeleteMatch = pathname.match(/^\/api\/expenses\/([^/]+)$/);
+  if (claimDeleteMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('expense_claims', `id=eq.${enc(claimDeleteMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'EXPENSE_DELETED', 'expense_claim', claimDeleteMatch[1]);
+    return sendJson(res, 200, { deleted: claimDeleteMatch[1] });
+  }
+
   if (pathname === '/api/ops/activities' && method === 'POST') {
     const user = requireAdmin(req);
     const body = await parseBody(req);
@@ -621,6 +969,13 @@ async function handleApi(req, res, pathname) {
     const [updated] = await db.update('daily_activities', `id=eq.${enc(actMatch[1])}&org_id=eq.${enc(user.orgId)}`, { done: !rows[0].done });
     await audit(user, 'ACTIVITY_TOGGLED', 'daily_activity', updated.id, { done: updated.done });
     return sendJson(res, 200, { id: updated.id, title: updated.title, time: updated.scheduled_time, owner: updated.owner, done: updated.done });
+  }
+
+  if (actMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('daily_activities', `id=eq.${enc(actMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'ACTIVITY_DELETED', 'daily_activity', actMatch[1]);
+    return sendJson(res, 200, { deleted: actMatch[1] });
   }
 
   if (pathname === '/api/ops/departments/sync-all' && method === 'POST') {
@@ -666,6 +1021,13 @@ async function handleApi(req, res, pathname) {
     const [updated] = await db.update('partners', `id=eq.${enc(partnerMatch[1])}&org_id=eq.${enc(user.orgId)}`, { status: nextStatus });
     await audit(user, 'PARTNER_KYB_UPDATED', 'partner', updated.id, { status: nextStatus });
     return sendJson(res, 200, updated);
+  }
+
+  if (partnerMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('partners', `id=eq.${enc(partnerMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'PARTNER_DELETED', 'partner', partnerMatch[1]);
+    return sendJson(res, 200, { deleted: partnerMatch[1] });
   }
 
   if (pathname === '/api/ops/tasks' && method === 'POST') {
@@ -733,6 +1095,13 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, updated);
   }
 
+  if (issueMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('incidents', `id=eq.${enc(issueMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'INCIDENT_DELETED', 'incident', issueMatch[1]);
+    return sendJson(res, 200, { deleted: issueMatch[1] });
+  }
+
   if (pathname === '/api/ops/sops' && method === 'POST') {
     const user = requireAdmin(req);
     const body = await parseBody(req);
@@ -746,6 +1115,14 @@ async function handleApi(req, res, pathname) {
     });
     await audit(user, 'SOP_PUBLISHED', 'sop', row.id);
     return sendJson(res, 201, row);
+  }
+
+  const sopDeleteMatch = pathname.match(/^\/api\/ops\/sops\/([^/]+)$/);
+  if (sopDeleteMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('sops', `id=eq.${enc(sopDeleteMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'SOP_DELETED', 'sop', sopDeleteMatch[1]);
+    return sendJson(res, 200, { deleted: sopDeleteMatch[1] });
   }
 
   if (pathname === '/api/ops/cx-tickets' && method === 'POST') {
@@ -775,6 +1152,13 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, { id: updated.id, code: updated.code, client: updated.client_name, topic: updated.topic, sentiment: updated.sentiment, status: updated.status });
   }
 
+  if (cxMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('cx_tickets', `id=eq.${enc(cxMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'CX_TICKET_DELETED', 'cx_ticket', cxMatch[1]);
+    return sendJson(res, 200, { deleted: cxMatch[1] });
+  }
+
   if (pathname === '/api/vault/upload-url' && method === 'POST') {
     const user = requireAuth(req);
     const body = await parseBody(req);
@@ -783,6 +1167,29 @@ async function handleApi(req, res, pathname) {
     const filePath = `${user.orgId}/${docId || Date.now()}-${fileName}`;
     const signed = await db.createSignedUploadUrl('vault', filePath);
     return sendJson(res, 200, signed);
+  }
+
+  if (pathname === '/api/vault/documents' && method === 'POST') {
+    const user = requireAuth(req);
+    const body = await parseBody(req);
+    const expatId = user.role === 'USER' && user.expatriateId ? user.expatriateId : body.expatriateId;
+    if (!expatId || !body.name) fail(400, 'expatriateId and document name are required');
+    const [row] = await db.insert('vault_documents', {
+      org_id: user.orgId,
+      expatriate_id: expatId,
+      name: String(body.name).trim(),
+      meta: 'Awaiting upload',
+      status: 'UPLOAD_NEEDED',
+    });
+    await audit(user, 'VAULT_DOC_ADDED', 'vault_document', row.id);
+    return sendJson(res, 201, {
+      id: row.id,
+      expatriateId: row.expatriate_id,
+      name: row.name,
+      meta: row.meta,
+      storagePath: row.storage_path,
+      status: row.status,
+    });
   }
 
   const vaultDocMatch = pathname.match(/^\/api\/vault\/documents\/([^/]+)$/);
@@ -806,6 +1213,13 @@ async function handleApi(req, res, pathname) {
     });
   }
 
+  if (vaultDocMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('vault_documents', `id=eq.${enc(vaultDocMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'VAULT_DOC_DELETED', 'vault_document', vaultDocMatch[1]);
+    return sendJson(res, 200, { deleted: vaultDocMatch[1] });
+  }
+
   const vaultDownloadMatch = pathname.match(/^\/api\/vault\/documents\/([^/]+)\/download$/);
   if (vaultDownloadMatch && method === 'GET') {
     const user = requireAuth(req);
@@ -813,6 +1227,20 @@ async function handleApi(req, res, pathname) {
     if (!rows[0] || !rows[0].storage_path) fail(404, 'Uploaded file not found');
     const url = await db.createSignedDownloadUrl('vault', rows[0].storage_path, 300);
     return sendJson(res, 200, { url });
+  }
+
+  if (pathname === '/api/vault/checklist' && method === 'POST') {
+    const user = requireAuth(req);
+    const body = await parseBody(req);
+    const expatId = user.role === 'USER' && user.expatriateId ? user.expatriateId : body.expatriateId;
+    if (!expatId || !body.task) fail(400, 'expatriateId and task are required');
+    const [row] = await db.insert('settling_checklist', {
+      org_id: user.orgId,
+      expatriate_id: expatId,
+      task: String(body.task).trim(),
+      done: false,
+    });
+    return sendJson(res, 201, { id: row.id, expatriateId: row.expatriate_id, task: row.task, done: row.done });
   }
 
   const vaultChkMatch = pathname.match(/^\/api\/vault\/checklist\/([^/]+)$/);
@@ -839,7 +1267,26 @@ async function handleApi(req, res, pathname) {
       grand_total: Number(body.grandTotal) || 0,
     });
     await audit(user, 'COST_PROJECTION_LOCKED', 'cost_projection', row.id, { city: row.city, grandTotal: row.grand_total });
-    return sendJson(res, 201, row);
+    return sendJson(res, 201, {
+      id: row.id,
+      city: row.city,
+      tier: row.tier,
+      family: row.family,
+      baseSalary: Number(row.base_salary),
+      taxEqualized: row.tax_equalized,
+      directSubtotal: Number(row.direct_subtotal),
+      taxGrossUp: Number(row.tax_gross_up),
+      grandTotal: Number(row.grand_total),
+      createdAt: row.created_at,
+    });
+  }
+
+  const costDeleteMatch = pathname.match(/^\/api\/cost-projections\/([^/]+)$/);
+  if (costDeleteMatch && method === 'DELETE') {
+    const user = requireAdmin(req);
+    await db.remove('cost_projections', `id=eq.${enc(costDeleteMatch[1])}&org_id=eq.${enc(user.orgId)}`);
+    await audit(user, 'COST_PROJECTION_DELETED', 'cost_projection', costDeleteMatch[1]);
+    return sendJson(res, 200, { deleted: costDeleteMatch[1] });
   }
 
   if (pathname === '/api/compliance/check' && method === 'POST') {
@@ -897,7 +1344,7 @@ module.exports = async (req, res) => {
   const pathname = parsedUrl.pathname;
 
   if (!pathname.startsWith('/api')) {
-    return serveHtml(res);
+    return serveStatic(res, pathname);
   }
 
   try {
